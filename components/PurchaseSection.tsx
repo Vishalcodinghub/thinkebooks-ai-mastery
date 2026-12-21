@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   ArrowRight,
   Check,
@@ -45,6 +46,7 @@ type CheckoutStatus = {
 };
 
 export function PurchaseSection() {
+  const router = useRouter();
   const [status, setStatus] = useState<CheckoutStatus | null>(null);
   const [isOpening, setIsOpening] = useState(false);
 
@@ -96,9 +98,14 @@ export function PurchaseSection() {
             handler: (response: RazorpayResponse) => {
               setStatus({
                 tone: 'success',
-                message: `Payment received (Ref: ${response.razorpay_payment_id}). Check your confirmation for delivery instructions.`,
+                message: `Payment received (Ref: ${response.razorpay_payment_id}). Redirecting to your download page...`,
               });
               setIsOpening(false);
+              router.push(
+                `${EBOOK_CONFIG.thankYouPath}?razorpay_payment_id=${encodeURIComponent(
+                  response.razorpay_payment_id
+                )}`
+              );
             },
             modal: {
               ondismiss: () => {
