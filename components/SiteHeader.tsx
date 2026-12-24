@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
+import { EBOOK_CONFIG } from '@/lib/config';
 import { BrandMark } from './BrandMark';
 
 const NAV_LINKS = [
@@ -100,7 +101,7 @@ export function SiteHeader() {
                   onClick={() => setMenuOpen(false)}
                   className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-[#ea580c] px-5 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-[#c2410c]"
                 >
-                  Get the eBook · ₹79
+                  Get the eBook · ₹{EBOOK_CONFIG.priceInr}
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>

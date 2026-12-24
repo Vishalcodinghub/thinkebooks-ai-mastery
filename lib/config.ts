@@ -5,8 +5,8 @@ export const EBOOK_CONFIG = {
   title: 'AI & Automation Mastery 2027',
   subtitle: 'ThinkEbooks · Practical guide',
   edition: '2027 Edition',
-  priceInr: 79,
-  pricePaise: 7900,
+  priceInr: 1,
+  pricePaise: 100,
   currency: 'INR',
   pdfUrl: '/assets/aistudio/AI-Automation-Mastery-2027_314f1f33.pdf',
   pdfFileName: 'AI-Automation-Mastery-2027.pdf',
@@ -14,8 +14,8 @@ export const EBOOK_CONFIG = {
   pdfFileSize: '5.5 MB',
   thankYouPath: '/thank-you',
   liveStoreUrl: 'https://thinkebookai.vercel.app/',
-  // Set NEXT_PUBLIC_RAZORPAY_PAYMENT_URL in your environment (e.g. https://rzp.io/l/... or https://pages.razorpay.com/...)
-  paymentLinkUrl: process.env.NEXT_PUBLIC_RAZORPAY_PAYMENT_URL ?? '',
+  // Direct ₹1 Razorpay Payment Link URL (verified amount: 100 paise / ₹1.00)
+  paymentLinkUrl: 'https://rzp.io/rzp/pF4JQr3',
   // Or set NEXT_PUBLIC_RAZORPAY_KEY_ID to launch the embedded checkout.js modal directly
   razorpayKeyId: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID ?? '',
 } as const;
@@ -86,8 +86,8 @@ export const FAQ_ITEMS = [
       'Yes, you can read the eBook on a compatible phone, tablet or computer using an appropriate document reader.',
   },
   {
-    question: 'Is ₹79 a subscription?',
-    answer: 'No. ₹79 is a one-time purchase price. There are no recurring subscription charges.',
+    question: 'Is ₹1 a subscription?',
+    answer: 'No. ₹1 is a one-time purchase price. There are no recurring subscription charges.',
   },
   {
     question: 'What if my payment is deducted but I don’t receive access?',

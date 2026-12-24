@@ -229,20 +229,29 @@ export function PurchaseSection() {
             </span>
           </div>
 
-          <button
-            id="buy-button"
-            type="button"
-            disabled={isOpening}
-            onClick={handleBuyClick}
-            className="mt-6 flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ea580c] to-[#d9480f] px-6 py-3.5 text-[15.5px] font-semibold text-white shadow-[0_14px_28px_-14px_rgba(234,88,12,0.55)] transition-all duration-150 hover:from-[#c2410c] hover:to-[#b4390a] active:scale-[0.99] disabled:opacity-70"
-          >
-            <span>Buy eBook for ₹{EBOOK_CONFIG.priceInr}</span>
-            {hasPaymentLink ? (
+          {hasPaymentLink ? (
+            <a
+              id="buy-button"
+              href={EBOOK_CONFIG.paymentLinkUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ea580c] to-[#d9480f] px-6 py-3.5 text-[15.5px] font-semibold text-white shadow-[0_14px_28px_-14px_rgba(234,88,12,0.55)] transition-all duration-150 hover:from-[#c2410c] hover:to-[#b4390a] active:scale-[0.99]"
+            >
+              <span>Buy eBook for ₹{EBOOK_CONFIG.priceInr}</span>
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
-            ) : (
+            </a>
+          ) : (
+            <button
+              id="buy-button"
+              type="button"
+              disabled={isOpening}
+              onClick={handleBuyClick}
+              className="mt-6 flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ea580c] to-[#d9480f] px-6 py-3.5 text-[15.5px] font-semibold text-white shadow-[0_14px_28px_-14px_rgba(234,88,12,0.55)] transition-all duration-150 hover:from-[#c2410c] hover:to-[#b4390a] active:scale-[0.99] disabled:opacity-70"
+            >
+              <span>Buy eBook for ₹{EBOOK_CONFIG.priceInr}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            )}
-          </button>
+            </button>
+          )}
 
           <p className="mt-4 flex items-center justify-center gap-2 text-[12.5px] font-medium text-[#46506b]">
             <CreditCard className="h-4 w-4 text-[#646f8a]" aria-hidden="true" />
@@ -250,7 +259,7 @@ export function PurchaseSection() {
           </p>
 
           <p className="mt-3 text-center text-[12px] leading-relaxed text-[#646f8a]">
-            Complete your secure payment on Razorpay. eBook delivery must be configured by the store owner.
+            Complete your secure payment on Razorpay for instant access to your PDF copy.
           </p>
 
           {status && (

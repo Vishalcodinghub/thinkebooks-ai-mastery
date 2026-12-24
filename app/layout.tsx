@@ -20,18 +20,18 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   title: 'AI & Automation Mastery 2027 — ThinkEbooks',
   description:
-    'A practical guide to AI tools, productivity, AI agents and business automation. Get AI & Automation Mastery 2027 for just ₹79.',
+    'A practical guide to AI tools, productivity, AI agents and business automation. Get AI & Automation Mastery 2027 for just ₹1.',
   openGraph: {
     title: 'AI & Automation Mastery 2027 — ThinkEbooks',
     description:
-      'A practical guide to AI tools, productivity, AI agents and business automation. Get AI & Automation Mastery 2027 for just ₹79.',
+      'A practical guide to AI tools, productivity, AI agents and business automation. Get AI & Automation Mastery 2027 for just ₹1.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'AI & Automation Mastery 2027 — ThinkEbooks',
     description:
-      'A practical guide to AI tools, productivity, AI agents and business automation. Get AI & Automation Mastery 2027 for just ₹79.',
+      'A practical guide to AI tools, productivity, AI agents and business automation. Get AI & Automation Mastery 2027 for just ₹1.',
   },
 };
 
