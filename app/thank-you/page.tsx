@@ -3,13 +3,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { BrandMark } from '@/components/BrandMark';
-import { ThankYouContent } from '@/components/ThankYouContent';
-import { EBOOK_CONFIG } from '@/lib/config';
+import { ThankYouView } from '@/components/ThankYouView';
+import { EBOOKS, getOtherEbooks } from '@/lib/ebooks';
+
+const primaryBook = EBOOKS[0];
 
 export const metadata: Metadata = {
-  title: 'Payment Successful — Download Your eBook | ThinkEbooks',
-  description:
-    'Thank you for purchasing AI & Automation Mastery 2027. Download your PDF copy instantly.',
+  title: `Payment Successful — Download ${primaryBook.title} | ThinkEbooks`,
+  description: `Thank you for purchasing ${primaryBook.title}. Download your PDF copy instantly.`,
   robots: {
     index: false,
     follow: false,
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
 
 export default function ThankYouPage() {
   const year = new Date().getFullYear();
+  const otherBooks = getOtherEbooks(primaryBook.slug);
 
   return (
     <div className="flex min-h-screen flex-col bg-[#f6f8fc] text-[#0b1640]">
@@ -36,11 +38,11 @@ export default function ThankYouPage() {
           </Link>
 
           <Link
-            href="/"
+            href="/ebooks"
             className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#46506b] transition-colors hover:text-[#0b1640] whitespace-nowrap shrink-0"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Back to store</span>
+            <span>Back to library</span>
           </Link>
         </div>
       </header>
@@ -49,11 +51,11 @@ export default function ThankYouPage() {
         <Suspense
           fallback={
             <div className="mx-auto max-w-[1040px] px-5 py-24 text-center text-[15px] text-[#46506b]">
-              Preparing your download for {EBOOK_CONFIG.title}...
+              Preparing your download for {primaryBook.title}...
             </div>
           }
         >
-          <ThankYouContent />
+          <ThankYouView ebook={primaryBook} otherBooks={otherBooks} />
         </Suspense>
       </main>
 

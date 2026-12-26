@@ -18,20 +18,20 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: 'AI & Automation Mastery 2027 — ThinkEbooks',
+  title: 'ThinkEbooks — Practical AI & Automation Guides',
   description:
-    'A practical guide to AI tools, productivity, AI agents and business automation. Get AI & Automation Mastery 2027 for just ₹79.',
+    'Instant-download digital eBooks from ThinkEbooks: AI & Automation Mastery 2027 (₹79), Mastering Claude (₹99), and The Student’s AI Prompt Bible Part 1 (₹99).',
   openGraph: {
-    title: 'AI & Automation Mastery 2027 — ThinkEbooks',
+    title: 'ThinkEbooks — Practical AI & Automation Guides',
     description:
-      'A practical guide to AI tools, productivity, AI agents and business automation. Get AI & Automation Mastery 2027 for just ₹79.',
+      'Instant-download digital eBooks from ThinkEbooks: AI & Automation Mastery 2027 (₹79), Mastering Claude (₹99), and The Student’s AI Prompt Bible Part 1 (₹99).',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI & Automation Mastery 2027 — ThinkEbooks',
+    title: 'ThinkEbooks — Practical AI & Automation Guides',
     description:
-      'A practical guide to AI tools, productivity, AI agents and business automation. Get AI & Automation Mastery 2027 for just ₹79.',
+      'Instant-download digital eBooks from ThinkEbooks: AI & Automation Mastery 2027 (₹79), Mastering Claude (₹99), and The Student’s AI Prompt Bible Part 1 (₹99).',
   },
 };
 

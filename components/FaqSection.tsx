@@ -3,9 +3,17 @@
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { FAQ_ITEMS } from '@/lib/config';
+import { STORE_FAQS, type EbookFaqItem } from '@/lib/ebooks';
 
-export function FaqSection() {
+interface FaqSectionProps {
+  items?: EbookFaqItem[];
+  subtitle?: string;
+}
+
+export function FaqSection({
+  items = STORE_FAQS,
+  subtitle = 'Quick answers about digital delivery, payments, and reading your guides.',
+}: FaqSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
@@ -22,12 +30,12 @@ export function FaqSection() {
             Questions, <span className="text-[#0d47c8]">answered.</span>
           </h2>
           <p className="mt-4 max-w-[36ch] text-[15.5px] leading-[1.65] text-[#46506b]">
-            A few details before you make your purchase.
+            {subtitle}
           </p>
         </div>
 
         <div className="divide-y divide-[#0b1640]/10 border-y border-[#0b1640]/10">
-          {FAQ_ITEMS.map((item, idx) => {
+          {items.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
               <div key={item.question}>

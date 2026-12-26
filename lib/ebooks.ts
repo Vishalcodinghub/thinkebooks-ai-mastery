@@ -1,0 +1,519 @@
+export type EbookTopicIcon =
+  | 'sparkles'
+  | 'clock'
+  | 'command'
+  | 'workflow'
+  | 'code'
+  | 'book'
+  | 'brain'
+  | 'layers'
+  | 'graduation'
+  | 'target'
+  | 'compass'
+  | 'shield';
+
+export type EbookCategory = 'all' | 'automation' | 'claude' | 'students';
+
+export interface EbookTopic {
+  number: string;
+  title: string;
+  description: string;
+  featured: boolean;
+  icon: EbookTopicIcon;
+}
+
+export interface EbookBenefit {
+  title: string;
+  description: string;
+}
+
+export interface EbookPartOverview {
+  num: string;
+  title: string;
+  pages?: string;
+}
+
+export interface EbookFaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface EbookProduct {
+  slug: string;
+  category: Exclude<EbookCategory, 'all'>;
+  categoryLabel: string;
+  shortTitle: string;
+  title: string;
+  eyebrow: string;
+  headlineLine1: string;
+  headlineAccent: string;
+  subtitle: string;
+  cardSummary: string;
+  edition: string;
+  formatLabel: string;
+  priceInr: number;
+  pricePaise: number;
+  currency: 'INR';
+  coverSrc: string;
+  coverAlt: string;
+  coverWidth: number;
+  coverHeight: number;
+  coverIsTransparent: boolean;
+  pdfUrl: string;
+  pdfFileName: string;
+  pdfPageCount: number;
+  pdfFileSize: string;
+  pdfStructureLabel: string;
+  paymentLinkUrl: string;
+  paymentEnvVar: string;
+  thankYouPath: string;
+  audience: string;
+  floatingTop: { title: string; subtitle: string };
+  floatingBottom: { badge: string; title: string; subtitle: string };
+  topicsHeading: string;
+  topicsAccent: string;
+  topicsSubheading: string;
+  topics: EbookTopic[];
+  partsHeading: string;
+  parts: EbookPartOverview[];
+  benefitsEyebrow: string;
+  benefitsHeading: string;
+  benefits: EbookBenefit[];
+  quote: { text: string; caption: string };
+  disclaimer?: string;
+  editionNotice?: string;
+  faqs: EbookFaqItem[];
+}
+
+export const RAZORPAY_CHECKOUT_SCRIPT_URL = 'https://checkout.razorpay.com/v1/checkout.js';
+export const LIVE_STORE_URL = 'https://thinkebookai.vercel.app/';
+
+export const EBOOKS: EbookProduct[] = [
+  {
+    slug: 'ai-automation-mastery-2027',
+    category: 'automation',
+    categoryLabel: 'Automation',
+    shortTitle: 'AI Automation',
+    title: 'AI & Automation Mastery 2027',
+    eyebrow: 'Practical guide · Digital edition',
+    headlineLine1: 'AI & Automation',
+    headlineAccent: 'Mastery 2027',
+    subtitle:
+      'A practical guide to AI tools, daily productivity, AI agents, and business automation — written in clear language you can apply right away.',
+    cardSummary:
+      '9 parts and 31 chapters covering AI tools, Zapier, Make, n8n, AI agents, and 5 step-by-step automation projects.',
+    edition: '2027 Edition',
+    formatLabel: 'Digital PDF',
+    priceInr: 79,
+    pricePaise: 7900,
+    currency: 'INR',
+    coverSrc: '/assets/ebook-mockup-transparent.png',
+    coverAlt: 'AI & Automation Mastery 2027 eBook 3D cover and spine',
+    coverWidth: 761,
+    coverHeight: 1417,
+    coverIsTransparent: true,
+    pdfUrl: '/assets/aistudio/AI-Automation-Mastery-2027_314f1f33.pdf',
+    pdfFileName: 'AI-Automation-Mastery-2027.pdf',
+    pdfPageCount: 214,
+    pdfFileSize: '5.5 MB',
+    pdfStructureLabel: '9 parts · 31 chapters · Appendices A–I',
+    // Hardcoded ₹79 Razorpay Payment Link so stale deployment env vars cannot override it
+    paymentLinkUrl: 'https://rzp.io/rzp/UubHxJS',
+    paymentEnvVar: 'NEXT_PUBLIC_RAZORPAY_PAYMENT_URL',
+    thankYouPath: '/thank-you',
+    audience: 'Beginners · Freelancers · Business owners · Professionals',
+    floatingTop: { title: 'Learn by doing', subtitle: 'Practical, useful ideas' },
+    floatingBottom: {
+      badge: '2027',
+      title: 'Your AI toolkit',
+      subtitle: 'Tools · Agents · Automation',
+    },
+    topicsHeading: 'Clear ideas.',
+    topicsAccent: 'Practical direction.',
+    topicsSubheading:
+      'Explore the essential topics that help you understand modern AI tools and build smarter daily workflows.',
+    topics: [
+      {
+        number: '01',
+        title: 'AI tools that save time',
+        description:
+          'Understand useful AI tools and how they support research, writing, planning, and everyday tasks.',
+        featured: true,
+        icon: 'sparkles',
+      },
+      {
+        number: '02',
+        title: 'Smarter productivity',
+        description:
+          'Build better workflows, reduce repetitive steps, and keep your day more focused.',
+        featured: false,
+        icon: 'clock',
+      },
+      {
+        number: '03',
+        title: 'AI agents explained',
+        description:
+          'Get familiar with AI agents and systems designed to help carry out multi-step tasks.',
+        featured: false,
+        icon: 'command',
+      },
+      {
+        number: '04',
+        title: 'Business automation',
+        description:
+          'Explore how Zapier, Make, n8n, and connected tools handle routine processes for growing teams.',
+        featured: false,
+        icon: 'workflow',
+      },
+    ],
+    partsHeading: '9 parts. 31 chapters. Ready to apply.',
+    parts: [
+      { num: 'Part 1–2', title: 'AI ecosystem, ChatGPT & daily productivity systems' },
+      { num: 'Part 3–4', title: 'Business workflows, Zapier, Make, n8n & freelancing' },
+      { num: 'Part 5–6', title: 'AI agents & 5 industry-specific workflow guides' },
+      { num: 'Part 7', title: '5 complete step-by-step automation projects' },
+      { num: 'Part 8–9', title: 'Monetization paths, responsible AI & future skills' },
+      { num: 'Appendices', title: 'Tools directory, 50 prompts, checklists & glossary' },
+    ],
+    benefitsEyebrow: 'Why this guide',
+    benefitsHeading: 'Start simple. Learn clearly. Stay ahead.',
+    benefits: [
+      {
+        title: 'Beginner-friendly approach',
+        description: 'Clear language for readers who are just getting started with automation.',
+      },
+      {
+        title: 'Practical perspective',
+        description: 'Focus on everyday use cases and real workflows, not technical jargon.',
+      },
+      {
+        title: 'Learn at your own pace',
+        description: 'Open the 214-page PDF on any compatible phone, tablet, or computer.',
+      },
+    ],
+    quote: {
+      text: 'Learn the tools. Save your time. Work smarter in 2027.',
+      caption: 'Digital edition · 214 pages · Instant PDF download',
+    },
+    faqs: [
+      {
+        question: 'How will I receive the eBook?',
+        answer:
+          'After completing your payment on Razorpay, you are redirected to the dedicated download page where you can download the full 214-page PDF immediately.',
+      },
+      {
+        question: 'Is this a physical book?',
+        answer: 'No. This is a digital PDF eBook. No physical product will be shipped.',
+      },
+      {
+        question: 'Can I read it on my phone?',
+        answer:
+          'Yes. The standard PDF works smoothly on phones, tablets, and computers with any PDF reader.',
+      },
+      {
+        question: 'Is ₹79 a subscription?',
+        answer: 'No. ₹79 is a one-time payment with no recurring fees.',
+      },
+      {
+        question: 'What if my payment is deducted and I need help?',
+        answer:
+          'Keep your Razorpay payment reference ID and reach out to ThinkEbooks support so we can verify your order and share your download link.',
+      },
+    ],
+  },
+  {
+    slug: 'mastering-claude-2027',
+    category: 'claude',
+    categoryLabel: 'Claude AI',
+    shortTitle: 'Mastering Claude',
+    title: 'Mastering Claude (2027 Edition)',
+    eyebrow: 'Independent guide · Digital edition',
+    headlineLine1: 'Mastering',
+    headlineAccent: 'Claude',
+    subtitle:
+      'The complete practical guide to Claude AI, structured prompting, productivity, coding, Claude Code, Projects, AI agents, and MCP workflows.',
+    cardSummary:
+      '131 pages with 23 chapters, 100+ ready prompts, 5 practical projects, Claude Code & MCP basics, and a 30-day learning roadmap.',
+    edition: '2027 Edition',
+    formatLabel: 'Digital PDF',
+    priceInr: 99,
+    pricePaise: 9900,
+    currency: 'INR',
+    coverSrc: '/assets/aistudio/5d7e055d-5cd9-4f35-a569-25dd54025663_104980f9.png',
+    coverAlt: 'Mastering Claude 2027 Edition eBook cover',
+    coverWidth: 1024,
+    coverHeight: 1536,
+    coverIsTransparent: false,
+    pdfUrl: '/assets/aistudio/Mastering_Claude_2027_70a91561.pdf',
+    pdfFileName: 'Mastering-Claude-2027.pdf',
+    pdfPageCount: 131,
+    pdfFileSize: '1.4 MB',
+    pdfStructureLabel: '9 parts · 23 chapters · 5 practical projects',
+    // Hardcoded ₹99 Razorpay Payment Link so stale deployment env vars cannot override it
+    paymentLinkUrl: 'https://rzp.io/rzp/7XSNTR9f',
+    paymentEnvVar: 'NEXT_PUBLIC_RAZORPAY_CLAUDE_URL',
+    thankYouPath: '/thank-you/mastering-claude-2027',
+    audience: 'Professionals · Developers · Creators · Students',
+    floatingTop: { title: 'Prompting to MCP', subtitle: '100+ structured prompts' },
+    floatingBottom: {
+      badge: '131p',
+      title: '30-Day Roadmap',
+      subtitle: 'Projects · Code · Workflows',
+    },
+    topicsHeading: 'Think deeper.',
+    topicsAccent: 'Work with clarity.',
+    topicsSubheading:
+      'From your very first conversation to structured prompting, Claude Code, Projects, and practical workflows.',
+    topics: [
+      {
+        number: '01',
+        title: 'Structured prompting',
+        description:
+          'Apply the six-part prompt framework, XML-style tags, few-shot examples, and the 40-prompt core library.',
+        featured: true,
+        icon: 'brain',
+      },
+      {
+        number: '02',
+        title: 'Everyday productivity',
+        description:
+          'Turn rough notes into reports, work cleanly with PDFs and spreadsheets, and build repeatable checklists.',
+        featured: false,
+        icon: 'layers',
+      },
+      {
+        number: '03',
+        title: 'Coding & Claude Code',
+        description:
+          'Build beginner-to-web projects in HTML, Python, and JS, and learn safe plan-mode habits with Claude Code.',
+        featured: false,
+        icon: 'code',
+      },
+      {
+        number: '04',
+        title: 'Projects, agents & MCP',
+        description:
+          'Organise ongoing knowledge in Projects, understand agent permissions, and connect tools via MCP responsibly.',
+        featured: false,
+        icon: 'shield',
+      },
+    ],
+    partsHeading: '9 parts. 23 chapters. 5 complete projects.',
+    parts: [
+      { num: 'Part 1–2', title: 'Claude ecosystem, setup, prompting & 40-prompt library', pages: 'p. 9–45' },
+      { num: 'Part 3–4', title: 'Study, office productivity, documents, business & content', pages: 'p. 46–67' },
+      { num: 'Part 5', title: 'Programming basics, web dev, Claude Code & 5 code builds', pages: 'p. 68–87' },
+      { num: 'Part 6', title: 'Repeatable workflows, Projects, AI agents & MCP', pages: 'p. 88–99' },
+      { num: 'Part 7–8', title: '5 end-to-end projects, limitations, privacy & CLAIM checks', pages: 'p. 100–115' },
+      { num: 'Part 9 + End', title: '30-day roadmap, 42 quick prompts, checklists & glossary', pages: 'p. 116–131' },
+    ],
+    benefitsEyebrow: 'Why this guide',
+    benefitsHeading: 'Honest limits. Practical habits. Real exercises.',
+    benefits: [
+      {
+        title: 'Zero assumed coding background',
+        description: 'Read Parts 1–4 immediately, then follow Parts 5–6 step by step when ready.',
+      },
+      {
+        title: 'Built-in verification habits',
+        description: 'Learn what Claude does well, where it can fail quietly, and how to verify outputs.',
+      },
+      {
+        title: 'Exercises in every chapter',
+        description: 'Practice prompts, before-and-after rewrites, and a week-by-week 30-day roadmap.',
+      },
+    ],
+    quote: {
+      text: 'Brief clearly, verify what matters, and keep a human in charge of the result.',
+      caption: '2027 Edition · Product facts checked 24 Dec 2026',
+    },
+    disclaimer:
+      'Independent educational guide published by ThinkEbooks. Not affiliated with, sponsored, or endorsed by Anthropic.',
+    faqs: [
+      {
+        question: 'Do I need a paid Claude plan to use this book?',
+        answer:
+          'Most of Parts 1–4 and Weeks 1–2 of the 30-day roadmap work on a free account. Features like Claude Code, Research, and Cowork require paid plans and are clearly labelled.',
+      },
+      {
+        question: 'Is this written for beginners or developers?',
+        answer:
+          'Both. No programming knowledge is assumed. Parts 1–4 focus on prompting, study, productivity, and business; Parts 5–6 introduce coding, Claude Code, and MCP from scratch.',
+      },
+      {
+        question: 'Is this an official Anthropic book?',
+        answer:
+          'No. Mastering Claude is an independent educational guide published by ThinkEbooks and is not affiliated with or endorsed by Anthropic.',
+      },
+      {
+        question: 'Is ₹99 a one-time payment?',
+        answer: 'Yes. Pay ₹99 once and keep the 131-page PDF for offline reading on any device.',
+      },
+    ],
+  },
+  {
+    slug: 'students-ai-prompt-bible-part-1',
+    category: 'students',
+    categoryLabel: 'Students',
+    shortTitle: 'Student Prompt Bible',
+    title: "The Student's AI Prompt Bible — Part 1",
+    eyebrow: 'Part 1 · Foundations + Prompts 1–50',
+    headlineLine1: "The Student's",
+    headlineAccent: 'AI Prompt Bible',
+    subtitle:
+      'Copy-paste AI prompts engineered to help students understand tough concepts, practise active recall, plan revisions, and study ethically.',
+    cardSummary:
+      'Part 1 digital PDF (26 pages) with the Ultimate Prompt Formula, ethical AI guide, and 50 structured study prompts.',
+    edition: 'Part 1 · 2027',
+    formatLabel: 'Digital PDF',
+    priceInr: 99,
+    pricePaise: 9900,
+    currency: 'INR',
+    coverSrc: '/assets/aistudio/The_Student_s_AI_Prompt_Bible_c4bf2509.png',
+    coverAlt: "The Student's AI Prompt Bible eBook cover",
+    coverWidth: 1024,
+    coverHeight: 1536,
+    coverIsTransparent: false,
+    pdfUrl: '/assets/aistudio/student-ai-prompt-bible-part-1_a6287cf3.pdf',
+    pdfFileName: 'The-Students-AI-Prompt-Bible-Part-1.pdf',
+    pdfPageCount: 26,
+    pdfFileSize: '181 KB',
+    pdfStructureLabel: 'Foundations + Prompts 01–50 · Quick-Reference Index',
+    // Hardcoded ₹99 Razorpay Payment Link so stale deployment env vars cannot override it
+    paymentLinkUrl: 'https://rzp.io/rzp/kYbXx8p',
+    paymentEnvVar: 'NEXT_PUBLIC_RAZORPAY_STUDENT_BIBLE_URL',
+    thankYouPath: '/thank-you/students-ai-prompt-bible-part-1',
+    audience: 'School & College Students · Exam Prep · Self-Learners',
+    floatingTop: { title: 'Prompts 01–50', subtitle: 'Copy, fill blanks & learn' },
+    floatingBottom: {
+      badge: 'Pt. 1',
+      title: 'Works everywhere',
+      subtitle: 'ChatGPT · Gemini · Claude',
+    },
+    topicsHeading: 'Study smarter.',
+    topicsAccent: 'Understand deeply.',
+    topicsSubheading:
+      'Part 1 combines core prompt foundations with 50 ready-to-use study prompts that make your brain do the thinking.',
+    topics: [
+      {
+        number: '01',
+        title: 'The Ultimate Prompt Formula',
+        description:
+          'Learn the six-part Role, Context, Task, Constraints, Format, and Example structure for clear tutoring replies.',
+        featured: true,
+        icon: 'graduation',
+      },
+      {
+        number: '02',
+        title: 'Ethical study habits',
+        description:
+          'Follow the Try First, Ask AI, Verify, and Rewrite Yourself loop so you build real exam readiness.',
+        featured: false,
+        icon: 'compass',
+      },
+      {
+        number: '03',
+        title: 'Prompts 01–25: Concepts',
+        description:
+          'Break down tough topics with the Three-Level Explainer, Analogy Builder, Socratic Tutor, and Bilingual Bridge.',
+        featured: false,
+        icon: 'book',
+      },
+      {
+        number: '04',
+        title: 'Prompts 26–50: Smart study',
+        description:
+          'Run Active Recall quizzes, Spaced Review calendars, Feynman Gap Checks, and Weakness Trackers.',
+        featured: false,
+        icon: 'target',
+      },
+    ],
+    partsHeading: 'Part 1: Foundations + 50 structured prompts.',
+    parts: [
+      { num: 'Pages 3–5', title: 'Introduction, Top Student habits, Ultimate Prompt Formula & ethics' },
+      { num: 'Chapter 1', title: 'Understanding Difficult Topics & Concepts (Prompts 01–25)', pages: 'p. 6–14' },
+      { num: 'Chapter 2', title: 'Smart Study Techniques & Active Learning (Prompts 26–50)', pages: 'p. 15–23' },
+      { num: 'Page 24', title: 'Your Next Step: weekly 5-step study loop' },
+      { num: 'Pages 25–26', title: 'Quick-Reference Index of all 50 prompts' },
+    ],
+    benefitsEyebrow: 'Why students love it',
+    benefitsHeading: 'Learn actively instead of copying answers.',
+    benefits: [
+      {
+        title: 'Ready for any AI assistant',
+        description: 'Plain-text prompts work in ChatGPT, Gemini, Claude, and NotebookLM (with uploaded notes).',
+      },
+      {
+        title: 'Pro tips and real examples',
+        description: 'Every prompt includes what it does, when to use it, a concrete example, and a pro tip.',
+      },
+      {
+        title: 'Built for exam preparation',
+        description: 'Designed to diagnose gaps, quiz recall, and explain mistakes without spoiling solutions.',
+      },
+    ],
+    quote: {
+      text: 'Make your brain produce the answer before the AI does.',
+      caption: 'Part 1 · Foundations + Prompts 01–50 · 26 pages',
+    },
+    editionNotice:
+      'Edition note: This download is Part 1 of the series (Foundations + Prompts 1–50, 26-page PDF).',
+    faqs: [
+      {
+        question: 'Which prompts are included in this download?',
+        answer:
+          'This PDF is Part 1: Foundations (Prompt Formula & Ethical AI) plus Prompts 01–50 covering Understanding Difficult Topics & Concepts (1–25) and Smart Study Techniques & Learning (26–50), with a quick-reference index.',
+      },
+      {
+        question: 'Which AI apps work with these prompts?',
+        answer:
+          'All prompts are plain text and work in ChatGPT, Gemini, and Claude. They also work in NotebookLM when you upload your own notes or chapters first.',
+      },
+      {
+        question: 'Is it helpful for Indian board exams and college courses?',
+        answer:
+          'Yes. Examples cover Class 9–12, board exams, first-year college subjects, and even a Bilingual Bridge prompt (e.g., Home = Hindi, Exam = English).',
+      },
+      {
+        question: 'Is ₹99 a one-time purchase?',
+        answer: 'Yes. Pay ₹99 once and download the 26-page PDF to keep forever.',
+      },
+    ],
+  },
+];
+
+export const STORE_FAQS: EbookFaqItem[] = [
+  {
+    question: 'How will I receive my eBook after paying?',
+    answer:
+      'After completing your payment on Razorpay, you are sent directly to that eBook’s dedicated thank-you page with an instant PDF download button and a browser reading link.',
+  },
+  {
+    question: 'Are these physical books?',
+    answer:
+      'No. Every title on ThinkEbooks is a digital PDF eBook. Nothing is shipped, and you can read immediately on your phone, tablet, or computer.',
+  },
+  {
+    question: 'Is there any monthly subscription?',
+    answer:
+      'No. Every eBook is a one-time purchase — ₹79 for AI & Automation Mastery 2027, and ₹99 each for Mastering Claude (2027 Edition) and The Student’s AI Prompt Bible — Part 1.',
+  },
+  {
+    question: 'Can I read these PDFs offline on my phone?',
+    answer:
+      'Yes. Once downloaded, the PDF stays permanently on your device and works offline in any standard PDF viewer.',
+  },
+  {
+    question: 'What if my payment is deducted but I don’t reach the download page?',
+    answer:
+      'Save your Razorpay payment ID and contact the ThinkEbooks store owner so your order can be verified and the matching download link sent right away.',
+  },
+];
+
+export function getEbookBySlug(slug: string): EbookProduct | undefined {
+  return EBOOKS.find((book) => book.slug === slug);
+}
+
+export function getOtherEbooks(slug: string): EbookProduct[] {
+  return EBOOKS.filter((book) => book.slug !== slug);
+}

@@ -1,11 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import {
   ArrowLeft,
+  ArrowRight,
   BookOpen,
   Check,
   CheckCircle2,
@@ -13,23 +13,19 @@ import {
   ExternalLink,
   FileText,
   HardDriveDownload,
+  Info,
   Smartphone,
 } from 'lucide-react';
 import { motion } from 'motion/react';
-import { EBOOK_CONFIG } from '@/lib/config';
+import type { EbookProduct } from '@/lib/ebooks';
+import { EbookCover } from './EbookCover';
 
-const BOOK_MOCKUP_SRC = '/assets/ebook-mockup-transparent.png';
+interface ThankYouViewProps {
+  ebook: EbookProduct;
+  otherBooks: EbookProduct[];
+}
 
-const INCLUDED_PARTS = [
-  { num: 'Part 1–2', title: 'AI ecosystem, ChatGPT & daily productivity systems' },
-  { num: 'Part 3–4', title: 'Business workflows, Zapier, Make, n8n & freelancing' },
-  { num: 'Part 5–6', title: 'AI agents & 5 industry-specific workflow guides' },
-  { num: 'Part 7', title: '5 complete step-by-step automation projects' },
-  { num: 'Part 8–9', title: 'Monetization paths, responsible AI & future skills' },
-  { num: 'Appendices', title: 'Tools directory, 50 prompts, checklists & glossary' },
-];
-
-export function ThankYouContent() {
+export function ThankYouView({ ebook, otherBooks }: ThankYouViewProps) {
   const searchParams = useSearchParams();
   const [downloaded, setDownloaded] = useState(false);
 
@@ -41,7 +37,7 @@ export function ThankYouContent() {
 
   return (
     <div className="relative overflow-hidden">
-      {/* Subtle dual-tone radial accents matching the cover */}
+      {/* Subtle dual-tone radial accents */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-24 top-0 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(13,71,200,0.12)_0%,rgba(246,248,252,0)_72%)] blur-2xl"
@@ -75,7 +71,7 @@ export function ThankYouContent() {
           </h1>
 
           <p className="mt-4 text-[16.5px] leading-[1.68] text-[#46506b] sm:text-[17.5px]">
-            Thank you for purchasing <strong>{EBOOK_CONFIG.title}</strong>. Your digital copy is ready to download immediately below.
+            Thank you for purchasing <strong>{ebook.title}</strong>. Your digital copy is ready to download immediately below.
           </p>
 
           {paymentId && (
@@ -96,49 +92,59 @@ export function ThankYouContent() {
           className="mt-12 rounded-2xl border border-[#0b1640]/[0.09] bg-white p-6 shadow-[0_26px_64px_-34px_rgba(11,22,64,0.28)] sm:p-10"
         >
           <div className="grid items-center gap-8 md:grid-cols-[auto_1fr] md:gap-10">
-            {/* Book cover visual */}
-            <div className="relative mx-auto flex w-[160px] items-center justify-center sm:w-[190px]">
+            {/* Cover visual */}
+            <div className="relative mx-auto flex items-center justify-center">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -bottom-2 h-6 w-[130px] rounded-full bg-[#0b1640]/20 blur-lg"
+                className="pointer-events-none absolute -bottom-2 h-6 w-[140px] rounded-full bg-[#0b1640]/20 blur-lg"
               />
-              <Image
-                src={BOOK_MOCKUP_SRC}
-                alt="AI & Automation Mastery 2027 eBook cover"
-                width={761}
-                height={1417}
-                priority
-                referrerPolicy="no-referrer"
-                className="relative z-10 h-auto w-full select-none object-contain drop-shadow-[0_20px_30px_rgba(11,22,64,0.22)]"
-              />
+              <div className="relative z-10">
+                <EbookCover
+                  ebook={ebook}
+                  priority
+                  size="card"
+                  className={
+                    ebook.coverIsTransparent
+                      ? 'h-[260px] w-auto sm:h-[280px]'
+                      : 'h-[248px] w-auto sm:h-[264px]'
+                  }
+                />
+              </div>
             </div>
 
             {/* Download details & actions */}
             <div className="flex flex-col">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-semibold tracking-[0.1em] text-[#46506b] uppercase">
-                <span className="text-[#0d47c8]">Digital Edition · 2027</span>
+                <span className="text-[#0d47c8]">{ebook.edition}</span>
                 <span aria-hidden="true" className="text-[#0b1640]/25">
                   ·
                 </span>
-                <span className="tabular-nums">{EBOOK_CONFIG.pdfPageCount} pages</span>
+                <span className="tabular-nums">{ebook.pdfPageCount} pages</span>
                 <span aria-hidden="true" className="text-[#0b1640]/25">
                   ·
                 </span>
-                <span className="tabular-nums">PDF · {EBOOK_CONFIG.pdfFileSize}</span>
+                <span className="tabular-nums">PDF · {ebook.pdfFileSize}</span>
               </div>
 
               <h2 className="mt-3 font-display text-[clamp(1.65rem,2.8vw,2.15rem)] leading-[1.15] font-bold tracking-[-0.025em] text-[#0b1640]">
-                {EBOOK_CONFIG.title}
+                {ebook.title}
               </h2>
 
               <p className="mt-2.5 max-w-[54ch] text-[15px] leading-[1.65] text-[#46506b]">
-                The Complete Practical Guide to AI Tools, Productivity, AI Agents &amp; Business Automation — First edition, 31 chapters and Appendices A–I.
+                {ebook.subtitle}
               </p>
+
+              {ebook.editionNotice && (
+                <p className="mt-3 flex items-start gap-2 text-[13px] font-medium text-[#9a3412]">
+                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#ea580c]" aria-hidden="true" />
+                  <span>{ebook.editionNotice}</span>
+                </p>
+              )}
 
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <a
-                  href={EBOOK_CONFIG.pdfUrl}
-                  download={EBOOK_CONFIG.pdfFileName}
+                  href={ebook.pdfUrl}
+                  download={ebook.pdfFileName}
                   onClick={() => setDownloaded(true)}
                   className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#ea580c] to-[#d9480f] px-7 py-3.5 text-[15.5px] font-semibold text-white shadow-[0_14px_28px_-14px_rgba(234,88,12,0.55)] transition-all duration-150 hover:from-[#c2410c] hover:to-[#b4390a] active:scale-[0.99] whitespace-nowrap shrink-0"
                 >
@@ -147,7 +153,7 @@ export function ThankYouContent() {
                 </a>
 
                 <a
-                  href={EBOOK_CONFIG.pdfUrl}
+                  href={ebook.pdfUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-[#0b1640]/15 bg-[#f6f8fc] px-6 py-3.5 text-[15px] font-semibold text-[#0b1640] transition-colors duration-150 hover:border-[#0d47c8] hover:text-[#0d47c8] whitespace-nowrap shrink-0"
@@ -171,7 +177,7 @@ export function ThankYouContent() {
                 </div>
               )}
 
-              {/* Quick helpful metadata row */}
+              {/* Helpful delivery notes */}
               <div className="mt-7 grid gap-4 border-t border-[#0b1640]/[0.08] pt-6 text-[13px] text-[#46506b] sm:grid-cols-3">
                 <div className="flex items-start gap-2.5">
                   <HardDriveDownload
@@ -208,7 +214,7 @@ export function ThankYouContent() {
           </div>
         </motion.div>
 
-        {/* What's inside recap pulled from the actual attached PDF */}
+        {/* Inside your copy recap pulled from the actual attached PDF */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -221,25 +227,68 @@ export function ThankYouContent() {
                 Inside your copy
               </p>
               <h3 className="mt-1.5 font-display text-[1.45rem] font-bold tracking-[-0.02em]">
-                9 parts. 31 chapters. Ready to apply.
+                {ebook.partsHeading}
               </h3>
             </div>
             <span className="text-[13px] font-medium text-white/65 tabular-nums">
-              214 pages · First edition
+              {ebook.pdfPageCount} pages · {ebook.edition}
             </span>
           </div>
 
           <div className="mt-6 grid gap-x-8 gap-y-4 border-t border-white/12 pt-6 sm:grid-cols-2 lg:grid-cols-3">
-            {INCLUDED_PARTS.map((item) => (
+            {ebook.parts.map((item) => (
               <div key={item.num} className="leading-snug">
-                <span className="block text-[11.5px] font-semibold tracking-[0.08em] text-[#fb923c] uppercase tabular-nums">
-                  {item.num}
-                </span>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11.5px] font-semibold tracking-[0.08em] text-[#fb923c] uppercase tabular-nums">
+                    {item.num}
+                  </span>
+                  {item.pages && (
+                    <span className="text-[11px] text-white/55 tabular-nums">{item.pages}</span>
+                  )}
+                </div>
                 <p className="mt-1 text-[14px] text-white/85">{item.title}</p>
               </div>
             ))}
           </div>
+
+          {ebook.disclaimer && (
+            <p className="mt-6 border-t border-white/12 pt-4 text-[12px] text-white/55">
+              {ebook.disclaimer}
+            </p>
+          )}
         </motion.div>
+
+        {/* Cross-sell: More guides */}
+        {otherBooks.length > 0 && (
+          <div className="mt-12">
+            <p className="mb-4 text-[12px] font-semibold tracking-[0.14em] text-[#0d47c8] uppercase">
+              Explore more from ThinkEbooks
+            </p>
+            <div className="grid gap-5 sm:grid-cols-2">
+              {otherBooks.map((other) => (
+                <Link
+                  key={other.slug}
+                  href={`/ebooks/${other.slug}`}
+                  className="group flex items-center gap-4 rounded-2xl border border-[#0b1640]/[0.08] bg-white p-4 transition-all hover:border-[#0d47c8]/30 hover:shadow-[0_14px_30px_-22px_rgba(11,22,64,0.28)]"
+                >
+                  <EbookCover ebook={other} size="thumb" />
+                  <div className="min-w-0 flex-1">
+                    <h4 className="font-display text-[1rem] font-bold text-[#0b1640] group-hover:text-[#0d47c8]">
+                      {other.title}
+                    </h4>
+                    <p className="mt-0.5 text-[13px] text-[#646f8a] tabular-nums">
+                      {other.pdfPageCount} pages · ₹{other.priceInr}
+                    </p>
+                    <span className="mt-2 inline-flex items-center gap-1 text-[13px] font-semibold text-[#c2410c]">
+                      View guide
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Return & support note */}
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-[#0b1640]/10 pt-8 text-center sm:flex-row sm:text-left">
