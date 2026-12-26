@@ -132,23 +132,23 @@ export function StoreHero() {
               </Link>
             </motion.div>
 
-            {/* Right book — AI & Automation Mastery 2027 (transparent 3D cutout) */}
+            {/* Right book — AI & Automation Mastery 2027 */}
             <motion.div
-              initial={{ opacity: 0, y: 24, rotate: 6 }}
-              animate={{ opacity: 1, y: 0, rotate: 6 }}
+              initial={{ opacity: 0, y: 24, rotate: 7 }}
+              animate={{ opacity: 1, y: 0, rotate: 7 }}
               transition={{ duration: 0.6, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{ y: -12, rotate: 3, zIndex: 30 }}
-              className="relative z-10 -ml-10 mb-1 origin-bottom-left sm:-ml-12"
+              whileHover={{ y: -12, rotate: 4, zIndex: 30 }}
+              className="relative z-10 -ml-10 mb-2 origin-bottom-left sm:-ml-12"
             >
               <Link
                 href={`/ebooks/${automationBook.slug}`}
                 aria-label={`View ${automationBook.title}`}
-                className="block rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0d47c8]"
+                className="block rounded-[10px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0d47c8]"
               >
                 <EbookCover
                   ebook={automationBook}
                   size="card"
-                  className="h-[208px] sm:h-[258px] lg:h-[276px]"
+                  className="h-[195px] sm:h-[245px] lg:h-[262px]"
                 />
               </Link>
             </motion.div>
