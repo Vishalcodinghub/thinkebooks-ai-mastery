@@ -70,6 +70,7 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-2 shrink-0">
+
             <Link
               href="/ebooks"
               className="hidden items-center gap-1.5 rounded-lg bg-[#0b1640] px-4 py-2.5 text-[13.5px] font-semibold text-white transition-all duration-150 hover:bg-[#ea580c] active:scale-[0.98] whitespace-nowrap shrink-0 sm:inline-flex"

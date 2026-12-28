@@ -19,6 +19,15 @@ interface EbookCatalogSectionProps {
   compactHeading?: boolean;
 }
 
+function isSafeCheckoutUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
 export function EbookCatalogSection({ compactHeading = false }: EbookCatalogSectionProps) {
   const [activeCategory, setActiveCategory] = useState<EbookCategory>('all');
 
@@ -140,23 +149,47 @@ export function EbookCatalogSection({ compactHeading = false }: EbookCatalogSect
                 </p>
               )}
 
-              <div className="mt-auto flex items-end justify-between gap-4 border-t border-[#0b1640]/[0.08] pt-5">
-                <div>
-                  <span className="block text-[11px] font-semibold tracking-[0.08em] text-[#646f8a] uppercase">
-                    One-time price
-                  </span>
-                  <span className="font-display text-[1.65rem] leading-none font-extrabold tracking-[-0.03em] text-[#0b1640] tabular-nums">
-                    ₹{book.priceInr}
-                  </span>
+              <div className="mt-auto border-t border-[#0b1640]/[0.08] pt-5">
+                <div className="flex items-end justify-between gap-4">
+                  <div>
+                    <span className="block text-[11px] font-semibold tracking-[0.08em] text-[#646f8a] uppercase">
+                      One-time price
+                    </span>
+                    <span className="font-display text-[1.65rem] leading-none font-extrabold tracking-[-0.03em] text-[#0b1640] tabular-nums">
+                      ₹{book.priceInr}
+                    </span>
+                  </div>
+
+                  <Link
+                    href={`/ebooks/${book.slug}`}
+                    className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-[#0d47c8] transition-colors hover:text-[#ea580c] whitespace-nowrap shrink-0"
+                  >
+                    <span>Details</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
                 </div>
 
-                <Link
-                  href={`/ebooks/${book.slug}`}
-                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg bg-[#0b1640] px-4 py-2 text-[13.5px] font-semibold text-white transition-colors duration-150 hover:bg-[#ea580c] whitespace-nowrap shrink-0"
-                >
-                  <span>View eBook</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
+                <div className="mt-4">
+                  {isSafeCheckoutUrl(book.paymentLinkUrl) ? (
+                    <a
+                      href={book.paymentLinkUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#ea580c] to-[#d9480f] px-4 py-2 text-[14px] font-semibold text-white shadow-[0_12px_24px_-14px_rgba(234,88,12,0.6)] transition-all duration-150 hover:from-[#c2410c] hover:to-[#b4390a] active:scale-[0.99]"
+                    >
+                      <span>Buy Now · ₹{book.priceInr}</span>
+                      <ArrowRight className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <Link
+                      href={`/ebooks/${book.slug}#buy`}
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#ea580c] to-[#d9480f] px-4 py-2 text-[14px] font-semibold text-white shadow-[0_12px_24px_-14px_rgba(234,88,12,0.6)] transition-all duration-150 hover:from-[#c2410c] hover:to-[#b4390a] active:scale-[0.99]"
+                    >
+                      <span>Buy Now · ₹{book.priceInr}</span>
+                      <ArrowRight className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
+                    </Link>
+                  )}
+                </div>
               </div>
             </div>
           </motion.article>

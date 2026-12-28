@@ -53,9 +53,13 @@ interface EbookDetailViewProps {
 
 export function EbookDetailView({ ebook, otherBooks }: EbookDetailViewProps) {
   const [showSetupNote, setShowSetupNote] = useState(false);
-  const hasPaymentLink =
-    ebook.paymentLinkUrl.startsWith('https://') ||
-    ebook.paymentLinkUrl.startsWith('http://');
+  let hasPaymentLink = false;
+  try {
+    const parsed = new URL(ebook.paymentLinkUrl);
+    hasPaymentLink = parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    hasPaymentLink = false;
+  }
 
   return (
     <>
@@ -125,21 +129,26 @@ export function EbookDetailView({ ebook, otherBooks }: EbookDetailViewProps) {
                   <span className="tabular-nums">PDF ({ebook.pdfFileSize})</span>
                 </div>
 
-                <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <a
-                    href="#buy"
-                    className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#ea580c] to-[#d9480f] px-7 py-3.5 text-[15.5px] font-semibold text-white shadow-[0_14px_28px_-14px_rgba(234,88,12,0.55)] transition-all duration-150 hover:from-[#c2410c] hover:to-[#b4390a] active:scale-[0.98] whitespace-nowrap shrink-0"
-                  >
-                    <span>Buy eBook for ₹{ebook.priceInr}</span>
-                    <ArrowRight className="h-4.5 w-4.5" strokeWidth={2.2} aria-hidden="true" />
-                  </a>
-
-                  <a
-                    href="#contents"
-                    className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-[#0b1640]/14 bg-white px-6 py-3.5 text-[15px] font-semibold text-[#0b1640] transition-colors hover:border-[#0d47c8] hover:text-[#0d47c8] whitespace-nowrap shrink-0"
-                  >
-                    <span>See what’s inside</span>
-                  </a>
+                <div className="mt-7 flex w-full max-w-[300px] flex-col gap-2.5">
+                  {hasPaymentLink ? (
+                    <a
+                      href={ebook.paymentLinkUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#ea580c] to-[#d9480f] px-7 py-3.5 text-[15.5px] font-semibold text-white shadow-[0_14px_28px_-14px_rgba(234,88,12,0.55)] transition-all duration-150 hover:from-[#c2410c] hover:to-[#b4390a] active:scale-[0.98] whitespace-nowrap"
+                    >
+                      <span>Buy Now · ₹{ebook.priceInr}</span>
+                      <ArrowRight className="h-4.5 w-4.5" strokeWidth={2.2} aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <a
+                      href="#buy"
+                      className="inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#ea580c] to-[#d9480f] px-7 py-3.5 text-[15.5px] font-semibold text-white shadow-[0_14px_28px_-14px_rgba(234,88,12,0.55)] transition-all duration-150 hover:from-[#c2410c] hover:to-[#b4390a] active:scale-[0.98] whitespace-nowrap"
+                    >
+                      <span>Buy Now · ₹{ebook.priceInr}</span>
+                      <ArrowRight className="h-4.5 w-4.5" strokeWidth={2.2} aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
 
                 <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-[#0b1640]/[0.08] pt-5 text-[13px] font-medium text-[#46506b]">
@@ -473,7 +482,7 @@ export function EbookDetailView({ ebook, otherBooks }: EbookDetailViewProps) {
                   rel="noopener noreferrer"
                   className="mt-7 inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#ea580c] to-[#d9480f] px-7 py-3.5 text-[15.5px] font-semibold text-white shadow-[0_14px_28px_-14px_rgba(234,88,12,0.55)] transition-all duration-150 hover:from-[#c2410c] hover:to-[#b4390a] active:scale-[0.99]"
                 >
-                  <span>Buy eBook for ₹{ebook.priceInr}</span>
+                  <span>Buy Now · ₹{ebook.priceInr}</span>
                   <ArrowRight className="h-4.5 w-4.5" strokeWidth={2.2} aria-hidden="true" />
                 </a>
               ) : (
@@ -482,7 +491,7 @@ export function EbookDetailView({ ebook, otherBooks }: EbookDetailViewProps) {
                   onClick={() => setShowSetupNote(true)}
                   className="mt-7 inline-flex min-h-[54px] w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#ea580c] to-[#d9480f] px-7 py-3.5 text-[15.5px] font-semibold text-white shadow-[0_14px_28px_-14px_rgba(234,88,12,0.55)] transition-all duration-150 hover:from-[#c2410c] hover:to-[#b4390a] active:scale-[0.99]"
                 >
-                  <span>Buy eBook for ₹{ebook.priceInr}</span>
+                  <span>Buy Now · ₹{ebook.priceInr}</span>
                   <ArrowRight className="h-4.5 w-4.5" strokeWidth={2.2} aria-hidden="true" />
                 </button>
               )}

@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
 import { DM_Sans, Manrope } from 'next/font/google';
-import Script from 'next/script';
 import './globals.css';
 
 const dmSans = DM_Sans({
@@ -44,7 +43,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${dmSans.variable} ${manrope.variable}`}>
       <body suppressHydrationWarning className="min-h-screen bg-[#f6f8fc] text-[#0b1640] antialiased">
         {children}
-        <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
       </body>
     </html>
   );
