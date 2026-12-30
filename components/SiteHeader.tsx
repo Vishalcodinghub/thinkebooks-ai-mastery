@@ -15,7 +15,7 @@ export function SiteHeader() {
   const router = useRouter();
   const { itemCount, openCart } = useCart();
   const { wishlistCount } = useWishlist();
-  const { user, openAuth, logOut } = useAuth();
+  const { user, displayName, openAuth, logOut } = useAuth();
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -70,7 +70,7 @@ export function SiteHeader() {
     }
   };
 
-  const firstName = user?.displayName?.split(' ')[0] || user?.email?.split('@')[0] || 'Account';
+  const firstName = displayName.split(' ')[0] || 'Account';
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#09080f]/88 backdrop-blur-md">

@@ -12,6 +12,7 @@ import {
   createUserWithEmailAndPassword,
   onAuthStateChanged,
   sendEmailVerification,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
@@ -24,8 +25,13 @@ import { handleFirestoreError, OperationType } from '@/lib/firestoreErrors';
 
 export type AuthMode = 'login' | 'signup';
 
+interface SignUpResult {
+  verificationSent: boolean;
+}
+
 interface AuthContextValue {
   user: User | null;
+  displayName: string;
   authReady: boolean;
   profileReady: boolean;
   isAuthOpen: boolean;
@@ -35,8 +41,10 @@ interface AuthContextValue {
   setAuthMode: (mode: AuthMode) => void;
   signInWithGoogle: () => Promise<void>;
   signInWithEmail: (email: string, password: string) => Promise<void>;
-  signUpWithEmail: (name: string, email: string, password: string) => Promise<void>;
+  signUpWithEmail: (name: string, email: string, password: string) => Promise<SignUpResult>;
+  sendPasswordReset: (email: string) => Promise<void>;
   resendVerificationEmail: () => Promise<void>;
+  reloadUser: () => Promise<boolean>;
   logOut: () => Promise<void>;
 }
 
@@ -67,6 +75,8 @@ async function syncUserProfile(user: User, preferredName?: string): Promise<void
   const photoURL = sanitizePhotoURL(user.photoURL);
 
   try {
+    // Ensure the fresh Firebase ID token is attached before the Firestore write
+    await user.getIdToken();
     const snap = await getDoc(ref);
     if (!snap.exists()) {
       await setDoc(ref, {
@@ -99,6 +109,7 @@ async function syncUserProfile(user: User, preferredName?: string): Promise<void
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
+  const [displayNameOverride, setDisplayNameOverride] = useState<string>('');
   const [authReady, setAuthReady] = useState(false);
   const [profileReady, setProfileReady] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
@@ -109,11 +120,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setUser(nextUser);
       setAuthReady(true);
       setProfileReady(false);
-      if (nextUser && nextUser.emailVerified) {
+      if (!nextUser) {
+        setDisplayNameOverride('');
+        return;
+      }
+      if (nextUser.emailVerified) {
         void syncUserProfile(nextUser)
           .then(() => setProfileReady(true))
           .catch((err) => {
-            console.error('Failed to sync profile:', err);
+            console.error('Background profile sync warning:', err);
           });
       }
     });
@@ -131,32 +146,57 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signInWithGoogle = useCallback(async () => {
     const credential = await signInWithPopup(auth, googleProvider);
-    await syncUserProfile(credential.user);
-    setProfileReady(true);
+    setUser(credential.user);
+    setDisplayNameOverride('');
     setIsAuthOpen(false);
+    // Sync Firestore profile in the background so transient rule/network delays never block login
+    void syncUserProfile(credential.user)
+      .then(() => setProfileReady(true))
+      .catch((err) => console.error('Profile sync after Google sign-in:', err));
   }, []);
 
   const signInWithEmail = useCallback(async (email: string, password: string) => {
     const credential = await signInWithEmailAndPassword(auth, email.trim(), password);
-    if (credential.user.emailVerified) {
-      await syncUserProfile(credential.user);
-      setProfileReady(true);
-    }
+    setUser(credential.user);
+    setDisplayNameOverride('');
     setIsAuthOpen(false);
+    if (credential.user.emailVerified) {
+      void syncUserProfile(credential.user)
+        .then(() => setProfileReady(true))
+        .catch((err) => console.error('Profile sync after email sign-in:', err));
+    }
   }, []);
 
   const signUpWithEmail = useCallback(
-    async (name: string, email: string, password: string) => {
+    async (name: string, email: string, password: string): Promise<SignUpResult> => {
       const cleanName = name.trim().slice(0, 100);
       const credential = await createUserWithEmailAndPassword(auth, email.trim(), password);
       if (cleanName) {
-        await updateProfile(credential.user, { displayName: cleanName });
+        try {
+          await updateProfile(credential.user, { displayName: cleanName });
+          setDisplayNameOverride(cleanName);
+        } catch (profileErr) {
+          console.error('Display name update warning:', profileErr);
+        }
       }
-      await sendEmailVerification(credential.user);
-      setIsAuthOpen(false);
+      setUser(credential.user);
+
+      let verificationSent = false;
+      try {
+        await sendEmailVerification(credential.user);
+        verificationSent = true;
+      } catch (verifyErr) {
+        console.error('Verification email warning:', verifyErr);
+      }
+
+      return { verificationSent };
     },
     []
   );
+
+  const sendPasswordReset = useCallback(async (email: string) => {
+    await sendPasswordResetEmail(auth, email.trim());
+  }, []);
 
   const resendVerificationEmail = useCallback(async () => {
     if (auth.currentUser && !auth.currentUser.emailVerified) {
@@ -164,14 +204,39 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  const reloadUser = useCallback(async (): Promise<boolean> => {
+    if (!auth.currentUser) return false;
+    await auth.currentUser.reload();
+    await auth.currentUser.getIdToken(true);
+    const refreshed = auth.currentUser;
+    setUser(refreshed);
+    if (refreshed.emailVerified) {
+      try {
+        await syncUserProfile(refreshed);
+        setProfileReady(true);
+      } catch (err) {
+        console.error('Profile sync after reload:', err);
+      }
+      return true;
+    }
+    return false;
+  }, []);
+
   const logOut = useCallback(async () => {
     setProfileReady(false);
+    setDisplayNameOverride('');
     await signOut(auth);
   }, []);
+
+  const displayName = useMemo(() => {
+    if (!user) return '';
+    return sanitizeDisplayName(displayNameOverride || user.displayName, user.email);
+  }, [user, displayNameOverride]);
 
   const value = useMemo<AuthContextValue>(
     () => ({
       user,
+      displayName,
       authReady,
       profileReady,
       isAuthOpen,
@@ -182,11 +247,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       signInWithGoogle,
       signInWithEmail,
       signUpWithEmail,
+      sendPasswordReset,
       resendVerificationEmail,
+      reloadUser,
       logOut,
     }),
     [
       user,
+      displayName,
       authReady,
       profileReady,
       isAuthOpen,
@@ -196,7 +264,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       signInWithGoogle,
       signInWithEmail,
       signUpWithEmail,
+      sendPasswordReset,
       resendVerificationEmail,
+      reloadUser,
       logOut,
     ]
   );

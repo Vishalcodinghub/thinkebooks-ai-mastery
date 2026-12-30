@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowUpRight,
@@ -9,6 +10,7 @@ import {
   Info,
   Lock,
   LogOut,
+  RefreshCw,
   Trash2,
 } from 'lucide-react';
 import { useAuth } from '@/components/AuthContext';
@@ -18,16 +20,42 @@ import { SiteHeader } from '@/components/SiteHeader';
 import { useWishlist } from '@/components/WishlistProvider';
 
 export default function LibraryPage() {
-  const { user, authReady, openAuth, resendVerificationEmail, logOut } = useAuth();
+  const {
+    user,
+    displayName,
+    authReady,
+    openAuth,
+    resendVerificationEmail,
+    reloadUser,
+    logOut,
+  } = useAuth();
   const { items: wishlistItems, removeFromWishlist } = useWishlist();
-  const [verificationSent, setVerificationSent] = useState(false);
+  const [verificationStatus, setVerificationStatus] = useState('');
+  const [checking, setChecking] = useState(false);
 
   const handleResend = async () => {
     try {
       await resendVerificationEmail();
-      setVerificationSent(true);
+      setVerificationStatus('Verification link sent! Please check your inbox and spam folder.');
     } catch {
-      setVerificationSent(false);
+      setVerificationStatus('Could not send email right now. Please wait a moment and try again.');
+    }
+  };
+
+  const handleCheckVerified = async () => {
+    setChecking(true);
+    setVerificationStatus('');
+    try {
+      const verified = await reloadUser();
+      setVerificationStatus(
+        verified
+          ? 'Email verified! Your wishlist is now synced to the cloud.'
+          : 'Not verified yet. Open the link in your email inbox, then tap Check again.'
+      );
+    } catch {
+      setVerificationStatus('Could not refresh account status right now.');
+    } finally {
+      setChecking(false);
     }
   };
 
@@ -49,21 +77,40 @@ export default function LibraryPage() {
         {user && !user.emailVerified && (
           <div
             role="status"
-            className="mt-6 flex flex-col items-start justify-between gap-3 rounded-2xl border border-amber-300/30 bg-amber-500/10 p-4 text-[13.5px] text-amber-100 sm:flex-row sm:items-center"
+            className="mt-6 flex flex-col gap-3 rounded-2xl border border-amber-300/30 bg-amber-500/10 p-4 text-[13.5px] text-amber-100 sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="flex items-start gap-2.5">
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
-              <span>
-                Verify your email address (<strong>{user.email}</strong>) and refresh to enable cloud wishlist sync.
-              </span>
+              <div>
+                <p>
+                  Verify your email address (<strong>{user.email}</strong>) to enable cloud wishlist sync across devices.
+                </p>
+                {verificationStatus && (
+                  <p className="mt-1 text-[12.5px] text-amber-200">{verificationStatus}</p>
+                )}
+              </div>
             </div>
-            <button
-              type="button"
-              onClick={handleResend}
-              className="shrink-0 cursor-pointer rounded-lg border border-amber-200/35 px-3 py-1.5 text-[12.5px] font-semibold text-white hover:bg-amber-300/15"
-            >
-              {verificationSent ? 'Email sent' : 'Resend link'}
-            </button>
+            <div className="flex shrink-0 items-center gap-2">
+              <button
+                type="button"
+                onClick={handleCheckVerified}
+                disabled={checking}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-amber-300/20 px-3 py-1.5 text-[12.5px] font-semibold text-white hover:bg-amber-300/30 disabled:opacity-60"
+              >
+                <RefreshCw
+                  className={`h-3.5 w-3.5 ${checking ? 'animate-spin' : ''}`}
+                  aria-hidden="true"
+                />
+                <span>Check status</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleResend}
+                className="cursor-pointer rounded-lg border border-amber-200/35 px-3 py-1.5 text-[12.5px] font-semibold text-white hover:bg-amber-300/15"
+              >
+                Resend link
+              </button>
+            </div>
           </div>
         )}
 
@@ -85,9 +132,7 @@ export default function LibraryPage() {
                   {user ? <BookOpen className="h-5 w-5" /> : <Lock className="h-5 w-5" />}
                 </div>
                 <p className="font-display text-[1.1rem] font-bold text-white">
-                  {user
-                    ? 'Your verified downloads appear here'
-                    : 'Sign in to access your account'}
+                  {user ? 'Your verified downloads appear here' : 'Sign in to access your account'}
                 </p>
                 <p className="mt-1.5 max-w-[42ch] text-[14px] leading-[1.6] text-[#9c96b0]">
                   Already bought an eBook? Use the instant download link on your Razorpay thank-you page anytime to save your PDF offline.
@@ -186,10 +231,28 @@ export default function LibraryPage() {
 
               {user ? (
                 <>
-                  <h2 className="mt-2 font-display text-[1.45rem] font-bold text-white">
-                    {user.displayName || user.email?.split('@')[0] || 'Reader'}
-                  </h2>
-                  <p className="mt-1 break-all text-[13.5px] text-[#8b859e]">{user.email}</p>
+                  <div className="mt-3 flex items-center gap-3.5">
+                    {user.photoURL ? (
+                      <Image
+                        src={user.photoURL}
+                        alt={displayName || 'Reader avatar'}
+                        width={44}
+                        height={44}
+                        referrerPolicy="no-referrer"
+                        className="h-11 w-11 shrink-0 rounded-full border border-white/[0.15] object-cover"
+                      />
+                    ) : (
+                      <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#b9a5ff]/35 bg-[#b9a5ff]/15 font-display text-[1rem] font-bold text-[#cbbaff]">
+                        {(displayName || 'R').charAt(0).toUpperCase()}
+                      </span>
+                    )}
+                    <div className="min-w-0">
+                      <h2 className="truncate font-display text-[1.25rem] font-bold text-white">
+                        {displayName}
+                      </h2>
+                      <p className="truncate text-[13px] text-[#8b859e]">{user.email}</p>
+                    </div>
+                  </div>
                   <p className="mt-4 border-t border-white/[0.08] pt-4 text-[12.5px] leading-[1.55] text-[#8b859e]">
                     {user.emailVerified
                       ? 'Your wishlist is synced to your account in Firebase.'
