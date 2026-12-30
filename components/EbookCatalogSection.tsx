@@ -2,199 +2,272 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-import { motion } from 'motion/react';
+import {
+  ArrowUpRight,
+  BookOpen,
+  Bot,
+  Check,
+  Code2,
+  GraduationCap,
+  Heart,
+  Layers,
+  ShoppingBag,
+  Sparkles,
+  Workflow,
+} from 'lucide-react';
 import { EBOOKS, type EbookCategory } from '@/lib/ebooks';
-import { cn } from '@/lib/utils';
+import { useCart } from './CartProvider';
 import { EbookCover } from './EbookCover';
+import { useWishlist } from './WishlistProvider';
 
-const FILTER_TABS: { id: EbookCategory; label: string }[] = [
-  { id: 'all', label: 'All Guides' },
-  { id: 'automation', label: 'Automation' },
-  { id: 'claude', label: 'Claude AI' },
-  { id: 'students', label: 'Students' },
+type FilterId = EbookCategory | 'prompting' | 'workflows';
+
+const CATEGORY_TILES: {
+  id: FilterId;
+  title: string;
+  subtitle: string;
+  icon: typeof Sparkles;
+}[] = [
+  { id: 'all', title: 'All Guides', subtitle: 'Full ThinkEbooks shelf', icon: Layers },
+  { id: 'automation', title: 'Automation', subtitle: 'Zapier, Make & n8n', icon: Workflow },
+  { id: 'claude', title: 'Claude AI', subtitle: 'Projects & Claude Code', icon: Bot },
+  { id: 'students', title: 'Students', subtitle: 'Exam & recall prompts', icon: GraduationCap },
+  { id: 'prompting', title: 'Prompting', subtitle: 'Structured frameworks', icon: Sparkles },
+  { id: 'workflows', title: 'Coding & MCP', subtitle: 'Practical AI builds', icon: Code2 },
 ];
 
-interface EbookCatalogSectionProps {
-  compactHeading?: boolean;
-}
+export function EbookCatalogSection() {
+  const { hasItem, toggleItem } = useCart();
+  const { hasWishlisted, toggleWishlist } = useWishlist();
+  const [activeFilter, setActiveFilter] = useState<FilterId>('all');
 
-function isSafeCheckoutUrl(url: string): boolean {
-  try {
-    const parsed = new URL(url);
-    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
-  } catch {
-    return false;
-  }
-}
+  const visibleBooks = EBOOKS.filter((book) => {
+    if (activeFilter === 'all') return true;
+    if (activeFilter === 'prompting') {
+      return book.slug === 'mastering-claude-2027' || book.slug === 'students-ai-prompt-bible-part-1';
+    }
+    if (activeFilter === 'workflows') {
+      return book.slug === 'ai-automation-mastery-2027' || book.slug === 'mastering-claude-2027';
+    }
+    return book.category === activeFilter;
+  });
 
-export function EbookCatalogSection({ compactHeading = false }: EbookCatalogSectionProps) {
-  const [activeCategory, setActiveCategory] = useState<EbookCategory>('all');
-
-  const filteredBooks =
-    activeCategory === 'all'
-      ? EBOOKS
-      : EBOOKS.filter((book) => book.category === activeCategory);
+  const handleCategoryClick = (id: FilterId) => {
+    setActiveFilter(id);
+    const target = document.getElementById('bestsellers');
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   return (
-    <section
-      id="library"
-      className="mx-auto max-w-[1180px] scroll-mt-20 px-5 py-18 sm:px-8 sm:py-24"
-    >
-      <div className="flex flex-col justify-between gap-6 border-b border-[#0b1640]/[0.08] pb-8 md:flex-row md:items-end">
-        <div>
-          <p className="mb-3 text-[12px] font-semibold tracking-[0.14em] text-[#c2410c] uppercase">
-            The Library
+    <>
+      {/* 01 / THE CATALOG */}
+      <section id="categories" className="mx-auto max-w-[1200px] scroll-mt-20 px-5 pt-20 pb-8 sm:px-8 sm:pt-24">
+        <div className="mb-10 max-w-[640px]">
+          <p className="text-[11px] font-semibold tracking-[0.16em] text-[#b9a5ff] uppercase">
+            01 · The Catalog
           </p>
-          {compactHeading ? (
-            <h1 className="font-display text-[clamp(2.2rem,4vw,3.3rem)] leading-[1.06] font-extrabold tracking-[-0.03em] text-[#0b1640] [text-wrap:balance]">
-              All ThinkEbooks <span className="text-[#0d47c8]">guides.</span>
-            </h1>
-          ) : (
-            <h2 className="font-display text-[clamp(2rem,3.4vw,2.9rem)] leading-[1.08] font-bold tracking-[-0.03em] text-[#0b1640] [text-wrap:balance]">
-              Choose your next <span className="text-[#0d47c8]">practical guide.</span>
-            </h2>
-          )}
-          <p className="mt-3 max-w-[54ch] text-[15.5px] leading-[1.65] text-[#46506b]">
-            Every eBook opens on its own page with full contents, honest scope details, and instant PDF delivery after checkout.
+          <h2 className="mt-2.5 font-display text-[clamp(2rem,3.8vw,2.85rem)] leading-[1.08] font-extrabold tracking-[-0.03em] text-white">
+            Find your next rabbit hole.
+          </h2>
+          <p className="mt-3 text-[15.5px] leading-[1.6] text-[#9c96b0]">
+            Explore focused AI guides built for how you study, work, and automate.
           </p>
         </div>
 
-        {/* Clean underline category filter tabs */}
-        <div
-          role="tablist"
-          aria-label="Filter eBooks by category"
-          className="flex flex-wrap items-center gap-5"
-        >
-          {FILTER_TABS.map((tab) => {
-            const isSelected = activeCategory === tab.id;
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {CATEGORY_TILES.map((tile) => {
+            const Icon = tile.icon;
+            const isActive = activeFilter === tile.id;
             return (
               <button
-                key={tab.id}
+                key={tile.id}
                 type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => setActiveCategory(tab.id)}
-                className={cn(
-                  'relative cursor-pointer pb-2 text-[14px] font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0d47c8]',
-                  isSelected ? 'text-[#0b1640]' : 'text-[#646f8a] hover:text-[#0b1640]'
-                )}
+                onClick={() => handleCategoryClick(tile.id)}
+                className={`group flex cursor-pointer items-start justify-between rounded-2xl border p-5 text-left transition-all duration-200 ${
+                  isActive
+                    ? 'border-[#b9a5ff]/55 bg-[#19152a]'
+                    : 'border-white/[0.08] bg-[#110f1a] hover:border-[#b9a5ff]/35 hover:bg-[#161322]'
+                }`}
               >
-                {tab.label}
-                {isSelected && (
-                  <motion.span
-                    layoutId="catalog-filter-underline"
-                    transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute inset-x-0 bottom-0 h-[2px] bg-[#ea580c]"
-                  />
-                )}
+                <div>
+                  <span
+                    className={`mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${
+                      isActive
+                        ? 'border-[#b9a5ff]/45 bg-[#b9a5ff]/15 text-[#cbbaff]'
+                        : 'border-white/[0.08] bg-[#0b0913] text-[#b9a5ff] group-hover:border-[#b9a5ff]/30'
+                    }`}
+                  >
+                    <Icon className="h-4.5 w-4.5" aria-hidden="true" />
+                  </span>
+                  <h3 className="font-display text-[1.08rem] font-bold text-white">
+                    {tile.title}
+                  </h3>
+                  <p className="mt-1 text-[13.5px] text-[#8b859e]">{tile.subtitle}</p>
+                </div>
+                <ArrowUpRight
+                  className="h-4.5 w-4.5 shrink-0 text-[#7d7794] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#b9a5ff]"
+                  aria-hidden="true"
+                />
               </button>
             );
           })}
         </div>
-      </div>
+      </section>
 
-      {/* Uniform editorial product grid */}
-      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-        {filteredBooks.map((book, idx) => (
-          <motion.article
-            key={book.slug}
-            layout
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
-            className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#0b1640]/[0.08] bg-white shadow-[0_18px_42px_-30px_rgba(11,22,64,0.22)] transition-all duration-200 hover:-translate-y-1 hover:border-[#0d47c8]/28 hover:shadow-[0_24px_50px_-28px_rgba(11,22,64,0.32)]"
-          >
-            {/* Cover stage */}
-            <Link
-              href={`/ebooks/${book.slug}`}
-              className="relative flex h-[288px] items-center justify-center overflow-hidden bg-[linear-gradient(155deg,#eef2fa_0%,#e4ebf8_55%,#f7efe8_100%)] p-6"
-              aria-label={`Open ${book.title}`}
+      {/* 02 / THE BESTSELLERS */}
+      <section
+        id="bestsellers"
+        className="mx-auto max-w-[1200px] scroll-mt-20 px-5 pt-16 pb-20 sm:px-8 sm:pt-20 sm:pb-24"
+      >
+        <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p className="text-[11px] font-semibold tracking-[0.16em] text-[#b9a5ff] uppercase">
+              02 · The Bestsellers
+            </p>
+            <h2 className="mt-2.5 font-display text-[clamp(2rem,3.8vw,2.85rem)] leading-[1.08] font-extrabold tracking-[-0.03em] text-white">
+              The guides everyone’s reading.
+            </h2>
+            <p className="mt-3 text-[15.5px] leading-[1.6] text-[#9c96b0]">
+              Practical ThinkEbooks PDF editions — instant download, one-time payment.
+            </p>
+          </div>
+
+          {activeFilter !== 'all' && (
+            <button
+              type="button"
+              onClick={() => setActiveFilter('all')}
+              className="self-start cursor-pointer text-[13.5px] font-semibold text-[#b9a5ff] underline-offset-4 hover:underline sm:self-auto"
             >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[radial-gradient(circle,rgba(13,71,200,0.14)_0%,transparent_72%)]"
-              />
-              <div className="transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-[1.02]">
-                <EbookCover ebook={book} size="card" />
-              </div>
-            </Link>
+              Show all {EBOOKS.length} guides
+            </button>
+          )}
+        </div>
 
-            {/* Card details */}
-            <div className="flex flex-1 flex-col p-6">
-              <p className="text-[11.5px] font-semibold tracking-[0.09em] text-[#46506b] uppercase tabular-nums">
-                <span className="text-[#0d47c8]">{book.categoryLabel}</span>
-                <span className="mx-1.5 text-[#0b1640]/25">·</span>
-                {book.pdfPageCount} pages
-                <span className="mx-1.5 text-[#0b1640]/25">·</span>
-                {book.pdfFileSize}
-              </p>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {visibleBooks.map((book, index) => {
+            const inCart = hasItem(book.slug);
+            const wishlisted = hasWishlisted(book.slug);
 
-              <h3 className="mt-2.5 font-display text-[1.28rem] leading-[1.22] font-bold tracking-[-0.02em] text-[#0b1640]">
-                <Link
-                  href={`/ebooks/${book.slug}`}
-                  className="transition-colors hover:text-[#0d47c8]"
-                >
-                  {book.title}
-                </Link>
-              </h3>
+            return (
+              <article
+                key={book.slug}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#110f1a] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#b9a5ff]/35"
+              >
+                {/* Framed cover stage */}
+                <div className="relative flex h-[288px] items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_50%_40%,rgba(130,98,225,0.2)_0%,rgba(20,17,32,0.95)_75%)] p-6">
+                  <span className="absolute left-4 top-4 text-[10.5px] font-semibold tracking-[0.14em] text-[#b5afc7]/80 uppercase tabular-nums">
+                    0{index + 1} · ThinkEbooks
+                  </span>
 
-              <p className="mt-2.5 text-[14.5px] leading-[1.62] text-[#46506b]">
-                {book.cardSummary}
-              </p>
-
-              {book.editionNotice && (
-                <p className="mt-3 text-[12.5px] font-medium text-[#c2410c]">
-                  Part 1 PDF · Foundations + Prompts 1–50
-                </p>
-              )}
-
-              <div className="mt-auto border-t border-[#0b1640]/[0.08] pt-5">
-                <div className="flex items-end justify-between gap-4">
-                  <div>
-                    <span className="block text-[11px] font-semibold tracking-[0.08em] text-[#646f8a] uppercase">
-                      One-time price
-                    </span>
-                    <span className="font-display text-[1.65rem] leading-none font-extrabold tracking-[-0.03em] text-[#0b1640] tabular-nums">
-                      ₹{book.priceInr}
-                    </span>
-                  </div>
+                  {/* Wishlist toggle */}
+                  <button
+                    type="button"
+                    onClick={() => toggleWishlist(book.slug)}
+                    aria-label={
+                      wishlisted
+                        ? `Remove ${book.title} from wishlist`
+                        : `Add ${book.title} to wishlist`
+                    }
+                    aria-pressed={wishlisted}
+                    className={`absolute right-4 top-4 z-10 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border transition-colors ${
+                      wishlisted
+                        ? 'border-[#b9a5ff]/60 bg-[#b9a5ff] text-[#0b0914]'
+                        : 'border-white/[0.14] bg-[#0b0913]/80 text-[#d8d3e8] hover:border-[#b9a5ff]/55 hover:text-[#b9a5ff]'
+                    }`}
+                  >
+                    <Heart
+                      className={`h-4 w-4 ${wishlisted ? 'fill-current' : ''}`}
+                      aria-hidden="true"
+                    />
+                  </button>
 
                   <Link
                     href={`/ebooks/${book.slug}`}
-                    className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-[#0d47c8] transition-colors hover:text-[#ea580c] whitespace-nowrap shrink-0"
+                    className="relative transition-transform duration-300 group-hover:scale-[1.03]"
                   >
-                    <span>Details</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    <EbookCover ebook={book} size="card" className="h-[220px]" />
                   </Link>
                 </div>
 
-                <div className="mt-4">
-                  {isSafeCheckoutUrl(book.paymentLinkUrl) ? (
-                    <a
-                      href={book.paymentLinkUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#ea580c] to-[#d9480f] px-4 py-2 text-[14px] font-semibold text-white shadow-[0_12px_24px_-14px_rgba(234,88,12,0.6)] transition-all duration-150 hover:from-[#c2410c] hover:to-[#b4390a] active:scale-[0.99]"
-                    >
-                      <span>Buy Now · ₹{book.priceInr}</span>
-                      <ArrowRight className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
-                    </a>
-                  ) : (
-                    <Link
-                      href={`/ebooks/${book.slug}#buy`}
-                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#ea580c] to-[#d9480f] px-4 py-2 text-[14px] font-semibold text-white shadow-[0_12px_24px_-14px_rgba(234,88,12,0.6)] transition-all duration-150 hover:from-[#c2410c] hover:to-[#b4390a] active:scale-[0.99]"
-                    >
-                      <span>Buy Now · ₹{book.priceInr}</span>
-                      <ArrowRight className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
-                    </Link>
-                  )}
+                {/* Details */}
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-semibold tracking-[0.12em] uppercase">
+                    <span className="text-[#b9a5ff]">{book.categoryLabel}</span>
+                    <span className="text-[#8b859e] tabular-nums">
+                      {book.pdfPageCount} pages · PDF
+                    </span>
+                  </div>
+
+                  <Link href={`/ebooks/${book.slug}`} className="mt-2.5 block">
+                    <h3 className="font-display text-[1.28rem] leading-[1.22] font-bold tracking-[-0.02em] text-white transition-colors group-hover:text-[#cbbaff]">
+                      {book.title}
+                    </h3>
+                  </Link>
+
+                  <p className="mt-2.5 text-[14px] leading-[1.6] text-[#9c96b0]">
+                    {book.cardSummary}
+                  </p>
+
+                  {/* Price & stacked Buy Now above Add to Cart */}
+                  <div className="mt-auto pt-6">
+                    <div className="mb-4 flex items-baseline justify-between border-t border-white/[0.08] pt-4">
+                      <span className="font-display text-[1.7rem] leading-none font-extrabold tracking-[-0.03em] text-white tabular-nums">
+                        ₹{book.priceInr}
+                      </span>
+                      <Link
+                        href={`/ebooks/${book.slug}/sample`}
+                        className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#b5afc7] transition-colors hover:text-[#b9a5ff]"
+                      >
+                        <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Read sample</span>
+                      </Link>
+                    </div>
+
+                    <div className="space-y-2.5">
+                      {/* Buy Now directly ABOVE Add to Cart */}
+                      <a
+                        href={book.paymentLinkUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#b9a5ff] px-5 py-2.5 text-[14.5px] font-semibold text-[#0b0914] transition-colors hover:bg-[#cbbaff]"
+                      >
+                        <span>Buy Now</span>
+                        <ArrowUpRight className="h-4 w-4" strokeWidth={2.3} aria-hidden="true" />
+                      </a>
+
+                      {/* Add to Cart toggles add / remove directly */}
+                      <button
+                        type="button"
+                        onClick={() => toggleItem(book.slug)}
+                        aria-pressed={inCart}
+                        className={`inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl border px-5 py-2.5 text-[14px] font-semibold transition-colors ${
+                          inCart
+                            ? 'border-[#b9a5ff]/45 bg-[#b9a5ff]/[0.12] text-[#d6cbff] hover:bg-[#b9a5ff]/[0.18]'
+                            : 'border-white/[0.12] bg-transparent text-[#e5e0f4] hover:border-[#b9a5ff]/40 hover:text-white'
+                        }`}
+                      >
+                        {inCart ? (
+                          <>
+                            <Check className="h-4 w-4 text-[#b9a5ff]" strokeWidth={2.5} aria-hidden="true" />
+                            <span>Added to Cart · Remove</span>
+                          </>
+                        ) : (
+                          <>
+                            <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+                            <span>Add to Cart</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
-          </motion.article>
-        ))}
-      </div>
-    </section>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    </>
   );
 }

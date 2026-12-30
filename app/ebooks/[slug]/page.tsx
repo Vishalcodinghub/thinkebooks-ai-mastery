@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { EbookDetailView } from '@/components/EbookDetailView';
+import { FinalCtaAndFooter } from '@/components/FinalCtaAndFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { EBOOKS, getEbookBySlug, getOtherEbooks } from '@/lib/ebooks';
 
@@ -42,9 +43,10 @@ export default async function EbookProductPage({ params }: EbookPageProps) {
   const otherBooks = getOtherEbooks(slug);
 
   return (
-    <div className="min-h-screen bg-[#f6f8fc] text-[#0b1640]">
+    <div className="min-h-screen bg-[#09080f] text-[#f5f3ff]">
       <SiteHeader />
       <EbookDetailView ebook={ebook} otherBooks={otherBooks} />
+      <FinalCtaAndFooter />
     </div>
   );
 }

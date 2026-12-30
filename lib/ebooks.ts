@@ -38,6 +38,14 @@ export interface EbookFaqItem {
   answer: string;
 }
 
+export interface EbookSample {
+  kicker: string;
+  title: string;
+  chapterLabel: string;
+  paragraphs: string[];
+  endLabel: string;
+}
+
 export interface EbookProduct {
   slug: string;
   category: Exclude<EbookCategory, 'all'>;
@@ -82,6 +90,7 @@ export interface EbookProduct {
   quote: { text: string; caption: string };
   disclaimer?: string;
   editionNotice?: string;
+  sample: EbookSample;
   faqs: EbookFaqItem[];
 }
 
@@ -194,6 +203,17 @@ export const EBOOKS: EbookProduct[] = [
     quote: {
       text: 'Learn the tools. Save your time. Work smarter in 2027.',
       caption: 'Digital edition · 214 pages · Instant PDF download',
+    },
+    sample: {
+      kicker: 'Sample · AI & Automation Mastery 2027',
+      title: 'Start with one workflow worth automating',
+      chapterLabel: 'Part 1 Overview',
+      paragraphs: [
+        'Before opening Zapier, Make, or n8n, look at one repetitive task you already do every week. Write down what starts it, the exact steps you take, and what “done” looks like. Clear inputs beat complicated tools every time.',
+        'Across 9 parts and 31 chapters, this guide walks from everyday AI assistants for research, writing, and planning into multi-step AI agents and five complete step-by-step automation projects you can adapt to freelance or business work.',
+        'When you finish reading Part 1, pick one small 20-minute workflow to test before automating a larger process. Every small system you trust frees up focus for deeper work — and Appendices A–I keep 50 prompts, checklists, and tool directories within reach.',
+      ],
+      endLabel: 'End of sample · 214-page full PDF available below',
     },
     faqs: [
       {
@@ -329,6 +349,17 @@ export const EBOOKS: EbookProduct[] = [
     },
     disclaimer:
       'Independent educational guide published by ThinkEbooks. Not affiliated with, sponsored, or endorsed by Anthropic.',
+    sample: {
+      kicker: 'Sample · Mastering Claude (2027 Edition)',
+      title: 'Brief clearly before you ask',
+      chapterLabel: 'Part 1 & 2 Preview',
+      paragraphs: [
+        'Most disappointing AI answers come from missing context, not weak models. A clear brief names six things: the role you want Claude to take, the background context, the exact task, constraints to respect, output format, and a brief example when tone matters.',
+        'Parts 1–4 of this 131-page independent guide require zero coding background. They show how to turn rough notes into structured reports, work cleanly with PDFs and spreadsheets, apply XML-style tags, and draw from a 40-prompt core library.',
+        'When you are ready to go further, Parts 5–6 introduce HTML, Python, and JavaScript builds, safe plan-mode habits in Claude Code, ongoing knowledge inside Projects, AI agent permissions, and MCP basics — followed by five end-to-end projects and a 30-day roadmap.',
+      ],
+      endLabel: 'End of sample · 131-page full PDF available below',
+    },
     faqs: [
       {
         question: 'Do I need a paid Claude plan to use this book?',
@@ -458,6 +489,17 @@ export const EBOOKS: EbookProduct[] = [
     },
     editionNotice:
       'Edition note: This download is Part 1 of the series (Foundations + Prompts 1–50, 26-page PDF).',
+    sample: {
+      kicker: "Sample · The Student's AI Prompt Bible — Part 1",
+      title: 'Make your brain do the thinking first',
+      chapterLabel: 'Foundations Preview',
+      paragraphs: [
+        'Copying an AI-generated answer saves five minutes today and costs you marks on exam day. Part 1 is built around a four-step ethical loop: Try First, Ask AI, Verify, and Rewrite Yourself — turning ChatGPT, Gemini, or Claude into a patient tutor instead of a shortcut.',
+        'Using the six-part Ultimate Prompt Formula (Role, Context, Task, Constraints, Format, Example), Chapter 1 equips you with Prompts 01–25 for breaking down difficult subjects — including the Three-Level Explainer, Analogy Builder, Socratic Tutor, and Bilingual Bridge.',
+        'Chapter 2 adds Prompts 26–50 focused on active recall quizzes, spaced review schedules, Feynman gap checks, and weakness trackers. Every single prompt includes what it does, when to use it, a concrete example, and a pro tip, backed by a quick-reference index.',
+      ],
+      endLabel: 'End of sample · Part 1 (26-page PDF) available below',
+    },
     faqs: [
       {
         question: 'Which prompts are included in this download?',

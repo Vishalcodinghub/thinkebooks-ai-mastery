@@ -1,40 +1,36 @@
 'use client';
 
 import { useState } from 'react';
-import { Plus } from 'lucide-react';
+import { Minus, Plus } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { STORE_FAQS, type EbookFaqItem } from '@/lib/ebooks';
+import type { EbookFaqItem } from '@/lib/ebooks';
 
 interface FaqSectionProps {
-  items?: EbookFaqItem[];
-  subtitle?: string;
+  items: EbookFaqItem[];
 }
 
-export function FaqSection({
-  items = STORE_FAQS,
-  subtitle = 'Quick answers about digital delivery, payments, and reading your guides.',
-}: FaqSectionProps) {
+export function FaqSection({ items }: FaqSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
     <section
       id="faq"
-      className="mx-auto max-w-[1180px] scroll-mt-20 px-5 py-20 sm:px-8 sm:py-28"
+      className="mx-auto max-w-[1200px] scroll-mt-20 border-t border-white/[0.08] px-5 py-20 sm:px-8 sm:py-24"
     >
-      <div className="grid items-start gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
+      <div className="grid gap-10 lg:grid-cols-[0.4fr_0.6fr] lg:gap-14">
         <div>
-          <p className="mb-3 text-[12px] font-semibold tracking-[0.14em] text-[#c2410c] uppercase">
-            Good to know
+          <p className="text-[11px] font-semibold tracking-[0.16em] text-[#b9a5ff] uppercase">
+            Questions
           </p>
-          <h2 className="font-display text-[clamp(2rem,3.4vw,2.9rem)] leading-[1.08] font-bold tracking-[-0.03em] text-[#0b1640] [text-wrap:balance]">
-            Questions, <span className="text-[#0d47c8]">answered.</span>
+          <h2 className="mt-2.5 font-display text-[clamp(1.85rem,3.4vw,2.45rem)] leading-[1.1] font-extrabold tracking-[-0.03em] text-white">
+            Frequently asked.
           </h2>
-          <p className="mt-4 max-w-[36ch] text-[15.5px] leading-[1.65] text-[#46506b]">
-            {subtitle}
+          <p className="mt-3 text-[15px] leading-[1.6] text-[#9c96b0]">
+            Quick answers about PDF delivery, devices, and one-time Razorpay payments.
           </p>
         </div>
 
-        <div className="divide-y divide-[#0b1640]/10 border-y border-[#0b1640]/10">
+        <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
           {items.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
@@ -43,32 +39,29 @@ export function FaqSection({
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="flex w-full cursor-pointer items-center justify-between gap-5 py-5 text-left transition-colors hover:text-[#0d47c8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d47c8]"
+                  className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left"
                 >
-                  <span className="font-display text-[1.05rem] leading-snug font-semibold text-[#0b1640]">
+                  <span className="font-display text-[1rem] font-semibold text-white">
                     {item.question}
                   </span>
-                  <span
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-transform duration-200 ${
-                      isOpen
-                        ? 'rotate-45 border-[#0d47c8] bg-[#0d47c8] text-white'
-                        : 'border-[#0b1640]/14 bg-white text-[#0b1640]'
-                    }`}
-                  >
-                    <Plus className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/[0.1] bg-[#12101c] text-[#b9a5ff]">
+                    {isOpen ? (
+                      <Minus className="h-3.5 w-3.5" aria-hidden="true" />
+                    ) : (
+                      <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                    )}
                   </span>
                 </button>
-
                 <AnimatePresence initial={false}>
                   {isOpen && (
                     <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.2 }}
                       className="overflow-hidden"
                     >
-                      <p className="max-w-[62ch] pb-5 pr-10 text-[15px] leading-[1.68] text-[#46506b]">
+                      <p className="pb-5 pr-10 text-[14.5px] leading-[1.68] text-[#a5a0b8]">
                         {item.answer}
                       </p>
                     </motion.div>

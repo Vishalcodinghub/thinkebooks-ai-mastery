@@ -8,7 +8,7 @@ import { STORE_FAQS } from '@/lib/ebooks';
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#f6f8fc] text-[#0b1640]">
+    <div className="min-h-screen bg-[#09080f] text-[#f5f3ff]">
       <SiteHeader />
       <main>
         <StoreHero />

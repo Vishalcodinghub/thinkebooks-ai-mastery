@@ -1,5 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import { DM_Sans, Manrope } from 'next/font/google';
+import { Cormorant_Garamond, DM_Sans, Manrope } from 'next/font/google';
+import Script from 'next/script';
+import { AuthProvider } from '@/components/AuthContext';
+import { AuthModal } from '@/components/AuthModal';
+import { CartDrawer } from '@/components/CartDrawer';
+import { CartProvider } from '@/components/CartProvider';
+import { WishlistProvider } from '@/components/WishlistProvider';
 import './globals.css';
 
 const dmSans = DM_Sans({
@@ -13,6 +19,14 @@ const manrope = Manrope({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700', '800'],
   variable: '--font-manrope',
+  display: 'swap',
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  style: ['italic', 'normal'],
+  variable: '--font-cormorant',
   display: 'swap',
 });
 
@@ -35,14 +49,26 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#f6f8fc',
+  themeColor: '#09080f',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${manrope.variable}`}>
-      <body suppressHydrationWarning className="min-h-screen bg-[#f6f8fc] text-[#0b1640] antialiased">
-        {children}
+    <html
+      lang="en"
+      className={`${dmSans.variable} ${manrope.variable} ${cormorant.variable}`}
+    >
+      <body suppressHydrationWarning className="min-h-screen bg-[#09080f] text-[#f5f3ff] antialiased">
+        <AuthProvider>
+          <WishlistProvider>
+            <CartProvider>
+              {children}
+              <CartDrawer />
+              <AuthModal />
+            </CartProvider>
+          </WishlistProvider>
+        </AuthProvider>
+        <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
       </body>
     </html>
   );

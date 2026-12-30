@@ -1,116 +1,87 @@
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-import { EBOOKS } from '@/lib/ebooks';
 import { BrandMark } from './BrandMark';
 
-interface FinalCtaAndFooterProps {
-  eyebrow?: string;
-  headingLine1?: string;
-  headingLine2?: string;
-  ctaLabel?: string;
-  ctaHref?: string;
-}
-
-export function FinalCtaAndFooter({
-  eyebrow = 'ThinkEbooks',
-  headingLine1 = 'Build sharper AI skills,',
-  headingLine2 = 'one guide at a time.',
-  ctaLabel = 'Explore the Library',
-  ctaHref = '/ebooks',
-}: FinalCtaAndFooterProps) {
-  const year = new Date().getFullYear();
-
+export function FinalCtaAndFooter() {
   return (
-    <>
-      <section className="bg-[linear-gradient(115deg,#081236_0%,#0d2a85_64%,#c2410c_142%)] py-16 text-white sm:py-20">
-        <div className="mx-auto flex max-w-[1180px] flex-col items-start justify-between gap-8 px-5 sm:px-8 md:flex-row md:items-center">
-          <div>
-            <p className="mb-3 text-[12px] font-semibold tracking-[0.14em] text-[#fb923c] uppercase">
-              {eyebrow}
+    <footer className="border-t border-white/[0.08] bg-[#07060c]">
+      <div className="mx-auto max-w-[1200px] px-5 py-14 sm:px-8">
+        <div className="flex flex-col justify-between gap-10 md:flex-row">
+          <div className="max-w-[260px]">
+            <Link href="/" className="inline-flex items-center">
+              <BrandMark />
+            </Link>
+            <p className="mt-3 text-[13.5px] leading-[1.6] text-[#8b859e]">
+              Practical AI & automation guides worth keeping.
             </p>
-            <h2 className="font-display text-[clamp(1.9rem,3.4vw,2.85rem)] leading-[1.08] font-bold tracking-[-0.03em] text-white [text-wrap:balance]">
-              {headingLine1}
-              <br />
-              {headingLine2}
-            </h2>
           </div>
 
-          <Link
-            href={ctaHref}
-            className="inline-flex min-h-[52px] items-center gap-2.5 rounded-xl bg-white px-7 py-3.5 text-[15px] font-semibold text-[#0b1640] shadow-[0_14px_28px_-14px_rgba(8,18,54,0.45)] transition-all duration-150 hover:bg-[#fb923c] hover:text-[#0b1640] active:scale-[0.98] whitespace-nowrap shrink-0"
-          >
-            {ctaLabel}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
-
-      <footer className="border-t border-[#0b1640]/[0.08] bg-[#f6f8fc]">
-        <div className="mx-auto max-w-[1180px] px-5 py-12 sm:px-8">
-          <div className="grid gap-10 pb-10 sm:grid-cols-[1.3fr_1fr_1fr]">
+          <div className="grid grid-cols-3 gap-8 sm:gap-14">
             <div>
-              <Link href="/" aria-label="ThinkEbooks home" className="inline-flex">
-                <BrandMark />
-              </Link>
-              <p className="mt-3 max-w-[32ch] text-[14px] leading-[1.6] text-[#46506b]">
-                Practical digital guides for students, professionals, creators, and builders. One-time pricing, instant PDF downloads.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-[12px] font-semibold tracking-[0.12em] text-[#0b1640] uppercase">
-                eBooks
-              </h3>
-              <ul className="mt-4 space-y-2.5 text-[14px] text-[#46506b]">
-                {EBOOKS.map((book) => (
-                  <li key={book.slug}>
-                    <Link
-                      href={`/ebooks/${book.slug}`}
-                      className="transition-colors hover:text-[#0d47c8]"
-                    >
-                      {book.title}{' '}
-                      <span className="tabular-nums text-[#646f8a]">· ₹{book.priceInr}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="text-[12px] font-semibold tracking-[0.12em] text-[#0b1640] uppercase">
-                Explore
-              </h3>
-              <ul className="mt-4 space-y-2.5 text-[14px] text-[#46506b]">
+              <h3 className="text-[12.5px] font-semibold text-white">Discover</h3>
+              <ul className="mt-3 space-y-2.5 text-[13px] text-[#9c96b0]">
                 <li>
-                  <Link href="/" className="transition-colors hover:text-[#0d47c8]">
-                    Store home
+                  <Link href="/#categories" className="transition-colors hover:text-[#b9a5ff]">
+                    Categories
                   </Link>
                 </li>
                 <li>
-                  <Link href="/ebooks" className="transition-colors hover:text-[#0d47c8]">
+                  <Link href="/#bestsellers" className="transition-colors hover:text-[#b9a5ff]">
+                    Bestsellers
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/ebooks" className="transition-colors hover:text-[#b9a5ff]">
                     All eBooks
                   </Link>
                 </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-[12.5px] font-semibold text-white">Account</h3>
+              <ul className="mt-3 space-y-2.5 text-[13px] text-[#9c96b0]">
                 <li>
-                  <Link href="/#why" className="transition-colors hover:text-[#0d47c8]">
-                    Why ThinkEbooks
+                  <Link href="/library" className="transition-colors hover:text-[#b9a5ff]">
+                    My library
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#faq" className="transition-colors hover:text-[#0d47c8]">
-                    FAQs
+                  <Link href="/wishlist" className="transition-colors hover:text-[#b9a5ff]">
+                    Wishlist
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/cart" className="transition-colors hover:text-[#b9a5ff]">
+                    Shopping cart
                   </Link>
                 </li>
               </ul>
             </div>
-          </div>
 
-          <div className="flex flex-col items-start justify-between gap-3 border-t border-[#0b1640]/[0.08] pt-6 text-[13px] text-[#646f8a] sm:flex-row sm:items-center">
-            <p>Useful ideas for a changing world.</p>
-            <span className="tabular-nums">© {year} ThinkEbooks. All rights reserved.</span>
+            <div>
+              <h3 className="text-[12.5px] font-semibold text-white">Support</h3>
+              <ul className="mt-3 space-y-2.5 text-[13px] text-[#9c96b0]">
+                <li>
+                  <Link href="/#faq" className="transition-colors hover:text-[#b9a5ff]">
+                    FAQ
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/checkout" className="transition-colors hover:text-[#b9a5ff]">
+                    Checkout
+                  </Link>
+                </li>
+                <li className="text-[#8b859e]">Instant PDF</li>
+              </ul>
+            </div>
           </div>
         </div>
-      </footer>
-    </>
+
+        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/[0.08] pt-6 text-[12px] text-[#7d7794] sm:flex-row sm:items-center">
+          <p>© {new Date().getFullYear()} ThinkEbooks. All rights reserved.</p>
+          <p>Digital PDF books · Secure Razorpay payments</p>
+        </div>
+      </div>
+    </footer>
   );
 }

@@ -1,157 +1,197 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, CheckCircle2, Smartphone } from 'lucide-react';
+import {
+  ArrowUpRight,
+  ShieldCheck,
+  Smartphone,
+  Sparkles,
+  Zap,
+} from 'lucide-react';
 import { motion } from 'motion/react';
 import { EBOOKS } from '@/lib/ebooks';
 import { EbookCover } from './EbookCover';
 
 export function StoreHero() {
-  const [automationBook, claudeBook, studentBook] = EBOOKS;
+  const [featuredIndex, setFeaturedIndex] = useState(0);
+  const featured = EBOOKS[featuredIndex];
+  const prevBook = EBOOKS[(featuredIndex + EBOOKS.length - 1) % EBOOKS.length];
+  const nextBook = EBOOKS[(featuredIndex + 1) % EBOOKS.length];
 
   return (
-    <section className="relative overflow-hidden border-b border-[#0b1640]/[0.06] bg-[#f6f8fc]">
-      {/* Subtle dual-tone ambient gradients matching ThinkEbooks palette */}
+    <section className="relative overflow-hidden border-b border-white/[0.08]">
+      {/* Deep radial violet glow matching dark bookstore reference */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-28 right-0 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(13,71,200,0.14)_0%,rgba(246,248,252,0)_72%)] blur-2xl"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_72%_42%,rgba(123,88,232,0.22)_0%,rgba(28,19,56,0.16)_42%,rgba(9,8,15,0)_76%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-[-60px] h-[380px] w-[380px] rounded-full bg-[radial-gradient(circle,rgba(234,88,12,0.09)_0%,rgba(246,248,252,0)_72%)] blur-2xl"
+        className="pointer-events-none absolute -left-32 top-10 h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(185,165,255,0.09)_0%,rgba(9,8,15,0)_72%)] blur-2xl"
       />
 
-      <div className="relative mx-auto grid max-w-[1180px] items-center gap-12 px-5 pt-14 pb-16 sm:px-8 sm:pt-18 sm:pb-22 lg:grid-cols-[1.04fr_0.96fr] lg:gap-10">
-        {/* Left column — editorial headline & actions */}
+      <div className="relative z-10 mx-auto grid max-w-[1200px] items-center gap-12 px-5 pt-12 pb-12 sm:px-8 sm:pt-16 sm:pb-16 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10 lg:pt-20 lg:pb-20">
+        {/* Left copy */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-[580px]"
         >
-          <p className="mb-4 text-[12px] font-semibold tracking-[0.14em] text-[#c2410c] uppercase">
-            ThinkEbooks Digital Library <span className="mx-1.5 text-[#0b1640]/25">·</span> 2027 Editions
+          <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#b9a5ff]/25 bg-[#b9a5ff]/[0.07] px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.16em] text-[#cbbaff] uppercase">
+            <Sparkles className="h-3 w-3 text-[#b9a5ff]" aria-hidden="true" />
+            <span>The Digital Bookstore</span>
           </p>
 
-          <h1 className="font-display text-[clamp(2.45rem,5.2vw,4.15rem)] leading-[1.04] font-extrabold tracking-[-0.035em] text-[#0b1640] [text-wrap:balance]">
-            Practical AI guides.{' '}
-            <span className="bg-gradient-to-r from-[#0d47c8] via-[#4f3287] to-[#ea580c] bg-clip-text text-transparent">
-              Built to be used.
+          <h1 className="font-display text-[clamp(2.65rem,5.2vw,4.35rem)] leading-[1.02] font-extrabold tracking-[-0.035em] text-white">
+            Knowledge Is Your{' '}
+            <span className="font-serif-accent block font-medium italic tracking-[-0.015em] text-[#b9a5ff] text-[clamp(3.05rem,6.1vw,5.05rem)] leading-[0.98]">
+              Greatest Investment.
             </span>
           </h1>
 
-          <p className="mt-5 max-w-[50ch] text-[16.5px] leading-[1.68] text-[#46506b] sm:text-[17.5px]">
-            Clear, hands-on PDF eBooks for AI automation, mastering Claude, and smarter student studying — no fluff, no recurring fees, ready on any device.
+          <p className="mt-6 max-w-[46ch] text-[16px] leading-[1.68] text-[#a5a0b8] sm:text-[17px]">
+            Discover practical, step-by-step AI and automation PDF guides built for real workflows. Your next skill upgrade is only a download away.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
-              href="#library"
-              className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#ea580c] to-[#d9480f] px-7 py-3.5 text-[15.5px] font-semibold text-white shadow-[0_14px_28px_-14px_rgba(234,88,12,0.55)] transition-all duration-150 hover:from-[#c2410c] hover:to-[#b4390a] active:scale-[0.98] whitespace-nowrap shrink-0"
+              href="/#bestsellers"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#b9a5ff] px-6 py-3 text-[14.5px] font-semibold text-[#0b0914] transition-colors hover:bg-[#cbbaff] whitespace-nowrap shrink-0"
             >
-              <span>Explore all 3 eBooks</span>
-              <ArrowRight className="h-4.5 w-4.5" strokeWidth={2.2} aria-hidden="true" />
+              <span>Explore eBooks</span>
+              <ArrowUpRight className="h-4 w-4" strokeWidth={2.3} aria-hidden="true" />
             </Link>
 
             <Link
-              href={`/ebooks/${claudeBook.slug}`}
-              className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-[#0b1640]/14 bg-white px-6 py-3.5 text-[15px] font-semibold text-[#0b1640] transition-colors duration-150 hover:border-[#0d47c8] hover:text-[#0d47c8] whitespace-nowrap shrink-0"
+              href="/#categories"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-white/[0.14] bg-white/[0.02] px-6 py-3 text-[14.5px] font-semibold text-white transition-colors hover:border-[#b9a5ff]/45 hover:bg-white/[0.06] whitespace-nowrap shrink-0"
             >
-              <span>See Mastering Claude</span>
+              Browse categories
             </Link>
           </div>
 
-          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#0b1640]/[0.08] pt-6 text-[13.5px] font-medium text-[#46506b]">
-            <span className="inline-flex items-center gap-2">
-              <BookOpen className="h-4 w-4 text-[#0d47c8]" aria-hidden="true" />
-              <span className="tabular-nums">371 total pages</span>
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-[#0d47c8]" aria-hidden="true" />
-              <span className="tabular-nums">Starting at ₹79</span>
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <Smartphone className="h-4 w-4 text-[#0d47c8]" aria-hidden="true" />
-              <span>Instant PDF delivery</span>
-            </span>
-          </div>
+          <p className="mt-7 flex items-center gap-2.5 text-[12.5px] font-medium text-[#8b859e]">
+            <span className="h-2 w-2 rounded-full bg-[#b9a5ff]" aria-hidden="true" />
+            <span>Instant access</span>
+            <span aria-hidden="true" className="text-white/25">/</span>
+            <span>Digital PDF eBooks</span>
+            <span aria-hidden="true" className="text-white/25">/</span>
+            <span>One-time payment</span>
+          </p>
         </motion.div>
 
-        {/* Right column — fanned 3-book shelf showcase */}
-        <div className="relative mx-auto flex w-full max-w-[520px] items-end justify-center pt-6 pb-8 sm:pt-10 sm:pb-10">
-          {/* Subtle architectural orbit behind the trio */}
+        {/* Right fanned 3-book stack */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="relative mx-auto flex w-full max-w-[460px] flex-col items-center"
+        >
+          {/* Orbit rings */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-1/2 h-[330px] w-[330px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#0b1640]/[0.07] sm:h-[420px] sm:w-[420px]"
+            className="pointer-events-none absolute left-1/2 top-[44%] h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#b9a5ff]/[0.12] sm:h-[390px] sm:w-[390px]"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-6 left-1/2 h-8 w-[82%] -translate-x-1/2 rounded-full bg-[#0b1640]/18 blur-xl"
+            className="pointer-events-none absolute left-1/2 top-[44%] h-[250px] w-[250px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#b9a5ff]/[0.1]"
           />
 
-          <div className="relative z-10 flex items-end justify-center">
-            {/* Left book — Student's AI Prompt Bible */}
-            <motion.div
-              initial={{ opacity: 0, y: 24, rotate: -7 }}
-              animate={{ opacity: 1, y: 0, rotate: -7 }}
-              transition={{ duration: 0.6, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{ y: -12, rotate: -4, zIndex: 30 }}
-              className="relative z-10 -mr-10 mb-2 origin-bottom-right sm:-mr-12"
+          <div className="relative flex h-[320px] w-full items-center justify-center sm:h-[370px]">
+            {/* Left back cover */}
+            <button
+              type="button"
+              onClick={() => setFeaturedIndex((featuredIndex + EBOOKS.length - 1) % EBOOKS.length)}
+              aria-label={`Preview ${prevBook.title}`}
+              className="absolute left-2 top-1/2 z-10 -translate-y-1/2 -rotate-[12deg] cursor-pointer opacity-60 transition-all duration-300 hover:z-20 hover:opacity-90 hover:scale-[1.03] sm:left-4"
             >
-              <Link
-                href={`/ebooks/${studentBook.slug}`}
-                aria-label={`View ${studentBook.title}`}
-                className="block rounded-[10px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0d47c8]"
-              >
-                <EbookCover
-                  ebook={studentBook}
-                  size="card"
-                  className="h-[195px] sm:h-[245px] lg:h-[262px]"
-                />
-              </Link>
-            </motion.div>
+              <EbookCover
+                ebook={prevBook}
+                size="card"
+                className="h-[195px] sm:h-[225px]"
+              />
+            </button>
 
-            {/* Center featured book — Mastering Claude */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{ y: -12, zIndex: 30 }}
-              className="relative z-20"
+            {/* Right back cover */}
+            <button
+              type="button"
+              onClick={() => setFeaturedIndex((featuredIndex + 1) % EBOOKS.length)}
+              aria-label={`Preview ${nextBook.title}`}
+              className="absolute right-2 top-1/2 z-10 -translate-y-1/2 rotate-[11deg] cursor-pointer opacity-60 transition-all duration-300 hover:z-20 hover:opacity-90 hover:scale-[1.03] sm:right-4"
             >
-              <Link
-                href={`/ebooks/${claudeBook.slug}`}
-                aria-label={`View ${claudeBook.title}`}
-                className="block rounded-[10px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0d47c8]"
-              >
-                <EbookCover
-                  ebook={claudeBook}
-                  priority
-                  size="card"
-                  className="h-[225px] sm:h-[285px] lg:h-[304px]"
-                />
-              </Link>
-            </motion.div>
+              <EbookCover
+                ebook={nextBook}
+                size="card"
+                className="h-[195px] sm:h-[225px]"
+              />
+            </button>
 
-            {/* Right book — AI & Automation Mastery 2027 */}
-            <motion.div
-              initial={{ opacity: 0, y: 24, rotate: 7 }}
-              animate={{ opacity: 1, y: 0, rotate: 7 }}
-              transition={{ duration: 0.6, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{ y: -12, rotate: 4, zIndex: 30 }}
-              className="relative z-10 -ml-10 mb-2 origin-bottom-left sm:-ml-12"
+            {/* Featured center cover */}
+            <Link
+              href={`/ebooks/${featured.slug}`}
+              className="relative z-20 transition-transform duration-300 hover:-translate-y-1.5"
             >
-              <Link
-                href={`/ebooks/${automationBook.slug}`}
-                aria-label={`View ${automationBook.title}`}
-                className="block rounded-[10px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0d47c8]"
-              >
-                <EbookCover
-                  ebook={automationBook}
-                  size="card"
-                  className="h-[195px] sm:h-[245px] lg:h-[262px]"
+              <EbookCover
+                ebook={featured}
+                priority
+                size="card"
+                className="h-[275px] sm:h-[320px]"
+              />
+            </Link>
+          </div>
+
+          {/* Bottom featured meta strip */}
+          <div className="relative z-20 mt-4 flex w-full items-center justify-between gap-4 border-t border-white/[0.08] pt-4">
+            <Link
+              href={`/ebooks/${featured.slug}`}
+              className="group min-w-0 rounded-xl border border-white/[0.1] bg-[#12101c]/90 px-4 py-2.5 transition-colors hover:border-[#b9a5ff]/40"
+            >
+              <span className="block text-[10.5px] font-semibold tracking-[0.14em] text-[#b9a5ff] uppercase">
+                Featured Edition · ₹{featured.priceInr}
+              </span>
+              <span className="mt-0.5 block truncate text-[13.5px] font-semibold text-white group-hover:text-[#cbbaff]">
+                {featured.title}
+              </span>
+            </Link>
+
+            <div className="flex items-center gap-2 shrink-0">
+              {EBOOKS.map((book, idx) => (
+                <button
+                  key={book.slug}
+                  type="button"
+                  onClick={() => setFeaturedIndex(idx)}
+                  aria-label={`Select ${book.title}`}
+                  className={`h-1.5 cursor-pointer rounded-full transition-all ${
+                    idx === featuredIndex
+                      ? 'w-5 bg-[#b9a5ff]'
+                      : 'w-1.5 bg-white/25 hover:bg-white/45'
+                  }`}
                 />
-              </Link>
-            </motion.div>
+              ))}
+              <span className="ml-1 font-mono text-[12px] text-[#8b859e] tabular-nums">
+                0{featuredIndex + 1} / 0{EBOOKS.length}
+              </span>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Trust strip */}
+      <div className="relative z-10 border-t border-white/[0.08] bg-[#0b0913]/75">
+        <div className="mx-auto grid max-w-[1200px] grid-cols-1 divide-y divide-white/[0.08] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <div className="flex items-center justify-center gap-2.5 px-5 py-4 text-[13px] font-medium text-[#b5afc7]">
+            <Zap className="h-4 w-4 text-[#b9a5ff]" aria-hidden="true" />
+            <span>Instant PDF access after purchase</span>
+          </div>
+          <div className="flex items-center justify-center gap-2.5 px-5 py-4 text-[13px] font-medium text-[#b5afc7]">
+            <Smartphone className="h-4 w-4 text-[#b9a5ff]" aria-hidden="true" />
+            <span>Read offline on any device</span>
+          </div>
+          <div className="flex items-center justify-center gap-2.5 px-5 py-4 text-[13px] font-medium text-[#b5afc7]">
+            <ShieldCheck className="h-4 w-4 text-[#b9a5ff]" aria-hidden="true" />
+            <span>Secure Razorpay checkout</span>
           </div>
         </div>
       </div>

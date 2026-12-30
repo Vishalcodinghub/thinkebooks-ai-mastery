@@ -13,13 +13,11 @@ export const metadata: Metadata = {
 
 export default function EbooksIndexPage() {
   return (
-    <div className="min-h-screen bg-[#f6f8fc] text-[#0b1640]">
+    <div className="min-h-screen bg-[#09080f] text-[#f5f3ff]">
       <SiteHeader />
       <main>
-        <EbookCatalogSection compactHeading />
-        <div className="border-t border-[#0b1640]/[0.06] bg-white">
-          <FaqSection items={STORE_FAQS} />
-        </div>
+        <EbookCatalogSection />
+        <FaqSection items={STORE_FAQS} />
       </main>
       <FinalCtaAndFooter />
     </div>

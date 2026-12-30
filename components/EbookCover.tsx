@@ -20,9 +20,9 @@ export function EbookCover({
       <div
         className={cn(
           'relative flex items-center justify-center',
-          size === 'thumb' && 'h-[116px] w-[72px] shrink-0',
-          size === 'card' && 'h-[248px] w-auto',
-          size === 'hero' && 'w-[235px] sm:w-[272px] lg:w-[292px]',
+          size === 'thumb' && 'h-[104px] w-[70px] shrink-0',
+          size === 'card' && 'h-[238px] w-auto',
+          size === 'hero' && 'w-[228px] sm:w-[266px] lg:w-[288px]',
           className
         )}
       >
@@ -35,9 +35,9 @@ export function EbookCover({
           referrerPolicy="no-referrer"
           className={cn(
             'select-none object-contain',
-            size === 'thumb' && 'h-full w-full drop-shadow-[0_10px_18px_rgba(11,22,64,0.24)]',
-            size === 'card' && 'h-full w-auto drop-shadow-[0_18px_24px_rgba(11,22,64,0.24)]',
-            size === 'hero' && 'h-auto w-full drop-shadow-[0_26px_36px_rgba(11,22,64,0.26)]'
+            size === 'thumb' && 'h-full w-full drop-shadow-[0_12px_20px_rgba(0,0,0,0.55)]',
+            size === 'card' && 'h-full w-auto drop-shadow-[0_22px_34px_rgba(0,0,0,0.65)]',
+            size === 'hero' && 'h-auto w-full drop-shadow-[0_32px_48px_rgba(0,0,0,0.72)]'
           )}
         />
       </div>
@@ -47,13 +47,13 @@ export function EbookCover({
   return (
     <div
       className={cn(
-        'relative overflow-hidden rounded-l-[3px] rounded-r-[10px] bg-[#0b1640] ring-1 ring-inset ring-white/15',
+        'relative overflow-hidden rounded-l-[3px] rounded-r-[10px] bg-[#161326] ring-1 ring-inset ring-white/15',
         size === 'thumb' &&
-          'h-[116px] w-[78px] shrink-0 shadow-[0_10px_22px_-8px_rgba(11,22,64,0.45)]',
+          'h-[104px] w-[70px] shrink-0 shadow-[0_12px_24px_-8px_rgba(0,0,0,0.65)]',
         size === 'card' &&
-          'aspect-[2/3] h-[240px] w-auto shadow-[0_20px_34px_-16px_rgba(11,22,64,0.48)]',
+          'aspect-[2/3] h-[230px] w-auto shadow-[0_24px_40px_-14px_rgba(0,0,0,0.72)]',
         size === 'hero' &&
-          'aspect-[2/3] w-[235px] shadow-[0_32px_54px_-22px_rgba(11,22,64,0.52)] sm:w-[280px] lg:w-[304px]',
+          'aspect-[2/3] w-[228px] shadow-[0_36px_64px_-20px_rgba(0,0,0,0.8)] sm:w-[272px] lg:w-[296px]',
         className
       )}
     >
@@ -66,14 +66,13 @@ export function EbookCover({
         referrerPolicy="no-referrer"
         className="h-full w-full select-none object-cover"
       />
-      {/* Subtle physical book spine crease & page-edge highlight */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 w-[12%] bg-gradient-to-r from-[#04081a]/45 via-white/14 to-transparent"
+        className="pointer-events-none absolute inset-y-0 left-0 w-[12%] bg-gradient-to-r from-[#040308]/55 via-white/12 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 w-[2px] bg-gradient-to-b from-white/35 via-white/15 to-white/30"
+        className="pointer-events-none absolute inset-y-0 right-0 w-[2px] bg-gradient-to-b from-white/30 via-white/12 to-white/25"
       />
     </div>
   );
