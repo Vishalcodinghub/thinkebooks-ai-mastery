@@ -6,6 +6,7 @@ import { AuthModal } from '@/components/AuthModal';
 import { CartDrawer } from '@/components/CartDrawer';
 import { CartProvider } from '@/components/CartProvider';
 import { WishlistProvider } from '@/components/WishlistProvider';
+import { LIVE_STORE_URL } from '@/lib/ebooks';
 import './globals.css';
 
 const dmSans = DM_Sans({
@@ -31,6 +32,10 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(LIVE_STORE_URL),
+  alternates: {
+    canonical: '/',
+  },
   title: 'ThinkEbooks — Practical AI & Automation Guides',
   description:
     'Instant-download digital eBooks from ThinkEbooks: AI & Automation Mastery 2027 (₹79), Mastering Claude (₹99), The Student’s AI Prompt Bible Part 1 (₹99), and Fifty AI Projects That Get You Noticed (₹129).',
@@ -39,6 +44,8 @@ export const metadata: Metadata = {
     description:
       'Instant-download digital eBooks from ThinkEbooks: AI & Automation Mastery 2027 (₹79), Mastering Claude (₹99), The Student’s AI Prompt Bible Part 1 (₹99), and Fifty AI Projects That Get You Noticed (₹129).',
     type: 'website',
+    url: LIVE_STORE_URL,
+    siteName: 'ThinkEbooks',
   },
   twitter: {
     card: 'summary_large_image',
