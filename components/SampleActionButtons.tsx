@@ -2,6 +2,7 @@
 
 import { ArrowUpRight, Check, ShoppingBag } from 'lucide-react';
 import type { EbookProduct } from '@/lib/ebooks';
+import { BuyNowAction } from './BuyNowAction';
 import { useCart } from './CartProvider';
 
 export function SampleActionButtons({ ebook }: { ebook: EbookProduct }) {
@@ -10,15 +11,13 @@ export function SampleActionButtons({ ebook }: { ebook: EbookProduct }) {
 
   return (
     <div className="mt-5 space-y-2.5">
-      <a
-        href={ebook.paymentLinkUrl}
-        target="_blank"
-        rel="noopener noreferrer"
+      <BuyNowAction
+        ebook={ebook}
         className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#b9a5ff] px-5 py-3 text-[14.5px] font-semibold text-[#0b0914] transition-colors hover:bg-[#cbbaff] tabular-nums"
       >
         <span>Buy now · ₹{ebook.priceInr}</span>
         <ArrowUpRight className="h-4 w-4" strokeWidth={2.3} aria-hidden="true" />
-      </a>
+      </BuyNowAction>
 
       <button
         type="button"

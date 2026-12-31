@@ -8,7 +8,7 @@ import { STORE_FAQS } from '@/lib/ebooks';
 export const metadata: Metadata = {
   title: 'All eBooks — ThinkEbooks Library',
   description:
-    'Browse all 3 practical digital guides from ThinkEbooks: AI & Automation Mastery 2027 (₹79), Mastering Claude (₹99), and The Student’s AI Prompt Bible Part 1 (₹99).',
+    'Browse all 4 practical digital guides from ThinkEbooks: AI & Automation Mastery 2027 (₹79), Mastering Claude (₹99), The Student’s AI Prompt Bible Part 1 (₹99), and Fifty AI Projects That Get You Noticed (₹129).',
 };
 
 export default function EbooksIndexPage() {

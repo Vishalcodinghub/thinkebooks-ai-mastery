@@ -10,9 +10,10 @@ export type EbookTopicIcon =
   | 'graduation'
   | 'target'
   | 'compass'
-  | 'shield';
+  | 'shield'
+  | 'briefcase';
 
-export type EbookCategory = 'all' | 'automation' | 'claude' | 'students';
+export type EbookCategory = 'all' | 'automation' | 'claude' | 'students' | 'projects';
 
 export interface EbookTopic {
   number: string;
@@ -522,6 +523,147 @@ export const EBOOKS: EbookProduct[] = [
       },
     ],
   },
+  {
+    slug: 'fifty-ai-projects-2027',
+    category: 'projects',
+    categoryLabel: 'Projects & Careers',
+    shortTitle: 'Fifty AI Projects',
+    title: 'Fifty AI Projects That Get You Noticed',
+    eyebrow: '2027 Edition · 50 practical business projects',
+    headlineLine1: 'Fifty AI Projects',
+    headlineAccent: 'That Get You Noticed',
+    subtitle:
+      'Build real-world skills, solve business problems, and create a portfolio that gets you hired — 50 structured AI projects, 3 complete guided cases, and a 31-prompt toolkit.',
+    cardSummary:
+      '158-page PDF with 50 projects across marketing, finance, analytics, HR, ops, strategy & research, plus 3 full guided case studies and 31 prompts.',
+    edition: '2027 Edition',
+    formatLabel: 'Digital PDF',
+    priceInr: 129,
+    pricePaise: 12900,
+    currency: 'INR',
+    coverSrc: '/assets/aistudio/Fifty_AI_Projects_That_Get_You_Noticed___Instagram_Promo_94388e0f.png',
+    coverAlt: 'Fifty AI Projects That Get You Noticed — Edition 2027 ₹129 eBook cover',
+    coverWidth: 1080,
+    coverHeight: 1350,
+    coverIsTransparent: false,
+    pdfUrl: '/assets/aistudio/Fifty-AI-Projects-2027-Corrected_cd5bf10c.pdf',
+    pdfFileName: 'Fifty-AI-Projects-That-Get-You-Noticed-2027.pdf',
+    pdfPageCount: 158,
+    pdfFileSize: '0.6 MB',
+    pdfStructureLabel: '50 projects · 3 guided cases · 31-prompt toolkit',
+    paymentLinkUrl: '',
+    paymentEnvVar: 'NEXT_PUBLIC_RAZORPAY_FIFTY_PROJECTS_URL',
+    thankYouPath: '/thank-you/fifty-ai-projects-2027',
+    audience: 'B.Com · BBA · MBA · M.Com · BMS · Freshers · Professionals',
+    floatingTop: { title: '50 Business Projects', subtitle: 'Marketing · Finance · Analytics' },
+    floatingBottom: {
+      badge: '158p',
+      title: 'Portfolio-ready work',
+      subtitle: '3 guided cases · 31 prompts',
+    },
+    topicsHeading: 'Build evidence.',
+    topicsAccent: 'Not just certificates.',
+    topicsSubheading:
+      'Every project opens with the brief, steps, and sample input, then continues with method, expected output, AI prompt, and verification checks.',
+    topics: [
+      {
+        number: '01',
+        title: '50 cross-functional AI projects',
+        description:
+          'Marketing, finance, business analytics, HR, operations, entrepreneurship, strategy, and research briefs built for real workflows.',
+        featured: true,
+        icon: 'briefcase',
+      },
+      {
+        number: '02',
+        title: '3 complete guided case studies',
+        description:
+          'Walk end to end through Finance (13-Week Cash Watchlist), Marketing (RFM Campaign Test), and Strategy (Market Entry Brief) with rubrics.',
+        featured: false,
+        icon: 'layers',
+      },
+      {
+        number: '03',
+        title: 'Portfolio, roadmap & career map',
+        description:
+          'Notion/GitHub structures, README & LinkedIn templates, 10-role career map, and a 30-day execution plan (~35 hours).',
+        featured: false,
+        icon: 'target',
+      },
+      {
+        number: '04',
+        title: '31-prompt AI Prompt Toolkit',
+        description:
+          'Structured prompts with variables, sample values, expected outputs, verification checks, and privacy safeguards.',
+        featured: false,
+        icon: 'sparkles',
+      },
+    ],
+    partsHeading: '15 chapters. 50 projects. Ready for your portfolio.',
+    parts: [
+      { num: 'Ch. 1–3', title: 'Evidence ladder, AI control loop, free-first toolkit & 9-step method', pages: 'p. 1–4' },
+      { num: 'Ch. 4–5', title: 'Marketing & Sales (01–08) + Finance & Accounting (09–16)', pages: 'p. 5–38' },
+      { num: 'Ch. 6–7', title: 'Business Analytics & BI (17–24) + HR & Recruitment (25–30)', pages: 'p. 39–68' },
+      { num: 'Ch. 8–10', title: 'Operations (31–37), Strategy (38–44) & Research (45–50)', pages: 'p. 69–111' },
+      { num: 'Ch. 11', title: '3 Complete Guided Projects: Finance, Marketing & Strategy', pages: 'p. 112–127' },
+      { num: 'Ch. 12–15 + App.', title: 'Portfolio templates, Career Map, 30-Day Plan & 31-Prompt Toolkit', pages: 'p. 128–152' },
+    ],
+    benefitsEyebrow: 'Why this guide',
+    benefitsHeading: 'Practical deliverables. Honest limits. Zero coding required to start.',
+    benefits: [
+      {
+        title: 'No coding background assumed',
+        description: 'Start with spreadsheets and clear business reasoning; add SQL, BI, or Python when your target role asks for it.',
+      },
+      {
+        title: 'Free-first toolkit approach',
+        description: 'Use Google Sheets/Excel, public or synthetic data, and free tiers of AI tools to complete your first portfolio pieces.',
+      },
+      {
+        title: 'Built-in verification & privacy checks',
+        description: 'Every project includes reconciliation checks, limitations, interview questions, and privacy-safe AI prompt habits.',
+      },
+    ],
+    quote: {
+      text: 'A small project with clean data, verified calculations, and an honest explanation beats ten unfinished dashboards.',
+      caption: '2027 Edition · 158 pages · Facts and links reviewed 30 Dec 2026',
+    },
+    disclaimer:
+      'Educational resource supporting learning and portfolio development — not a job-placement promise or professional accounting, tax, legal, HR, investment, or financial advice. Sample figures are synthetic/fictional unless a source is cited.',
+    sample: {
+      kicker: 'Sample · Fifty AI Projects That Get You Noticed',
+      title: 'Build evidence, not just certificates',
+      chapterLabel: 'Chapter 1 & Reader Guide Preview',
+      paragraphs: [
+        'A certificate records course completion. A project lets another person inspect how you defined a problem, handled data, made decisions, checked AI output, and explained a result. Whether you come from B.Com, BBA, MBA, M.Com, BMS, or are a working professional, you do not need to code to begin — start with spreadsheets and business reasoning.',
+        'Across 158 pages, this guide applies one repeatable nine-step method to all 50 projects: define the question and measure, preserve the raw input, inspect types and duplicates, document assumptions, build and reconcile the analysis, give AI one bounded task, verify its output, write 2–3 evidence-based actions, and document limitations.',
+        'Use three carefully documented projects rather than fifty unfinished files. Chapters 4–10 span Marketing, Finance, Business Analytics, HR, Operations, Entrepreneurship, and Research; Chapter 11 walks through three complete guided cases with 100-point rubrics and exact spreadsheet formulas; and Appendix A adds 31 ready-to-adapt prompts.',
+      ],
+      endLabel: 'End of sample · 158-page full PDF available below',
+    },
+    faqs: [
+      {
+        question: 'Do I need coding skills to do these projects?',
+        answer:
+          'No. Every project starts with spreadsheets (Excel or Google Sheets) and clear business reasoning. Optional SQL, Power BI, and Python paths are noted where relevant.',
+      },
+      {
+        question: 'What is included in the 158-page PDF?',
+        answer:
+          '50 structured projects across 7 business domains, 3 complete guided case studies with formulas and 100-point rubrics, portfolio/Notion/GitHub/LinkedIn templates, a 10-role career map, a 30-day execution roadmap, and a 31-prompt AI Prompt Toolkit.',
+      },
+      {
+        question: 'Are these real company datasets or placement guarantees?',
+        answer:
+          'No. This is an educational resource supporting learning and portfolio development — not a job-placement promise. Examples use synthetic/fictional data unless a public source is cited.',
+      },
+      {
+        question: 'Is ₹129 a one-time payment?',
+        answer:
+          'Yes. Pay ₹129 once (no subscription) and download the 158-page PDF to keep offline on any phone, tablet, or laptop.',
+      },
+    ],
+  },
 ];
 
 export const STORE_FAQS: EbookFaqItem[] = [
@@ -538,7 +680,7 @@ export const STORE_FAQS: EbookFaqItem[] = [
   {
     question: 'Is there any monthly subscription?',
     answer:
-      'No. Every eBook is a one-time purchase — ₹79 for AI & Automation Mastery 2027, and ₹99 each for Mastering Claude (2027 Edition) and The Student’s AI Prompt Bible — Part 1.',
+      'No. Every eBook is a one-time purchase — ₹79 for AI & Automation Mastery 2027, ₹99 each for Mastering Claude (2027 Edition) and The Student’s AI Prompt Bible — Part 1, and ₹129 for Fifty AI Projects That Get You Noticed.',
   },
   {
     question: 'Can I read these PDFs offline on my phone?',

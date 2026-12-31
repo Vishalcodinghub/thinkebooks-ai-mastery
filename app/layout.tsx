@@ -33,18 +33,18 @@ const cormorant = Cormorant_Garamond({
 export const metadata: Metadata = {
   title: 'ThinkEbooks — Practical AI & Automation Guides',
   description:
-    'Instant-download digital eBooks from ThinkEbooks: AI & Automation Mastery 2027 (₹79), Mastering Claude (₹99), and The Student’s AI Prompt Bible Part 1 (₹99).',
+    'Instant-download digital eBooks from ThinkEbooks: AI & Automation Mastery 2027 (₹79), Mastering Claude (₹99), The Student’s AI Prompt Bible Part 1 (₹99), and Fifty AI Projects That Get You Noticed (₹129).',
   openGraph: {
     title: 'ThinkEbooks — Practical AI & Automation Guides',
     description:
-      'Instant-download digital eBooks from ThinkEbooks: AI & Automation Mastery 2027 (₹79), Mastering Claude (₹99), and The Student’s AI Prompt Bible Part 1 (₹99).',
+      'Instant-download digital eBooks from ThinkEbooks: AI & Automation Mastery 2027 (₹79), Mastering Claude (₹99), The Student’s AI Prompt Bible Part 1 (₹99), and Fifty AI Projects That Get You Noticed (₹129).',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'ThinkEbooks — Practical AI & Automation Guides',
     description:
-      'Instant-download digital eBooks from ThinkEbooks: AI & Automation Mastery 2027 (₹79), Mastering Claude (₹99), and The Student’s AI Prompt Bible Part 1 (₹99).',
+      'Instant-download digital eBooks from ThinkEbooks: AI & Automation Mastery 2027 (₹79), Mastering Claude (₹99), The Student’s AI Prompt Bible Part 1 (₹99), and Fifty AI Projects That Get You Noticed (₹129).',
   },
 };
 

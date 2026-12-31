@@ -6,8 +6,8 @@ import {
   ArrowUpRight,
   BookOpen,
   Bot,
+  Briefcase,
   Check,
-  Code2,
   GraduationCap,
   Heart,
   Layers,
@@ -16,11 +16,12 @@ import {
   Workflow,
 } from 'lucide-react';
 import { EBOOKS, type EbookCategory } from '@/lib/ebooks';
+import { BuyNowAction } from './BuyNowAction';
 import { useCart } from './CartProvider';
 import { EbookCover } from './EbookCover';
 import { useWishlist } from './WishlistProvider';
 
-type FilterId = EbookCategory | 'prompting' | 'workflows';
+type FilterId = EbookCategory | 'prompting';
 
 const CATEGORY_TILES: {
   id: FilterId;
@@ -32,8 +33,8 @@ const CATEGORY_TILES: {
   { id: 'automation', title: 'Automation', subtitle: 'Zapier, Make & n8n', icon: Workflow },
   { id: 'claude', title: 'Claude AI', subtitle: 'Projects & Claude Code', icon: Bot },
   { id: 'students', title: 'Students', subtitle: 'Exam & recall prompts', icon: GraduationCap },
-  { id: 'prompting', title: 'Prompting', subtitle: 'Structured frameworks', icon: Sparkles },
-  { id: 'workflows', title: 'Coding & MCP', subtitle: 'Practical AI builds', icon: Code2 },
+  { id: 'projects', title: 'AI Projects', subtitle: 'Portfolio & career builds', icon: Briefcase },
+  { id: 'prompting', title: 'Prompting', subtitle: 'Frameworks & toolkits', icon: Sparkles },
 ];
 
 export function EbookCatalogSection() {
@@ -44,10 +45,11 @@ export function EbookCatalogSection() {
   const visibleBooks = EBOOKS.filter((book) => {
     if (activeFilter === 'all') return true;
     if (activeFilter === 'prompting') {
-      return book.slug === 'mastering-claude-2027' || book.slug === 'students-ai-prompt-bible-part-1';
-    }
-    if (activeFilter === 'workflows') {
-      return book.slug === 'ai-automation-mastery-2027' || book.slug === 'mastering-claude-2027';
+      return (
+        book.slug === 'mastering-claude-2027' ||
+        book.slug === 'students-ai-prompt-bible-part-1' ||
+        book.slug === 'fifty-ai-projects-2027'
+      );
     }
     return book.category === activeFilter;
   });
@@ -145,7 +147,7 @@ export function EbookCatalogSection() {
           )}
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {visibleBooks.map((book, index) => {
             const inCart = hasItem(book.slug);
             const wishlisted = hasWishlisted(book.slug);
@@ -227,15 +229,13 @@ export function EbookCatalogSection() {
 
                     <div className="space-y-2.5">
                       {/* Buy Now directly ABOVE Add to Cart */}
-                      <a
-                        href={book.paymentLinkUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <BuyNowAction
+                        ebook={book}
                         className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#b9a5ff] px-5 py-2.5 text-[14.5px] font-semibold text-[#0b0914] transition-colors hover:bg-[#cbbaff]"
                       >
                         <span>Buy Now</span>
                         <ArrowUpRight className="h-4 w-4" strokeWidth={2.3} aria-hidden="true" />
-                      </a>
+                      </BuyNowAction>
 
                       {/* Add to Cart toggles add / remove directly */}
                       <button

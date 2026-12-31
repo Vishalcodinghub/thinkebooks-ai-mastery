@@ -14,6 +14,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useAuth } from '@/components/AuthContext';
+import { BuyNowAction } from '@/components/BuyNowAction';
 import { EbookCover } from '@/components/EbookCover';
 import { FinalCtaAndFooter } from '@/components/FinalCtaAndFooter';
 import { SiteHeader } from '@/components/SiteHeader';
@@ -197,15 +198,13 @@ export default function LibraryPage() {
                         </p>
                       </div>
                       <div className="flex shrink-0 items-center gap-2">
-                        <a
-                          href={book.paymentLinkUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                        <BuyNowAction
+                          ebook={book}
                           className="inline-flex h-9 items-center gap-1 rounded-lg bg-[#b9a5ff] px-3.5 text-[12.5px] font-semibold text-[#0b0914] hover:bg-[#cbbaff]"
                         >
                           <span>Buy</span>
                           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </a>
+                        </BuyNowAction>
                         <button
                           type="button"
                           onClick={() => removeFromWishlist(book.slug)}

@@ -44,6 +44,8 @@ export function EbookCover({
     );
   }
 
+  const isFourByFive = ebook.coverWidth / ebook.coverHeight >= 0.74;
+
   return (
     <div
       className={cn(
@@ -51,9 +53,13 @@ export function EbookCover({
         size === 'thumb' &&
           'h-[104px] w-[70px] shrink-0 shadow-[0_12px_24px_-8px_rgba(0,0,0,0.65)]',
         size === 'card' &&
-          'aspect-[2/3] h-[230px] w-auto shadow-[0_24px_40px_-14px_rgba(0,0,0,0.72)]',
+          (isFourByFive
+            ? 'aspect-[4/5] h-[230px] w-auto shadow-[0_24px_40px_-14px_rgba(0,0,0,0.72)]'
+            : 'aspect-[2/3] h-[230px] w-auto shadow-[0_24px_40px_-14px_rgba(0,0,0,0.72)]'),
         size === 'hero' &&
-          'aspect-[2/3] w-[228px] shadow-[0_36px_64px_-20px_rgba(0,0,0,0.8)] sm:w-[272px] lg:w-[296px]',
+          (isFourByFive
+            ? 'aspect-[4/5] w-[228px] shadow-[0_36px_64px_-20px_rgba(0,0,0,0.8)] sm:w-[272px] lg:w-[296px]'
+            : 'aspect-[2/3] w-[228px] shadow-[0_36px_64px_-20px_rgba(0,0,0,0.8)] sm:w-[272px] lg:w-[296px]'),
         className
       )}
     >

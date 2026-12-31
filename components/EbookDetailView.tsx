@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import type { EbookProduct } from '@/lib/ebooks';
+import { BuyNowAction } from './BuyNowAction';
 import { useCart } from './CartProvider';
 import { EbookCover } from './EbookCover';
 import { FaqSection } from './FaqSection';
@@ -116,15 +117,13 @@ export function EbookDetailView({ ebook, otherBooks }: EbookDetailViewProps) {
 
             {/* Buy Now ABOVE Add to Cart, plus Read Sample & Wishlist */}
             <div className="mt-6 max-w-[460px] space-y-2.5">
-              <a
-                href={ebook.paymentLinkUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <BuyNowAction
+                ebook={ebook}
                 className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-[#b9a5ff] px-6 py-3 text-[15px] font-semibold text-[#0b0914] transition-colors hover:bg-[#cbbaff]"
               >
                 <span>Buy Now</span>
                 <ArrowUpRight className="h-4.5 w-4.5" strokeWidth={2.3} aria-hidden="true" />
-              </a>
+              </BuyNowAction>
 
               <button
                 type="button"
@@ -268,7 +267,7 @@ export function EbookDetailView({ ebook, otherBooks }: EbookDetailViewProps) {
           <h2 className="mt-2 font-display text-[1.75rem] font-bold tracking-[-0.025em] text-white">
             More from ThinkEbooks
           </h2>
-          <div className="mt-7 grid gap-5 sm:grid-cols-2">
+          <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {otherBooks.map((other) => (
               <Link
                 key={other.slug}

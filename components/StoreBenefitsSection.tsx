@@ -22,6 +22,12 @@ const EDITORIAL_NOTES = [
       '“Built around ethical active recall: Try First, Ask AI, Verify, and Rewrite Yourself — with 50 ready prompts and examples.”',
     meta: '26 pages · Part 1 (Prompts 01–50) · ₹99',
   },
+  {
+    kicker: 'Fifty AI Projects That Get You Noticed',
+    quote:
+      '“50 business AI projects across 7 domains, 3 complete guided case studies with rubrics and formulas, plus a 31-prompt toolkit.”',
+    meta: '158 pages · 2027 Edition · ₹129',
+  },
 ];
 
 export function StoreBenefitsSection() {
@@ -47,7 +53,7 @@ export function StoreBenefitsSection() {
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {EDITORIAL_NOTES.map((note) => (
           <div
             key={note.kicker}

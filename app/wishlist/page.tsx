@@ -8,6 +8,7 @@ import {
   ShoppingBag,
   Trash2,
 } from 'lucide-react';
+import { BuyNowAction } from '@/components/BuyNowAction';
 import { EbookCover } from '@/components/EbookCover';
 import { FinalCtaAndFooter } from '@/components/FinalCtaAndFooter';
 import { SiteHeader } from '@/components/SiteHeader';
@@ -93,15 +94,13 @@ export default function WishlistPage() {
                         ₹{book.priceInr}
                       </p>
                       <div className="space-y-2.5">
-                        <a
-                          href={book.paymentLinkUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                        <BuyNowAction
+                          ebook={book}
                           className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#b9a5ff] px-5 py-2.5 text-[14.5px] font-semibold text-[#0b0914] transition-colors hover:bg-[#cbbaff]"
                         >
                           <span>Buy Now</span>
                           <ArrowUpRight className="h-4 w-4" strokeWidth={2.3} aria-hidden="true" />
-                        </a>
+                        </BuyNowAction>
                         <button
                           type="button"
                           onClick={() => toggleItem(book.slug)}
