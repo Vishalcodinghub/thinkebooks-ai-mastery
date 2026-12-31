@@ -46,6 +46,9 @@ export const metadata: Metadata = {
     description:
       'Instant-download digital eBooks from ThinkEbooks: AI & Automation Mastery 2027 (₹79), Mastering Claude (₹99), The Student’s AI Prompt Bible Part 1 (₹99), and Fifty AI Projects That Get You Noticed (₹129).',
   },
+  verification: {
+    google: 'VlLBts2uPrO-tkcn6PFWl7Bx0rk1yYUbnAgZLydtqN8',
+  },
 };
 
 export const viewport: Viewport = {
