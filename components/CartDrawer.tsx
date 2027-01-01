@@ -37,6 +37,11 @@ interface RazorpayOptions {
   name: string;
   description: string;
   order_id: string;
+  prefill?: {
+    name?: string;
+    email?: string;
+    contact?: string;
+  };
   theme: { color: string };
   handler: (response: RazorpayHandlerResponse) => void;
   modal?: { ondismiss?: () => void };

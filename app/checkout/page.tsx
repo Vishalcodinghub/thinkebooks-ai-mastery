@@ -128,6 +128,10 @@ export default function CheckoutPage() {
           ? `${NEW_YEAR_BUNDLE_OFFER.label} — ${NEW_YEAR_BUNDLE_OFFER.title} (₹${NEW_YEAR_BUNDLE_OFFER.priceInr})`
           : `${items.length} ThinkEbooks PDF Guides`,
         order_id: data.orderId,
+        prefill: {
+          name: fullName.trim(),
+          email: email.trim(),
+        },
         theme: { color: '#b9a5ff' },
         handler: async (paymentResponse: RazorpayHandlerResponse) => {
           try {
