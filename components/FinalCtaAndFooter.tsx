@@ -17,7 +17,7 @@ export function FinalCtaAndFooter() {
 
           <div className="grid grid-cols-3 gap-8 sm:gap-14">
             <div>
-              <h3 className="text-[12.5px] font-semibold text-white">Discover</h3>
+              <h2 className="text-[12.5px] font-semibold text-white">Discover</h2>
               <ul className="mt-3 space-y-2.5 text-[13px] text-[#9c96b0]">
                 <li>
                   <Link href="/#categories" className="transition-colors hover:text-[#b9a5ff]">
@@ -38,7 +38,7 @@ export function FinalCtaAndFooter() {
             </div>
 
             <div>
-              <h3 className="text-[12.5px] font-semibold text-white">Account</h3>
+              <h2 className="text-[12.5px] font-semibold text-white">Account</h2>
               <ul className="mt-3 space-y-2.5 text-[13px] text-[#9c96b0]">
                 <li>
                   <Link href="/library" className="transition-colors hover:text-[#b9a5ff]">
@@ -59,7 +59,7 @@ export function FinalCtaAndFooter() {
             </div>
 
             <div>
-              <h3 className="text-[12.5px] font-semibold text-white">Support</h3>
+              <h2 className="text-[12.5px] font-semibold text-white">Support</h2>
               <ul className="mt-3 space-y-2.5 text-[13px] text-[#9c96b0]">
                 <li>
                   <Link href="/#faq" className="transition-colors hover:text-[#b9a5ff]">

@@ -21,7 +21,13 @@ export async function generateMetadata({
   const ebook = getEbookBySlug(slug);
 
   if (!ebook) {
-    return { title: 'Download Not Found | ThinkEbooks' };
+    return {
+      title: 'Download Not Found | ThinkEbooks',
+      robots: {
+        index: false,
+        follow: false,
+      },
+    };
   }
 
   return {

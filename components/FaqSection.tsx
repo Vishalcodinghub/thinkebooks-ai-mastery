@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { Minus, Plus } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
 import type { EbookFaqItem } from '@/lib/ebooks';
 
 interface FaqSectionProps {
@@ -33,40 +32,42 @@ export function FaqSection({ items }: FaqSectionProps) {
         <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
           {items.map((item, idx) => {
             const isOpen = openIndex === idx;
+            const panelId = `faq-panel-${idx}`;
             return (
               <div key={item.question}>
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  aria-expanded={isOpen}
-                  className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left"
+                <h3 className="m-0">
+                  <button
+                    type="button"
+                    onClick={() => setOpenIndex(isOpen ? null : idx)}
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left"
+                  >
+                    <span className="font-display text-[1rem] font-semibold text-white">
+                      {item.question}
+                    </span>
+                    <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/[0.1] bg-[#12101c] text-[#b9a5ff]">
+                      {isOpen ? (
+                        <Minus className="h-3.5 w-3.5" aria-hidden="true" />
+                      ) : (
+                        <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                      )}
+                    </span>
+                  </button>
+                </h3>
+                <div
+                  id={panelId}
+                  aria-hidden={!isOpen}
+                  className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                    isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                  }`}
                 >
-                  <span className="font-display text-[1rem] font-semibold text-white">
-                    {item.question}
-                  </span>
-                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/[0.1] bg-[#12101c] text-[#b9a5ff]">
-                    {isOpen ? (
-                      <Minus className="h-3.5 w-3.5" aria-hidden="true" />
-                    ) : (
-                      <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                    )}
-                  </span>
-                </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="overflow-hidden"
-                    >
-                      <p className="pb-5 pr-10 text-[14.5px] leading-[1.68] text-[#a5a0b8]">
-                        {item.answer}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                  <div className="overflow-hidden">
+                    <p className="pb-5 pr-10 text-[14.5px] leading-[1.68] text-[#a5a0b8]">
+                      {item.answer}
+                    </p>
+                  </div>
+                </div>
               </div>
             );
           })}

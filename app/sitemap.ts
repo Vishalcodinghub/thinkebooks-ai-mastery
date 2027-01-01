@@ -3,8 +3,10 @@ import { EBOOKS, LIVE_STORE_URL } from '@/lib/ebooks';
 
 const baseUrl = LIVE_STORE_URL.replace(/\/$/, '');
 
+const SITE_LAST_MODIFIED = new Date('2026-12-30T00:00:00.000Z');
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+  const lastModified = SITE_LAST_MODIFIED;
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {

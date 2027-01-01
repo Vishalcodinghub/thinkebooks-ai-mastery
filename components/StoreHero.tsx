@@ -246,7 +246,7 @@ export function StoreHero() {
                       />
                       <EbookCover
                         ebook={book}
-                        priority
+                        priority={idx === 0}
                         size="card"
                         className="h-[270px] shadow-[0_36px_70px_-18px_rgba(0,0,0,0.85)] sm:h-[312px]"
                       />

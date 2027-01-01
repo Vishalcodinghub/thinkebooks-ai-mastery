@@ -237,6 +237,7 @@ export default function LibraryPage() {
                         alt={displayName || 'Reader avatar'}
                         width={44}
                         height={44}
+                        sizes="44px"
                         referrerPolicy="no-referrer"
                         className="h-11 w-11 shrink-0 rounded-full border border-white/[0.15] object-cover"
                       />

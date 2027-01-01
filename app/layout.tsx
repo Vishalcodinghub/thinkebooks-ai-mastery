@@ -7,6 +7,7 @@ import { CartDrawer } from '@/components/CartDrawer';
 import { CartProvider } from '@/components/CartProvider';
 import { WishlistProvider } from '@/components/WishlistProvider';
 import { LIVE_STORE_URL } from '@/lib/ebooks';
+import { absoluteUrl, SITE_DEFAULT_OG_IMAGE } from '@/lib/seo';
 import './globals.css';
 
 const dmSans = DM_Sans({
@@ -34,24 +35,37 @@ const cormorant = Cormorant_Garamond({
 export const metadata: Metadata = {
   metadataBase: new URL(LIVE_STORE_URL),
   alternates: {
-    canonical: '/',
+    canonical: absoluteUrl('/'),
   },
-  title: 'ThinkEbooks — Practical AI & Automation Guides',
+  title: 'ThinkEbooks — AI eBooks, Automation & Prompt Guides',
   description:
-    'Instant-download digital eBooks from ThinkEbooks: AI & Automation Mastery 2027 (₹79), Mastering Claude (₹99), The Student’s AI Prompt Bible Part 1 (₹99), and Fifty AI Projects That Get You Noticed (₹129).',
+    'Practical instant-download AI ebooks from ThinkEbooks covering business automation, Claude AI, student study prompts, and 50 portfolio AI projects.',
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
   openGraph: {
-    title: 'ThinkEbooks — Practical AI & Automation Guides',
+    title: 'ThinkEbooks — AI eBooks, Automation & Prompt Guides',
     description:
-      'Instant-download digital eBooks from ThinkEbooks: AI & Automation Mastery 2027 (₹79), Mastering Claude (₹99), The Student’s AI Prompt Bible Part 1 (₹99), and Fifty AI Projects That Get You Noticed (₹129).',
+      'Practical instant-download AI ebooks from ThinkEbooks covering business automation, Claude AI, student study prompts, and 50 portfolio AI projects.',
     type: 'website',
+    locale: 'en_IN',
     url: LIVE_STORE_URL,
     siteName: 'ThinkEbooks',
+    images: [SITE_DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ThinkEbooks — Practical AI & Automation Guides',
+    title: 'ThinkEbooks — AI eBooks, Automation & Prompt Guides',
     description:
-      'Instant-download digital eBooks from ThinkEbooks: AI & Automation Mastery 2027 (₹79), Mastering Claude (₹99), The Student’s AI Prompt Bible Part 1 (₹99), and Fifty AI Projects That Get You Noticed (₹129).',
+      'Practical instant-download AI ebooks from ThinkEbooks covering business automation, Claude AI, student study prompts, and 50 portfolio AI projects.',
+    images: [SITE_DEFAULT_OG_IMAGE.url],
   },
   verification: {
     google: 'VlLBts2uPrO-tkcn6PFWl7Bx0rk1yYUbnAgZLydtqN8',

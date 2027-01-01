@@ -31,6 +31,13 @@ export function EbookCover({
           alt={ebook.coverAlt}
           width={ebook.coverWidth}
           height={ebook.coverHeight}
+          sizes={
+            size === 'thumb'
+              ? '70px'
+              : size === 'hero'
+                ? '(max-width: 640px) 228px, (max-width: 1024px) 266px, 288px'
+                : '(max-width: 640px) 210px, 250px'
+          }
           priority={priority}
           referrerPolicy="no-referrer"
           className={cn(
@@ -68,6 +75,13 @@ export function EbookCover({
         alt={ebook.coverAlt}
         width={ebook.coverWidth}
         height={ebook.coverHeight}
+        sizes={
+          size === 'thumb'
+            ? '70px'
+            : size === 'hero'
+              ? '(max-width: 640px) 228px, (max-width: 1024px) 272px, 296px'
+              : '(max-width: 640px) 210px, 250px'
+        }
         priority={priority}
         referrerPolicy="no-referrer"
         className="h-full w-full select-none object-cover"

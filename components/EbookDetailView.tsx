@@ -35,13 +35,35 @@ export function EbookDetailView({ ebook, otherBooks }: EbookDetailViewProps) {
     <div className="bg-[#09080f] text-[#f5f3ff]">
       {/* Hero split matching Screenshot 3 */}
       <section className="mx-auto max-w-[1200px] px-5 pt-8 pb-16 sm:px-8 sm:pt-10 sm:pb-20">
-        <Link
-          href="/#bestsellers"
-          className="inline-flex items-center gap-2 text-[13.5px] font-medium text-[#b9a5ff] transition-colors hover:text-[#d4c7ff]"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span>Back to bestsellers</span>
-        </Link>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Link
+            href="/#bestsellers"
+            className="inline-flex items-center gap-2 text-[13.5px] font-medium text-[#b9a5ff] transition-colors hover:text-[#d4c7ff]"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <span>Back to bestsellers</span>
+          </Link>
+
+          <nav aria-label="Breadcrumb" className="text-[12.5px] text-[#8b859e]">
+            <ol className="flex flex-wrap items-center gap-1.5">
+              <li>
+                <Link href="/" className="transition-colors hover:text-[#b9a5ff]">
+                  Home
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link href="/ebooks" className="transition-colors hover:text-[#b9a5ff]">
+                  eBooks
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" className="text-[#cfc9e2]">
+                {ebook.shortTitle}
+              </li>
+            </ol>
+          </nav>
+        </div>
 
         <div className="mt-7 grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
           {/* Left framed cover stage */}

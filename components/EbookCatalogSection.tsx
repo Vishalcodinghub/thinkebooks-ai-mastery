@@ -37,7 +37,11 @@ const CATEGORY_TILES: {
   { id: 'prompting', title: 'Prompting', subtitle: 'Frameworks & toolkits', icon: Sparkles },
 ];
 
-export function EbookCatalogSection() {
+interface EbookCatalogSectionProps {
+  asCatalogPage?: boolean;
+}
+
+export function EbookCatalogSection({ asCatalogPage = false }: EbookCatalogSectionProps) {
   const { hasItem, toggleItem } = useCart();
   const { hasWishlisted, toggleWishlist } = useWishlist();
   const [activeFilter, setActiveFilter] = useState<FilterId>('all');
@@ -70,9 +74,15 @@ export function EbookCatalogSection() {
           <p className="text-[11px] font-semibold tracking-[0.16em] text-[#b9a5ff] uppercase">
             01 · The Catalog
           </p>
-          <h2 className="mt-2.5 font-display text-[clamp(2rem,3.8vw,2.85rem)] leading-[1.08] font-extrabold tracking-[-0.03em] text-white">
-            Find your next rabbit hole.
-          </h2>
+          {asCatalogPage ? (
+            <h1 className="mt-2.5 font-display text-[clamp(2rem,3.8vw,2.85rem)] leading-[1.08] font-extrabold tracking-[-0.03em] text-white">
+              Find your next rabbit hole.
+            </h1>
+          ) : (
+            <h2 className="mt-2.5 font-display text-[clamp(2rem,3.8vw,2.85rem)] leading-[1.08] font-extrabold tracking-[-0.03em] text-white">
+              Find your next rabbit hole.
+            </h2>
+          )}
           <p className="mt-3 text-[15.5px] leading-[1.6] text-[#9c96b0]">
             Explore focused AI guides built for how you study, work, and automate.
           </p>
@@ -103,9 +113,15 @@ export function EbookCatalogSection() {
                   >
                     <Icon className="h-4.5 w-4.5" aria-hidden="true" />
                   </span>
-                  <h3 className="font-display text-[1.08rem] font-bold text-white">
-                    {tile.title}
-                  </h3>
+                  {asCatalogPage ? (
+                    <h2 className="font-display text-[1.08rem] font-bold text-white">
+                      {tile.title}
+                    </h2>
+                  ) : (
+                    <h3 className="font-display text-[1.08rem] font-bold text-white">
+                      {tile.title}
+                    </h3>
+                  )}
                   <p className="mt-1 text-[13.5px] text-[#8b859e]">{tile.subtitle}</p>
                 </div>
                 <ArrowUpRight
