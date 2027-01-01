@@ -125,7 +125,9 @@ export default function CheckoutPage() {
         currency: data.currency,
         name: 'ThinkEbooks',
         description: isBundleApplied
-          ? `${NEW_YEAR_BUNDLE_OFFER.label} — ${NEW_YEAR_BUNDLE_OFFER.title} (₹${NEW_YEAR_BUNDLE_OFFER.priceInr})`
+          ? items.length > NEW_YEAR_BUNDLE_OFFER.bookCount
+            ? `${NEW_YEAR_BUNDLE_OFFER.label} — 4 AI eBooks + ${items.length - NEW_YEAR_BUNDLE_OFFER.bookCount} extra guide${items.length - NEW_YEAR_BUNDLE_OFFER.bookCount === 1 ? '' : 's'}`
+            : `${NEW_YEAR_BUNDLE_OFFER.label} — ${NEW_YEAR_BUNDLE_OFFER.title} (₹${NEW_YEAR_BUNDLE_OFFER.priceInr})`
           : `${items.length} ThinkEbooks PDF Guides`,
         order_id: data.orderId,
         prefill: {
@@ -321,6 +323,7 @@ export default function CheckoutPage() {
                       <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#b9a5ff]" aria-hidden="true" />
                       <div className="w-full space-y-2.5">
                         {isBundleApplied &&
+                        items.length === NEW_YEAR_BUNDLE_OFFER.bookCount &&
                         isSafeHttpsUrl(NEW_YEAR_BUNDLE_OFFER.paymentLinkUrl) ? (
                           <>
                             <p>
@@ -430,9 +433,9 @@ export default function CheckoutPage() {
                 ) : (
                   <div className="mt-4 rounded-xl border border-amber-300/30 bg-amber-300/[0.08] px-3.5 py-3 text-[12.5px] text-[#f5eedc]">
                     <p>
-                      Add {remainingForBundleCount} more{' '}
+                      Add {remainingForBundleCount} more AI{' '}
                       {remainingForBundleCount === 1 ? 'eBook' : 'eBooks'} for all{' '}
-                      {NEW_YEAR_BUNDLE_OFFER.bookCount} at{' '}
+                      {NEW_YEAR_BUNDLE_OFFER.bookCount} AI guides at{' '}
                       <strong className="text-amber-300 tabular-nums">
                         ₹{NEW_YEAR_BUNDLE_OFFER.priceInr}
                       </strong>

@@ -206,7 +206,7 @@ export function EbookDetailView({ ebook, otherBooks }: EbookDetailViewProps) {
                     <span>{NEW_YEAR_BUNDLE_OFFER.label}</span>
                   </p>
                   <p className="mt-0.5 text-[13px] font-semibold text-white">
-                    Get all {NEW_YEAR_BUNDLE_OFFER.bookCount} eBooks for just{' '}
+                    Get all {NEW_YEAR_BUNDLE_OFFER.bookCount} AI eBooks for just{' '}
                     <span className="text-amber-300 tabular-nums">
                       ₹{NEW_YEAR_BUNDLE_OFFER.priceInr}
                     </span>{' '}

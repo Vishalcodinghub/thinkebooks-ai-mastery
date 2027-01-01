@@ -26,7 +26,7 @@ const EDITORIAL_NOTES = [
     kicker: 'Fifty AI Projects That Get You Noticed',
     quote:
       '“50 business AI projects across 7 domains, 3 complete guided case studies with rubrics and formulas, plus a 31-prompt toolkit.”',
-    meta: '158 pages · 2027 Edition · ₹129',
+    meta: '158 pages · 2027 Edition · ₹99',
   },
 ];
 

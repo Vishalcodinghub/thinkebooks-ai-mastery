@@ -13,6 +13,8 @@ import {
   Layers,
   ShoppingBag,
   Sparkles,
+  TrendingUp,
+  Wallet,
   Workflow,
 } from 'lucide-react';
 import { EBOOKS, type EbookCategory } from '@/lib/ebooks';
@@ -35,6 +37,8 @@ const CATEGORY_TILES: {
   { id: 'students', title: 'Students', subtitle: 'Exam & recall prompts', icon: GraduationCap },
   { id: 'projects', title: 'AI Projects', subtitle: 'Portfolio & career builds', icon: Briefcase },
   { id: 'prompting', title: 'Prompting', subtitle: 'Frameworks & toolkits', icon: Sparkles },
+  { id: 'social', title: 'Social & Creator', subtitle: 'YouTube, Reels & income', icon: TrendingUp },
+  { id: 'finance', title: 'Personal Finance', subtitle: 'Budgets, debt & 30-day reset', icon: Wallet },
 ];
 
 interface EbookCatalogSectionProps {
@@ -84,11 +88,11 @@ export function EbookCatalogSection({ asCatalogPage = false }: EbookCatalogSecti
             </h2>
           )}
           <p className="mt-3 text-[15.5px] leading-[1.6] text-[#9c96b0]">
-            Explore focused AI guides built for how you study, work, and automate.
+            Explore focused digital guides built for how you study, work, create, and manage money.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {CATEGORY_TILES.map((tile) => {
             const Icon = tile.icon;
             const isActive = activeFilter === tile.id;

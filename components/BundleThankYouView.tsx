@@ -13,7 +13,7 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { motion } from 'motion/react';
-import { EBOOKS, getEbookBySlug, type EbookProduct } from '@/lib/ebooks';
+import { BUNDLE_BOOKS, EBOOKS, getEbookBySlug, type EbookProduct } from '@/lib/ebooks';
 import { EbookCover } from './EbookCover';
 
 export function BundleThankYouView() {
@@ -37,7 +37,7 @@ export function BundleThankYouView() {
     }
   }
 
-  const booksToShow = purchasedBooks.length > 0 ? purchasedBooks : EBOOKS;
+  const booksToShow = purchasedBooks.length > 0 ? purchasedBooks : BUNDLE_BOOKS;
   const remainingBooks = EBOOKS.filter(
     (book) => !booksToShow.some((purchased) => purchased.slug === book.slug)
   );

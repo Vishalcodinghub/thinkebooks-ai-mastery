@@ -168,8 +168,11 @@ export function CartDrawer() {
         return;
       }
 
+      const extraCount = Math.max(0, items.length - NEW_YEAR_BUNDLE_OFFER.bookCount);
       const description = isBundleApplied
-        ? `${NEW_YEAR_BUNDLE_OFFER.label} — ${NEW_YEAR_BUNDLE_OFFER.title} (₹${NEW_YEAR_BUNDLE_OFFER.priceInr})`
+        ? extraCount > 0
+          ? `${NEW_YEAR_BUNDLE_OFFER.label} — 4 AI eBooks + ${extraCount} extra guide${extraCount === 1 ? '' : 's'}`
+          : `${NEW_YEAR_BUNDLE_OFFER.label} — ${NEW_YEAR_BUNDLE_OFFER.title} (₹${NEW_YEAR_BUNDLE_OFFER.priceInr})`
         : items.length === 1
           ? items[0].title
           : `${items.length} ThinkEbooks PDF Guides`;
@@ -312,10 +315,13 @@ export function CartDrawer() {
                             {NEW_YEAR_BUNDLE_OFFER.label} Applied
                           </p>
                           <p className="mt-0.5 text-[13px] text-[#f5eedc]">
-                            All {NEW_YEAR_BUNDLE_OFFER.bookCount} eBooks unlocked for just{' '}
+                            All {NEW_YEAR_BUNDLE_OFFER.bookCount} AI eBooks unlocked for{' '}
                             <strong className="text-amber-300 tabular-nums">
                               ₹{NEW_YEAR_BUNDLE_OFFER.priceInr}
-                            </strong>{' '}
+                            </strong>
+                            {items.length > NEW_YEAR_BUNDLE_OFFER.bookCount
+                              ? ` (+ ${items.length - NEW_YEAR_BUNDLE_OFFER.bookCount} extra guide${items.length - NEW_YEAR_BUNDLE_OFFER.bookCount === 1 ? '' : 's'})`
+                              : ''}{' '}
                             — you save{' '}
                             <strong className="text-emerald-300 tabular-nums">
                               ₹{discountInr}
@@ -332,9 +338,9 @@ export function CartDrawer() {
                         <span>{NEW_YEAR_BUNDLE_OFFER.label}</span>
                       </p>
                       <p className="mt-1 text-[13px] leading-snug text-[#f5eedc]">
-                        Add {remainingForBundleCount} more{' '}
+                        Add {remainingForBundleCount} more AI{' '}
                         {remainingForBundleCount === 1 ? 'eBook' : 'eBooks'} to get all{' '}
-                        {NEW_YEAR_BUNDLE_OFFER.bookCount} for just{' '}
+                        {NEW_YEAR_BUNDLE_OFFER.bookCount} AI guides for just{' '}
                         <strong className="text-amber-300 tabular-nums">
                           ₹{NEW_YEAR_BUNDLE_OFFER.priceInr}
                         </strong>{' '}
@@ -444,6 +450,7 @@ export function CartDrawer() {
                         />
                         <div className="w-full space-y-2.5">
                           {isBundleApplied &&
+                          items.length === NEW_YEAR_BUNDLE_OFFER.bookCount &&
                           isSafeHttpsUrl(NEW_YEAR_BUNDLE_OFFER.paymentLinkUrl) ? (
                             <>
                               <p>
@@ -550,7 +557,9 @@ export function CartDrawer() {
                   <div>
                     <span className="block text-[11.5px] font-semibold tracking-[0.1em] text-[#9c96b0] uppercase">
                       {isBundleApplied
-                        ? `Bundle Total (${items.length} eBooks)`
+                        ? items.length > NEW_YEAR_BUNDLE_OFFER.bookCount
+                          ? `Total (${NEW_YEAR_BUNDLE_OFFER.bookCount} AI Bundle + ${items.length - NEW_YEAR_BUNDLE_OFFER.bookCount} extra)`
+                          : `Bundle Total (${items.length} AI eBooks)`
                         : `Total (${items.length} ${items.length === 1 ? 'eBook' : 'eBooks'})`}
                     </span>
                     <span className="text-[12px] text-[#7d7794]">

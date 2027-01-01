@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { ArrowUpRight, Check, Gift, ShieldCheck, Sparkles } from 'lucide-react';
 import { motion } from 'motion/react';
-import { EBOOKS, NEW_YEAR_BUNDLE_OFFER } from '@/lib/ebooks';
+import { BUNDLE_BOOKS, NEW_YEAR_BUNDLE_OFFER } from '@/lib/ebooks';
 import { useCart } from './CartProvider';
 import { EbookCover } from './EbookCover';
 
@@ -53,19 +53,19 @@ export function NewYearBundleSection() {
                 id="new-year-offer-heading"
                 className="mt-4 font-display text-[clamp(2rem,4vw,3.1rem)] leading-[1.06] font-extrabold tracking-[-0.035em] text-white"
               >
-                Buy the Set of {NEW_YEAR_BUNDLE_OFFER.bookCount} for just{' '}
+                Buy the AI Set of {NEW_YEAR_BUNDLE_OFFER.bookCount} for just{' '}
                 <span className="font-serif-accent font-medium italic text-amber-300 tabular-nums">
                   ₹{NEW_YEAR_BUNDLE_OFFER.priceInr}
                 </span>
               </h2>
 
               <p className="mt-3 max-w-[54ch] text-[15.5px] leading-[1.68] text-[#d5cde2]">
-                Start the year with the complete ThinkEbooks AI library — all four digital PDF guides ({NEW_YEAR_BUNDLE_OFFER.totalPages} pages total) in one highlighted New Year bundle.
+                Start the year with the complete ThinkEbooks AI library — all four AI digital PDF guides ({NEW_YEAR_BUNDLE_OFFER.totalPages} pages total) in one highlighted New Year bundle.
               </p>
 
               {/* Itemized 4-book checklist */}
               <ul className="mt-6 space-y-2.5 border-y border-white/[0.1] py-5">
-                {EBOOKS.map((book) => (
+                {BUNDLE_BOOKS.map((book) => (
                   <li
                     key={book.slug}
                     className="flex items-center justify-between gap-3 text-[14px]"
@@ -126,7 +126,7 @@ export function NewYearBundleSection() {
                   <span>
                     {isBundleApplied
                       ? `Open ₹${NEW_YEAR_BUNDLE_OFFER.priceInr} Bundle in Cart`
-                      : `Get All 4 eBooks for ₹${NEW_YEAR_BUNDLE_OFFER.priceInr}`}
+                      : `Get All 4 AI eBooks for ₹${NEW_YEAR_BUNDLE_OFFER.priceInr}`}
                   </span>
                   <ArrowUpRight className="h-4.5 w-4.5" strokeWidth={2.4} aria-hidden="true" />
                 </button>
@@ -142,7 +142,7 @@ export function NewYearBundleSection() {
 
               <p className="mt-4 inline-flex items-center gap-1.5 text-[12.5px] text-[#9c96b0]">
                 <ShieldCheck className="h-4 w-4 text-amber-300" aria-hidden="true" />
-                <span>Discount applies automatically in cart whenever all 4 eBooks are added.</span>
+                <span>Discount applies automatically in cart whenever all 4 AI eBooks are added.</span>
               </p>
             </div>
 
@@ -154,7 +154,7 @@ export function NewYearBundleSection() {
               />
 
               <div className="relative mx-auto flex h-[280px] w-full max-w-[420px] items-center justify-center sm:h-[330px]">
-                {EBOOKS.map((book, idx) => {
+                {BUNDLE_BOOKS.map((book, idx) => {
                   const transforms = [
                     'z-10 -translate-x-[36%] translate-y-[6%] -rotate-[12deg] scale-[0.86]',
                     'z-20 -translate-x-[12%] -translate-y-[2%] -rotate-[4deg] scale-[0.94]',

@@ -78,7 +78,7 @@ export const EBOOK_SEO_MAP: Record<string, EbookSeoEntry> = {
   'fifty-ai-projects-2027': {
     title: 'Fifty AI Projects That Get You Noticed | ThinkEbooks',
     description:
-      '158-page digital guide with 50 real-world AI projects, 3 guided case studies, portfolio templates, and a 31-prompt toolkit for ₹129. Instant PDF.',
+      '158-page digital guide with 50 real-world AI projects, 3 guided case studies, portfolio templates, and a 31-prompt toolkit for ₹99. Instant PDF.',
     sampleTitle: 'Free Sample — Fifty AI Projects Guide | ThinkEbooks',
     sampleDescription:
       'Read a free Chapter 1 preview of Fifty AI Projects That Get You Noticed and learn the 9-step method for portfolio-ready AI business projects.',
@@ -88,6 +88,38 @@ export const EBOOK_SEO_MAP: Record<string, EbookSeoEntry> = {
       'AI ebooks',
       'artificial intelligence learning',
       'business analytics AI projects',
+      'digital ebooks India',
+    ],
+  },
+  'social-media-monetization-2027': {
+    title: 'Social Media Monetization Strategy PDF (₹99) | ThinkEbooks',
+    description:
+      '130-page digital guide to content creation, YouTube 2027 & Instagram growth, 15 monetization models, and 17 printable creator worksheets for ₹99.',
+    sampleTitle: 'Free Sample — Social Media Monetization | ThinkEbooks',
+    sampleDescription:
+      'Read a free preview of Strategy: Monetization of Social Media covering owned vs. rented land and how creators choose their first monetization model.',
+    keywords: [
+      'social media monetization guide',
+      'content creation ebook',
+      'YouTube 2027 monetization',
+      'Instagram growth India',
+      'creator economy ebook',
+      'digital ebooks India',
+    ],
+  },
+  'the-30-day-money-reset-2027': {
+    title: 'The 30-Day Money Reset PDF (₹99) | ThinkEbooks',
+    description:
+      '106-page India-focused personal finance PDF covering budgets, debt payoff plans, emergency funds, UPI AutoPay control, and 12 printable worksheets for ₹99.',
+    sampleTitle: 'Free Sample — The 30-Day Money Reset | ThinkEbooks',
+    sampleDescription:
+      'Read a free Chapter 1 preview of The 30-Day Money Reset and learn how to calculate your true free money before spending begins.',
+    keywords: [
+      'personal finance ebook India',
+      '30 day money reset',
+      'budgeting guide India',
+      'debt payoff plan PDF',
+      'emergency fund guide',
       'digital ebooks India',
     ],
   },
@@ -113,7 +145,7 @@ export function buildOrganizationSchema() {
     alternateName: 'Think Ebooks',
     url: `${BASE_URL}/`,
     description:
-      'ThinkEbooks publishes practical digital PDF eBooks on AI tools, business automation, Claude AI, student study prompts, and portfolio-ready AI projects.',
+      'ThinkEbooks publishes practical digital PDF eBooks on AI tools, business automation, Claude AI, student study prompts, AI projects, social media monetization, and personal finance.',
     logo: {
       '@type': 'ImageObject',
       url: SITE_DEFAULT_OG_IMAGE.url,
@@ -172,9 +204,9 @@ export function buildCollectionPageSchema(books: EbookProduct[] = EBOOKS) {
   return {
     '@type': 'CollectionPage',
     '@id': `${BASE_URL}/ebooks#collection`,
-    name: 'All AI eBooks & Automation Guides',
+    name: 'All ThinkEbooks Digital PDF Guides',
     description:
-      'Complete catalogue of digital PDF guides from ThinkEbooks covering AI automation, Claude AI, student study prompts, and 50 practical AI projects.',
+      'Complete catalogue of digital PDF guides from ThinkEbooks covering AI automation, Claude AI, student study prompts, 50 practical AI projects, social media monetization, and personal finance.',
     url: absoluteUrl('/ebooks'),
     isPartOf: {
       '@id': `${BASE_URL}/#website`,

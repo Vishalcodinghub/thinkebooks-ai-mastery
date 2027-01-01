@@ -18,16 +18,16 @@ import {
 } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'All AI eBooks & Automation Guides | ThinkEbooks',
+  title: 'All Digital eBooks & Guides | ThinkEbooks',
   description:
-    'Browse all 4 ThinkEbooks digital PDF guides: AI automation (₹79), Claude AI guide (₹99), Student AI Prompt Bible (₹99), and 50 AI Projects (₹129).',
+    'Browse all 6 ThinkEbooks digital PDF guides: AI automation (₹79), Claude AI (₹99), Student AI Prompt Bible (₹99), 50 AI Projects (₹99), Social Media Monetization (₹99), and The 30-Day Money Reset (₹99).',
   keywords: [
     'AI ebooks',
     'AI automation guides',
     'Claude AI guide',
     'AI tools for students',
-    'ChatGPT prompts',
-    'AI projects and workflows',
+    'social media monetization guide',
+    'personal finance ebook India',
     'digital ebooks India',
   ],
   alternates: {
@@ -38,9 +38,9 @@ export const metadata: Metadata = {
     follow: true,
   },
   openGraph: {
-    title: 'All AI eBooks & Automation Guides | ThinkEbooks',
+    title: 'All Digital eBooks & Guides | ThinkEbooks',
     description:
-      'Browse all 4 ThinkEbooks digital PDF guides: AI automation (₹79), Claude AI guide (₹99), Student AI Prompt Bible (₹99), and 50 AI Projects (₹129).',
+      'Browse all 6 ThinkEbooks digital PDF guides: AI automation (₹79), Claude AI (₹99), Student AI Prompt Bible (₹99), 50 AI Projects (₹99), Social Media Monetization (₹99), and The 30-Day Money Reset (₹99).',
     type: 'website',
     locale: 'en_IN',
     url: absoluteUrl('/ebooks'),
@@ -49,9 +49,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'All AI eBooks & Automation Guides | ThinkEbooks',
+    title: 'All Digital eBooks & Guides | ThinkEbooks',
     description:
-      'Browse all 4 ThinkEbooks digital PDF guides: AI automation (₹79), Claude AI guide (₹99), Student AI Prompt Bible (₹99), and 50 AI Projects (₹129).',
+      'Browse all 6 ThinkEbooks digital PDF guides: AI automation (₹79), Claude AI (₹99), Student AI Prompt Bible (₹99), 50 AI Projects (₹99), Social Media Monetization (₹99), and The 30-Day Money Reset (₹99).',
     images: [SITE_DEFAULT_OG_IMAGE.url],
   },
 };

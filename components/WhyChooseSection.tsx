@@ -11,7 +11,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { motion } from 'motion/react';
-import { EBOOKS, NEW_YEAR_BUNDLE_OFFER } from '@/lib/ebooks';
+import { EBOOKS, NEW_YEAR_BUNDLE_OFFER, TOTAL_CATALOG_PAGES } from '@/lib/ebooks';
 
 const WHY_REASONS = [
   {
@@ -29,7 +29,7 @@ const WHY_REASONS = [
   {
     icon: BadgeIndianRupee,
     title: 'One-time pricing, zero subscriptions',
-    description: `Pay once and keep forever. Individual PDFs range from ₹79 to ₹129 — or get all ${NEW_YEAR_BUNDLE_OFFER.bookCount} editions together for ₹${NEW_YEAR_BUNDLE_OFFER.priceInr} in the New Year Offer.`,
+    description: `Pay once and keep forever. Individual PDFs range from ₹79 to ₹99 — or get all ${NEW_YEAR_BUNDLE_OFFER.bookCount} AI editions together for ₹${NEW_YEAR_BUNDLE_OFFER.priceInr} in the New Year Offer.`,
   },
   {
     icon: Download,
@@ -116,7 +116,7 @@ export function WhyChooseSection() {
       <div className="mt-8 grid grid-cols-1 gap-4 rounded-2xl border border-white/[0.08] bg-[#12101c] p-6 sm:grid-cols-3 sm:divide-x sm:divide-white/[0.08]">
         <div className="sm:pr-6">
           <p className="font-display text-[1.75rem] leading-none font-extrabold text-white tabular-nums">
-            {NEW_YEAR_BUNDLE_OFFER.totalPages} pages
+            {TOTAL_CATALOG_PAGES} pages
           </p>
           <p className="mt-1.5 text-[13px] text-[#9c96b0]">
             Across {EBOOKS.length} downloadable digital PDF guides
@@ -136,7 +136,7 @@ export function WhyChooseSection() {
               ₹{NEW_YEAR_BUNDLE_OFFER.priceInr} bundle
             </p>
             <p className="mt-1.5 text-[13px] text-[#9c96b0]">
-              New Year Offer · Save ₹{NEW_YEAR_BUNDLE_OFFER.savingsInr} on all {EBOOKS.length}
+              New Year Offer · Save ₹{NEW_YEAR_BUNDLE_OFFER.savingsInr} on the {NEW_YEAR_BUNDLE_OFFER.bookCount} AI guides
             </p>
           </div>
           <Link

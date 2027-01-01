@@ -13,7 +13,14 @@ export type EbookTopicIcon =
   | 'shield'
   | 'briefcase';
 
-export type EbookCategory = 'all' | 'automation' | 'claude' | 'students' | 'projects';
+export type EbookCategory =
+  | 'all'
+  | 'automation'
+  | 'claude'
+  | 'students'
+  | 'projects'
+  | 'social'
+  | 'finance';
 
 export interface EbookTopic {
   number: string;
@@ -538,11 +545,11 @@ export const EBOOKS: EbookProduct[] = [
       '158-page PDF with 50 projects across marketing, finance, analytics, HR, ops, strategy & research, plus 3 full guided case studies and 31 prompts.',
     edition: '2027 Edition',
     formatLabel: 'Digital PDF',
-    priceInr: 129,
-    pricePaise: 12900,
+    priceInr: 99,
+    pricePaise: 9900,
     currency: 'INR',
     coverSrc: '/assets/aistudio/Fifty_AI_Projects_That_Get_You_Noticed___Instagram_Promo_94388e0f.png',
-    coverAlt: 'Fifty AI Projects That Get You Noticed — Edition 2027 ₹129 eBook cover',
+    coverAlt: 'Fifty AI Projects That Get You Noticed — Edition 2027 ₹99 eBook cover',
     coverWidth: 1080,
     coverHeight: 1350,
     coverIsTransparent: false,
@@ -658,9 +665,302 @@ export const EBOOKS: EbookProduct[] = [
           'No. This is an educational resource supporting learning and portfolio development — not a job-placement promise. Examples use synthetic/fictional data unless a public source is cited.',
       },
       {
-        question: 'Is ₹129 a one-time payment?',
+        question: 'Is ₹99 a one-time payment?',
         answer:
-          'Yes. Pay ₹129 once (no subscription) and download the 158-page PDF to keep offline on any phone, tablet, or laptop.',
+          'Yes. Pay ₹99 once (no subscription) and download the 158-page PDF to keep offline on any phone, tablet, or laptop.',
+      },
+    ],
+  },
+  {
+    slug: 'social-media-monetization-2027',
+    category: 'social',
+    categoryLabel: 'Social & Creator',
+    shortTitle: 'Social Media Monetization',
+    title: 'Strategy: Monetization of Social Media',
+    eyebrow: '2027 Complete Edition · Create, Grow, Earn',
+    headlineLine1: 'Strategy: Monetization',
+    headlineAccent: 'of Social Media',
+    subtitle:
+      'A complete guide to content creation, audience growth and digital income — 20 chapters, 6 hypothetical case studies, and a 17-worksheet Practical Implementation Toolkit.',
+    cardSummary:
+      '130-page PDF covering niche selection, viral content psychology, YouTube 2027 & Instagram growth, 15 monetization models, and 17 printable worksheets.',
+    edition: '2027 Complete Edition',
+    formatLabel: 'Digital PDF',
+    priceInr: 99,
+    pricePaise: 9900,
+    currency: 'INR',
+    coverSrc:
+      '/assets/aistudio/Beige_Aesthetic_Minimalist_Strategy_Monetization_of_Social_Media_Ebook_Cover_8ee8fd92.png',
+    coverAlt: 'Strategy: Monetization of Social Media — 2027 Complete Edition eBook cover',
+    coverWidth: 512,
+    coverHeight: 800,
+    coverIsTransparent: false,
+    pdfUrl: '/assets/aistudio/ThinkEbooks_Social_Media_Monetization_2027_289f1438.pdf',
+    pdfFileName: 'Strategy-Monetization-of-Social-Media-2027.pdf',
+    pdfPageCount: 130,
+    pdfFileSize: '0.4 MB',
+    pdfStructureLabel: '5 parts · 20 chapters · 17 worksheets',
+    paymentLinkUrl: '',
+    paymentEnvVar: 'NEXT_PUBLIC_RAZORPAY_SOCIAL_MONETIZATION_URL',
+    thankYouPath: '/thank-you/social-media-monetization-2027',
+    audience: 'Creators · Freelancers · Educators · Small Business Owners',
+    floatingTop: { title: 'Learn. Create. Grow.', subtitle: '15 monetization models' },
+    floatingBottom: {
+      badge: '130p',
+      title: '17-Worksheet Toolkit',
+      subtitle: 'Hooks · Scripts · Trackers',
+    },
+    topicsHeading: 'Build an audience.',
+    topicsAccent: 'Earn with trust.',
+    topicsSubheading:
+      'Learn how attention becomes income across YouTube, Instagram, Facebook, LinkedIn, and owned digital products — with honest rules and printable worksheets.',
+    topics: [
+      {
+        number: '01',
+        title: 'Niche, brand & viral psychology',
+        description:
+          'Define a profitable niche, position your personal brand, craft honest curiosity hooks, and plan short- and long-form content.',
+        featured: true,
+        icon: 'compass',
+      },
+      {
+        number: '02',
+        title: 'YouTube 2027 & platform mastery',
+        description:
+          'Navigate YouTube Partner Program changes taking effect 1 Feb 2027, Instagram Reels & carousels, Facebook, LinkedIn, X, Threads, Pinterest, and Snapchat.',
+        featured: false,
+        icon: 'target',
+      },
+      {
+        number: '03',
+        title: '15 monetization models explained',
+        description:
+          'Compare ad revenue, brand deals, affiliate marketing, ebooks & digital products, freelancing, UGC, consulting, and licensing.',
+        featured: false,
+        icon: 'briefcase',
+      },
+      {
+        number: '04',
+        title: '17-worksheet Creator Toolkit',
+        description:
+          'Print-ready planners, 100 content idea prompts, 50 hook formulas, 20 video script templates, brand pitch template, and revenue trackers.',
+        featured: false,
+        icon: 'layers',
+      },
+    ],
+    partsHeading: '5 parts. 20 chapters. 17 printable worksheets.',
+    parts: [
+      { num: 'Part I', title: 'New Digital Economy, Profitable Niche & Personal Brand', pages: 'p. 9–23' },
+      { num: 'Part II', title: 'Viral Psychology, Short-Form, Long-Form, Production & AI Workflows', pages: 'p. 24–45' },
+      { num: 'Part III', title: 'YouTube 2027, Instagram, TikTok*, Facebook, LinkedIn, X & More', pages: 'p. 46–67' },
+      { num: 'Part IV', title: '15 Monetization Models, Ebooks, Affiliate Marketing & Brand Deals', pages: 'p. 68–85' },
+      { num: 'Part V', title: 'Analytics, Content Systems, Automation & 6 Hypothetical Cases', pages: 'p. 86–98' },
+      { num: 'Toolkit', title: '17 Worksheets, 100 Ideas, 50 Hooks, 20 Scripts, Glossary & Sources', pages: 'p. 99–130' },
+    ],
+    benefitsEyebrow: 'Why this guide',
+    benefitsHeading: 'Clear rules. Honest limits. Print-ready creator systems.',
+    benefits: [
+      {
+        title: 'Researched to 1 January 2027',
+        description:
+          'Clearly marks Official, Reported, and Practice statements — including YouTube’s 1 Feb 2027 YPP update and India’s IT Rules & ASCI disclosure notes.',
+      },
+      {
+        title: 'India-aware platform guidance',
+        description:
+          'Notes that TikTok has been blocked in India since June 2020 so Indian creators focus effort on YouTube Shorts and Instagram Reels.',
+      },
+      {
+        title: 'Ready-to-use worksheets & banks',
+        description:
+          'Includes 17 printable worksheets, 100 content idea prompts, 50 hook formulas, 20 script skeletons, and brand-pitch templates.',
+      },
+    ],
+    quote: {
+      text: 'Use rented land to be found and owned land to keep the relationship. Learning comes before creating, and trust comes before money.',
+      caption: '2027 Complete Edition · 130 pages · Researched to 1 Jan 2027',
+    },
+    editionNotice:
+      'India note: TikTok has been blocked in India since June 2020. Chapter 11 is for readers in countries where it operates; Indian readers should focus on YouTube Shorts and Instagram Reels.',
+    disclaimer:
+      'Educational resource only — not financial, legal, or tax advice. No income, follower count, view count, or business result is guaranteed. All 6 case studies are hypothetical and invented for teaching. Not affiliated with or endorsed by any platform mentioned.',
+    sample: {
+      kicker: 'Sample · Strategy: Monetization of Social Media',
+      title: 'Rented land vs. owned land',
+      chapterLabel: 'Introduction & Chapter 1 Preview',
+      paragraphs: [
+        'Most advice about making money on social media starts at the end: a payout screen, a brand deal, or a large follower count. This book starts at the beginning — one person, one problem worth solving, and one piece of content that helps.',
+        'Social media can pay in different ways: a platform sharing ad money, a brand paying for access to your audience, a reader buying your ebook, or a business hiring you for your skill. Choosing the route early saves months, because a service or small digital product can earn with far fewer views than ad revenue requires.',
+        'Think in two layers: rented land is every platform profile, and owned land is your website, email list, customer records, and digital products. Use rented land to be found and owned land to keep the relationship — guided by the 5-part roadmap and 17 printable worksheets in this 130-page edition.',
+      ],
+      endLabel: 'End of sample · 130-page full PDF available below',
+    },
+    faqs: [
+      {
+        question: 'Does this guide guarantee followers or income?',
+        answer:
+          'No. This is an educational guide — not financial, legal, or tax advice. Outcomes depend on skill, effort, market, timing, and platform decisions, and no income, follower, or view count is promised.',
+      },
+      {
+        question: 'Is this relevant for creators in India?',
+        answer:
+          'Yes. It highlights India-specific rules including ASCI disclosure guidelines, the IT Rules synthetic content amendment, Income-tax Act 2025 basics, and notes clearly that TikTok has been blocked in India since June 2020 so Indian readers can focus on YouTube Shorts and Instagram Reels.',
+      },
+      {
+        question: 'What is inside the Practical Implementation Toolkit?',
+        answer:
+          'Pages 99–125 include 17 printable worksheets and banks: Personal Brand Planner, Niche Selection, Audience Research, Content Pillars, 30-Day Calendar, 90-Day Roadmap, 100 Content Idea Prompts, 50 Hook Formulas, 20 Script Templates, YouTube & Thumbnail Checklists, Analytics Tracker, Brand Pitch, Affiliate & Launch Planners, Revenue Tracker, and Business Dev sheet.',
+      },
+      {
+        question: 'Is ₹99 a one-time payment?',
+        answer:
+          'Yes. Pay ₹99 once via Razorpay (no subscription) and download the full 130-page PDF immediately to keep offline.',
+      },
+    ],
+  },
+  {
+    slug: 'the-30-day-money-reset-2027',
+    category: 'finance',
+    categoryLabel: 'Personal Finance',
+    shortTitle: '30-Day Money Reset',
+    title: 'The 30-Day Money Reset',
+    eyebrow: 'Premium First Edition · 2027 · Built for India',
+    headlineLine1: 'The 30-Day',
+    headlineAccent: 'Money Reset',
+    subtitle:
+      'Take control of your finances, break bad money habits, pay down debt, and build a savings system that works — written for India with a day-by-day 30-day plan and 12 reusable worksheets.',
+    cardSummary:
+      '106-page India-focused PDF covering budgeting methods, UPI AutoPay & overspending control, Avalanche vs. Snowball debt plans, emergency funds, a 30-day daily plan, and 12 printable worksheets.',
+    edition: 'Premium First Edition · 2027',
+    formatLabel: 'Digital PDF',
+    priceInr: 99,
+    pricePaise: 9900,
+    currency: 'INR',
+    coverSrc: '/assets/aistudio/Cover_9cb4d358.jpg',
+    coverAlt: 'The 30-Day Money Reset — Take Control of Your Finances eBook cover',
+    coverWidth: 1410,
+    coverHeight: 2250,
+    coverIsTransparent: false,
+    pdfUrl: '/assets/aistudio/The_30-Day_Money_Reset_7ec67611.pdf',
+    pdfFileName: 'The-30-Day-Money-Reset-2027.pdf',
+    pdfPageCount: 106,
+    pdfFileSize: '0.8 MB',
+    pdfStructureLabel: '6 parts · 15 chapters · 12 worksheets',
+    paymentLinkUrl: '',
+    paymentEnvVar: 'NEXT_PUBLIC_RAZORPAY_MONEY_RESET_URL',
+    thankYouPath: '/thank-you/the-30-day-money-reset-2027',
+    audience: 'Students · Salaried Employees · Couples · Freelancers',
+    floatingTop: { title: 'Built for India', subtitle: 'UPI · EMI · Festivals · Payday' },
+    floatingBottom: {
+      badge: '106p',
+      title: '30-Day Daily Plan',
+      subtitle: '12 reusable worksheets',
+    },
+    topicsHeading: 'See clearly.',
+    topicsAccent: 'Reset in 30 days.',
+    topicsSubheading:
+      'One page a day across four weeks — built for Indian salaries, rent, UPI AutoPay mandates, EMIs, festivals, and family commitments.',
+    topics: [
+      {
+        number: '01',
+        title: 'Understanding & tracking money',
+        description:
+          'Break the paycheck-to-paycheck cycle, spot hidden UPI AutoPay & renewal leaks, and calculate your honest financial snapshot.',
+        featured: true,
+        icon: 'compass',
+      },
+      {
+        number: '02',
+        title: 'Budgets & automatic savings',
+        description:
+          'Compare 50/30/20, zero-based, envelopes, and pay-yourself-first budgets, apply the 24-hour waiting rule, and automate payday transfers.',
+        featured: false,
+        icon: 'target',
+      },
+      {
+        number: '03',
+        title: 'Debt plans & financial security',
+        description:
+          'Follow Avalanche vs. Snowball debt payoffs, build an emergency fund roadmap, review health/term cover basics, and protect against digital payment fraud.',
+        featured: false,
+        icon: 'shield',
+      },
+      {
+        number: '04',
+        title: '30-day plan & 12-sheet toolkit',
+        description:
+          'Daily 15–30 minute tasks, tailored guides for students, salaried staff, couples, and freelancers, plus 12 printable money worksheets and FAQs.',
+        featured: false,
+        icon: 'layers',
+      },
+    ],
+    partsHeading: '6 parts. 15 chapters. 12 printable worksheets.',
+    parts: [
+      { num: 'Part One', title: 'Paycheck Cycle, Expense Tracking & Financial Snapshot (Ch. 1–3)', pages: 'p. 7–16' },
+      { num: 'Part Two', title: 'Budgets, Overspending Control & Automatic Savings (Ch. 4–6)', pages: 'p. 17–28' },
+      { num: 'Part Three', title: 'Debt Trap, Emergency Fund, Insurance & Fraud Safety (Ch. 7–9)', pages: 'p. 29–39' },
+      { num: 'Part Four', title: 'The Complete 30-Day Money Reset — Weeks 1 to 4 (Days 1–30)', pages: 'p. 40–71' },
+      { num: 'Part Five', title: 'Guides for Students, Salaried, Couples & Freelancers (Ch. 10–13)', pages: 'p. 72–84' },
+      { num: 'Part Six', title: '12-Sheet Reusable Toolkit, FAQs & Official Sources (Ch. 14–15)', pages: 'p. 85–105' },
+    ],
+    benefitsEyebrow: 'Why this guide',
+    benefitsHeading: 'Made for real Indian money life. Practical from payday one.',
+    benefits: [
+      {
+        title: 'Written specifically for India',
+        description:
+          'Built around Indian salaries, rent, EMIs, UPI AutoPay, festivals, family support, and weddings — with official helpline references (1930, 14448, 112, 181, 14416).',
+      },
+      {
+        title: 'Regulatory rules checked 1 Jan 2027',
+        description:
+          'Covers RBI card late-fee rules (from 1 Apr 2027), recovery conduct & cyber fraud rules (from 1 Jan 2027), DICGC ₹5L cover, IRDAI rules, and Income-tax Act 2025 references.',
+      },
+      {
+        title: '12 printable working sheets',
+        description:
+          'Includes Expense Tracker, Budget Planner, Income/Expense Calculator, Debt Inventory & Payoff Planner, Emergency Calculator, Savings, Subscriptions, Goals, 30/90-Day & Monthly Review sheets.',
+      },
+    ],
+    quote: {
+      text: 'You do not have to get money perfect. You have to keep coming back to it.',
+      caption: 'Premium First Edition · 2027 · 106 pages · Rules checked 1 Jan 2027',
+    },
+    editionNotice:
+      'Format note: This purchase includes the complete 106-page digital PDF eBook with 12 printable worksheet pages inside (no separate spreadsheet file is included).',
+    disclaimer:
+      'General financial education only — not personalised financial, investment, tax, legal, or insurance advice, and no result is promised. All case studies and figures are fictional/illustrative. Verify current banking, tax, and insurance rules with official sources or a qualified professional before acting.',
+    sample: {
+      kicker: 'Sample · The 30-Day Money Reset',
+      title: 'The balance tells you what is there — not what is yours to spend',
+      chapterLabel: 'Chapter 1 & Day 1 Preview',
+      paragraphs: [
+        'Salary arrives. Rent leaves, then two EMIs, a recharge, a birthday dinner, and a midnight sale. By the 22nd you are checking the balance before buying vegetables, and by the 27th the credit card is doing the work your salary was supposed to do.',
+        'Security does not come from income alone. It comes from the gap between what comes in and what must go out — and from deciding what each part of your salary is for before the spending begins. Invisible payments like UPI and auto-debits make spending effortless, which is why Day 1 starts with one simple calculation: money held minus bills due before your next income.',
+        'Across 30 daily 15–30 minute tasks, this 106-page India-focused edition guides you through Week 1 awareness, Week 2 budgets and spending limits, Week 3 debt plans and protection, and Week 4 lasting payday habits — followed by tailored chapters for students, salaried employees, couples, and freelancers, plus 12 reusable worksheet pages.',
+      ],
+      endLabel: 'End of sample · 106-page full PDF available below',
+    },
+    faqs: [
+      {
+        question: 'Is this financial or investment advice?',
+        answer:
+          'No. The 30-Day Money Reset is general financial education only — not personalised financial, investment, tax, legal, or insurance advice. It focuses on practical budgeting, tracking, debt organisation, emergency funds, and fraud awareness.',
+      },
+      {
+        question: 'What is included with my ₹99 purchase?',
+        answer:
+          'You get instant access to the complete 106-page digital PDF eBook containing 15 chapters, the day-by-day 30-Day Money Reset plan, tailored sections for students, salaried employees, couples, and freelancers, and 12 printable worksheet pages.',
+      },
+      {
+        question: 'Is this tailored for Indian readers?',
+        answer:
+          'Yes. It is written around Indian salaries, UPI AutoPay mandates, EMIs, festivals, family support, RBI rules checked on 1 January 2027, IRDAI health cover rules, DICGC deposit cover, and official Indian helplines (1930, 14448, 112, 181, 14416).',
+      },
+      {
+        question: 'Is ₹99 a one-time payment?',
+        answer:
+          'Yes. Pay ₹99 once via Razorpay (no subscription) and keep the 106-page PDF offline on any phone, tablet, or computer.',
       },
     ],
   },
@@ -680,7 +980,7 @@ export const STORE_FAQS: EbookFaqItem[] = [
   {
     question: 'Is there any monthly subscription?',
     answer:
-      'No. Every eBook is a one-time purchase — ₹79 for AI & Automation Mastery 2027, ₹99 each for Mastering Claude (2027 Edition) and The Student’s AI Prompt Bible — Part 1, and ₹129 for Fifty AI Projects That Get You Noticed.',
+      'No. Every eBook is a one-time purchase — ₹79 for AI & Automation Mastery 2027, and ₹99 each for Mastering Claude (2027 Edition), The Student’s AI Prompt Bible — Part 1, Fifty AI Projects That Get You Noticed, Strategy: Monetization of Social Media, and The 30-Day Money Reset.',
   },
   {
     question: 'Can I read these PDFs offline on my phone?',
@@ -690,7 +990,7 @@ export const STORE_FAQS: EbookFaqItem[] = [
   {
     question: 'What is included in the New Year Set of 4 offer for ₹169?',
     answer:
-      'Add all 4 ThinkEbooks guides to your cart — AI & Automation Mastery 2027 (₹79), Mastering Claude (2027 Edition) (₹99), The Student’s AI Prompt Bible — Part 1 (₹99), and Fifty AI Projects That Get You Noticed (₹129) — and pay just ₹169 total instead of ₹406 (save ₹237, 58% off). You receive 529 pages across 4 instant-download PDFs as a one-time payment.',
+      'Add the 4 AI eBooks to your cart — AI & Automation Mastery 2027 (₹79), Mastering Claude (2027 Edition) (₹99), The Student’s AI Prompt Bible — Part 1 (₹99), and Fifty AI Projects That Get You Noticed (₹99) — and pay just ₹169 total instead of ₹376 (save ₹207, 55% off). Strategy: Monetization of Social Media (₹99) and The 30-Day Money Reset (₹99) are sold separately at ₹99 each.',
   },
   {
     question: 'What if my payment is deducted but I don’t reach the download page?',
@@ -724,8 +1024,21 @@ export interface BundleOfferConfig {
   paymentLinkUrl: string;
 }
 
-const REGULAR_TOTAL_INR = EBOOKS.reduce((sum, book) => sum + book.priceInr, 0);
-const REGULAR_TOTAL_PAISE = EBOOKS.reduce((sum, book) => sum + book.pricePaise, 0);
+export const TOTAL_CATALOG_PAGES = EBOOKS.reduce((sum, book) => sum + book.pdfPageCount, 0);
+
+const AI_BUNDLE_SLUGS = [
+  'ai-automation-mastery-2027',
+  'mastering-claude-2027',
+  'students-ai-prompt-bible-part-1',
+  'fifty-ai-projects-2027',
+] as const;
+
+export const BUNDLE_BOOKS: EbookProduct[] = AI_BUNDLE_SLUGS.map((slug) =>
+  EBOOKS.find((book) => book.slug === slug)
+).filter((book): book is EbookProduct => Boolean(book));
+
+const REGULAR_TOTAL_INR = BUNDLE_BOOKS.reduce((sum, book) => sum + book.priceInr, 0);
+const REGULAR_TOTAL_PAISE = BUNDLE_BOOKS.reduce((sum, book) => sum + book.pricePaise, 0);
 const BUNDLE_PRICE_INR = 169;
 const BUNDLE_PRICE_PAISE = 16900;
 const BUNDLE_SAVINGS_INR = Math.max(0, REGULAR_TOTAL_INR - BUNDLE_PRICE_INR);
@@ -733,7 +1046,7 @@ const BUNDLE_SAVINGS_INR = Math.max(0, REGULAR_TOTAL_INR - BUNDLE_PRICE_INR);
 export const NEW_YEAR_BUNDLE_OFFER: BundleOfferConfig = {
   id: 'new-year-set-of-4',
   label: 'New Year Offer',
-  title: 'Complete Set of 4 eBooks',
+  title: 'Complete Set of 4 AI eBooks',
   priceInr: BUNDLE_PRICE_INR,
   pricePaise: BUNDLE_PRICE_PAISE,
   regularTotalInr: REGULAR_TOTAL_INR,
@@ -741,9 +1054,9 @@ export const NEW_YEAR_BUNDLE_OFFER: BundleOfferConfig = {
   savingsInr: BUNDLE_SAVINGS_INR,
   savingsPercent:
     REGULAR_TOTAL_INR > 0 ? Math.round((BUNDLE_SAVINGS_INR / REGULAR_TOTAL_INR) * 100) : 0,
-  totalPages: EBOOKS.reduce((sum, book) => sum + book.pdfPageCount, 0),
-  bookCount: EBOOKS.length,
-  slugs: EBOOKS.map((book) => book.slug),
+  totalPages: BUNDLE_BOOKS.reduce((sum, book) => sum + book.pdfPageCount, 0),
+  bookCount: BUNDLE_BOOKS.length,
+  slugs: BUNDLE_BOOKS.map((book) => book.slug),
   paymentEnvVar: 'NEXT_PUBLIC_RAZORPAY_BUNDLE_URL',
   paymentLinkUrl: (process.env.NEXT_PUBLIC_RAZORPAY_BUNDLE_URL || '').trim(),
 };
@@ -770,14 +1083,24 @@ export function calculateCartPricing(books: EbookProduct[]): CartPricing {
     }
   }
 
+  const bundleSlugSet = new Set(NEW_YEAR_BUNDLE_OFFER.slugs);
   const subtotalInr = uniqueBooks.reduce((sum, book) => sum + book.priceInr, 0);
   const subtotalPaise = uniqueBooks.reduce((sum, book) => sum + book.pricePaise, 0);
   const isBundleApplied =
     NEW_YEAR_BUNDLE_OFFER.slugs.length > 0 &&
     NEW_YEAR_BUNDLE_OFFER.slugs.every((slug) => uniqueSlugs.has(slug));
 
-  const totalInr = isBundleApplied ? NEW_YEAR_BUNDLE_OFFER.priceInr : subtotalInr;
-  const totalPaise = isBundleApplied ? NEW_YEAR_BUNDLE_OFFER.pricePaise : subtotalPaise;
+  const extraInr = uniqueBooks
+    .filter((book) => !bundleSlugSet.has(book.slug))
+    .reduce((sum, book) => sum + book.priceInr, 0);
+  const extraPaise = uniqueBooks
+    .filter((book) => !bundleSlugSet.has(book.slug))
+    .reduce((sum, book) => sum + book.pricePaise, 0);
+
+  const totalInr = isBundleApplied ? NEW_YEAR_BUNDLE_OFFER.priceInr + extraInr : subtotalInr;
+  const totalPaise = isBundleApplied
+    ? NEW_YEAR_BUNDLE_OFFER.pricePaise + extraPaise
+    : subtotalPaise;
   const discountInr = isBundleApplied ? Math.max(0, subtotalInr - totalInr) : 0;
   const discountPaise = isBundleApplied ? Math.max(0, subtotalPaise - totalPaise) : 0;
   const remainingForBundleCount = Math.max(

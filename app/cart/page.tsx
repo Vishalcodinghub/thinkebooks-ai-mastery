@@ -80,10 +80,13 @@ export default function CartPage() {
                           {NEW_YEAR_BUNDLE_OFFER.label} Applied
                         </p>
                         <p className="mt-1 text-[14px] text-[#f5eedc]">
-                          All {NEW_YEAR_BUNDLE_OFFER.bookCount} eBooks included for just{' '}
+                          All {NEW_YEAR_BUNDLE_OFFER.bookCount} AI eBooks included for{' '}
                           <strong className="text-amber-300 tabular-nums">
                             ₹{NEW_YEAR_BUNDLE_OFFER.priceInr}
-                          </strong>{' '}
+                          </strong>
+                          {items.length > NEW_YEAR_BUNDLE_OFFER.bookCount
+                            ? ` plus ${items.length - NEW_YEAR_BUNDLE_OFFER.bookCount} additional guide${items.length - NEW_YEAR_BUNDLE_OFFER.bookCount === 1 ? '' : 's'}`
+                            : ''}{' '}
                           instead of{' '}
                           <span className="text-white/50 line-through tabular-nums">
                             ₹{subtotalInr}
@@ -107,9 +110,9 @@ export default function CartPage() {
                         <span>{NEW_YEAR_BUNDLE_OFFER.label}</span>
                       </p>
                       <p className="mt-1 text-[14px] text-[#f5eedc]">
-                        Add {remainingForBundleCount} more{' '}
+                        Add {remainingForBundleCount} more AI{' '}
                         {remainingForBundleCount === 1 ? 'eBook' : 'eBooks'} to unlock the complete
-                        Set of {NEW_YEAR_BUNDLE_OFFER.bookCount} for just{' '}
+                        AI Set of {NEW_YEAR_BUNDLE_OFFER.bookCount} for just{' '}
                         <strong className="text-amber-300 tabular-nums">
                           ₹{NEW_YEAR_BUNDLE_OFFER.priceInr}
                         </strong>{' '}
