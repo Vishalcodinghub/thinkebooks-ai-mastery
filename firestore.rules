@@ -62,6 +62,32 @@ service cloud.firestore {
         && data.createdAt == request.time;
     }
 
+    function isValidReaderReview(data, reviewId) {
+      return data.keys().hasAll(['ownerId', 'displayName', 'ebookSlug', 'rating', 'comment', 'published', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'displayName', 'ebookSlug', 'rating', 'comment', 'published', 'createdAt', 'updatedAt'])
+        && data.ownerId is string
+        && data.ownerId == reviewId
+        && data.ownerId == request.auth.uid
+        && isValidId(data.ownerId)
+        && data.displayName is string
+        && data.displayName.size() >= 2
+        && data.displayName.size() <= 60
+        && data.ebookSlug is string
+        && data.ebookSlug.size() >= 1
+        && data.ebookSlug.size() <= 64
+        && data.ebookSlug in ['all-bundle', 'ai-automation-mastery-2027', 'mastering-claude-2027', 'students-ai-prompt-bible-part-1', 'fifty-ai-projects-2027']
+        && data.rating is int
+        && data.rating >= 1
+        && data.rating <= 5
+        && data.comment is string
+        && data.comment.size() >= 10
+        && data.comment.size() <= 600
+        && data.published is bool
+        && data.published == true
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     // Private reader profiles (PII-isolated; listing strictly forbidden)
     match /users/{userId} {
       allow get: if isValidId(userId) && isOwner(userId);
@@ -111,6 +137,33 @@ service cloud.firestore {
         allow list: if isValidId(userId) && isOwner(userId) && existing().ownerId == request.auth.uid;
         allow create, update, delete: if false;
       }
+    }
+
+    // Public non-PII reader reviews (one review per verified Auth UID)
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId) && existing().published == true;
+      allow list: if existing().published == true;
+
+      allow create: if isSignedIn()
+        && isValidId(reviewId)
+        && isValidReaderReview(incoming(), reviewId)
+        && isOwner(reviewId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isSignedIn()
+        && isValidId(reviewId)
+        && isValidReaderReview(incoming(), reviewId)
+        && isOwner(reviewId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().published == existing().published
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'ebookSlug', 'rating', 'comment', 'updatedAt']);
+
+      allow delete: if isValidId(reviewId)
+        && isOwner(reviewId)
+        && existing().ownerId == request.auth.uid;
     }
   }
 }

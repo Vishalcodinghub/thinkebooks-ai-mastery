@@ -12,7 +12,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { motion } from 'motion/react';
-import type { EbookProduct } from '@/lib/ebooks';
+import { NEW_YEAR_BUNDLE_OFFER, type EbookProduct } from '@/lib/ebooks';
 import { BuyNowAction } from './BuyNowAction';
 import { useCart } from './CartProvider';
 import { EbookCover } from './EbookCover';
@@ -25,7 +25,7 @@ interface EbookDetailViewProps {
 }
 
 export function EbookDetailView({ ebook, otherBooks }: EbookDetailViewProps) {
-  const { hasItem, toggleItem } = useCart();
+  const { hasItem, toggleItem, addBundle, isBundleApplied } = useCart();
   const { hasWishlisted, toggleWishlist } = useWishlist();
 
   const inCart = hasItem(ebook.slug);
@@ -194,6 +194,38 @@ export function EbookDetailView({ ebook, otherBooks }: EbookDetailViewProps) {
                     aria-hidden="true"
                   />
                   <span>{wishlisted ? 'Wishlisted' : 'Wishlist'}</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="mt-4 max-w-[460px] rounded-xl border border-amber-300/35 bg-[linear-gradient(120deg,rgba(46,32,10,0.65)_0%,rgba(28,19,44,0.85)_100%)] p-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="flex items-center gap-1.5 font-display text-[11px] font-bold tracking-[0.12em] text-amber-300 uppercase">
+                    <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{NEW_YEAR_BUNDLE_OFFER.label}</span>
+                  </p>
+                  <p className="mt-0.5 text-[13px] font-semibold text-white">
+                    Get all {NEW_YEAR_BUNDLE_OFFER.bookCount} eBooks for just{' '}
+                    <span className="text-amber-300 tabular-nums">
+                      ₹{NEW_YEAR_BUNDLE_OFFER.priceInr}
+                    </span>{' '}
+                    <span className="text-white/45 line-through tabular-nums">
+                      ₹{NEW_YEAR_BUNDLE_OFFER.regularTotalInr}
+                    </span>
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => addBundle(true)}
+                  className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-lg bg-amber-300 px-3 py-1.5 text-[12px] font-bold text-[#181105] transition-colors hover:bg-amber-200 tabular-nums"
+                >
+                  <span>
+                    {isBundleApplied
+                      ? 'View Bundle'
+                      : `Save ₹${NEW_YEAR_BUNDLE_OFFER.savingsInr}`}
+                  </span>
+                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
                 </button>
               </div>
             </div>

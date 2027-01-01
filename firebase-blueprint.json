@@ -102,6 +102,72 @@
         }
       },
       "required": ["ownerId", "slug", "paymentId", "amountInr", "createdAt"]
+    },
+    "ReaderReview": {
+      "title": "ReaderReview",
+      "description": "Public, non-PII reader review submitted by a verified signed-in ThinkEbooks user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public display name chosen by the reviewer (no email or PII).",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "ebookSlug": {
+          "type": "string",
+          "description": "Reviewed eBook slug or all-bundle.",
+          "enum": [
+            "all-bundle",
+            "ai-automation-mastery-2027",
+            "mastering-claude-2027",
+            "students-ai-prompt-bible-part-1",
+            "fifty-ai-projects-2027"
+          ],
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "rating": {
+          "type": "number",
+          "description": "Integer star rating from 1 to 5."
+        },
+        "comment": {
+          "type": "string",
+          "description": "Written reader review text.",
+          "minLength": 10,
+          "maxLength": 600
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Whether the review is publicly visible."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "ebookSlug",
+        "rating",
+        "comment",
+        "published",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -116,6 +182,10 @@
     "/users/{userId}/purchases/{purchaseId}": {
       "schema": { "$ref": "#/entities/PurchaseRecord" },
       "description": "Read-only verified purchase records belonging to the user."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ReaderReview" },
+      "description": "Publicly readable non-PII reader reviews; one review per verified user UID."
     }
   }
 }

@@ -1,6 +1,11 @@
 import crypto from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
-import { getEbookBySlug, type EbookProduct } from '@/lib/ebooks';
+import {
+  calculateCartPricing,
+  getEbookBySlug,
+  NEW_YEAR_BUNDLE_OFFER,
+  type EbookProduct,
+} from '@/lib/ebooks';
 
 interface CreateOrderBody {
   slugs?: unknown;
@@ -49,8 +54,9 @@ export async function POST(req: NextRequest) {
   }
 
   // Always compute totals strictly from the server-side catalog
-  const amountPaise = books.reduce((sum, book) => sum + book.pricePaise, 0);
-  const totalInr = books.reduce((sum, book) => sum + book.priceInr, 0);
+  const pricing = calculateCartPricing(books);
+  const amountPaise = pricing.totalPaise;
+  const totalInr = pricing.totalInr;
 
   const keyId = (
     process.env.RAZORPAY_KEY_ID ||
@@ -64,7 +70,10 @@ export async function POST(req: NextRequest) {
       {
         configured: false,
         reason: 'missing_keys',
+        subtotalInr: pricing.subtotalInr,
+        discountInr: pricing.discountInr,
         totalInr,
+        isBundleApplied: pricing.isBundleApplied,
         error: 'Razorpay API keys are not configured on the server yet.',
       },
       { status: 503 }
@@ -88,6 +97,13 @@ export async function POST(req: NextRequest) {
         notes: {
           slugs: books.map((book) => book.slug).join(','),
           count: String(books.length),
+          ...(pricing.isBundleApplied
+            ? {
+                bundle: 'new_year_4_for_169',
+                offer: NEW_YEAR_BUNDLE_OFFER.label,
+                discount_inr: String(pricing.discountInr),
+              }
+            : {}),
         },
       }),
     });
@@ -110,6 +126,10 @@ export async function POST(req: NextRequest) {
       amountPaise: order.amount,
       currency: order.currency,
       keyId,
+      subtotalInr: pricing.subtotalInr,
+      discountInr: pricing.discountInr,
+      totalInr,
+      isBundleApplied: pricing.isBundleApplied,
       items: books.map((book) => ({
         slug: book.slug,
         title: book.title,

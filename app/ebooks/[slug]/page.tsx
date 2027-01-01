@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { EbookDetailView } from '@/components/EbookDetailView';
 import { FinalCtaAndFooter } from '@/components/FinalCtaAndFooter';
 import { JsonLd } from '@/components/JsonLd';
+import { NewYearBundleBanner } from '@/components/NewYearBundleBanner';
 import { SiteHeader } from '@/components/SiteHeader';
 import { EBOOKS, getEbookBySlug, getOtherEbooks } from '@/lib/ebooks';
 import { absoluteUrl, buildEbookSchemas, buildGraph, getEbookSeo } from '@/lib/seo';
@@ -80,6 +81,7 @@ export default async function EbookProductPage({ params }: EbookPageProps) {
   return (
     <div className="min-h-screen bg-[#09080f] text-[#f5f3ff]">
       <JsonLd data={jsonLd} />
+      <NewYearBundleBanner />
       <SiteHeader />
       <EbookDetailView ebook={ebook} otherBooks={otherBooks} />
       <FinalCtaAndFooter />

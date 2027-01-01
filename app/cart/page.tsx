@@ -6,16 +6,28 @@ import {
   ArrowUpRight,
   Plus,
   ShoppingBag,
+  Sparkles,
   Trash2,
 } from 'lucide-react';
 import { EbookCover } from '@/components/EbookCover';
 import { FinalCtaAndFooter } from '@/components/FinalCtaAndFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { useCart } from '@/components/CartProvider';
-import { EBOOKS } from '@/lib/ebooks';
+import { EBOOKS, NEW_YEAR_BUNDLE_OFFER } from '@/lib/ebooks';
 
 export default function CartPage() {
-  const { items, slugs, totalInr, addItem, removeItem } = useCart();
+  const {
+    items,
+    slugs,
+    subtotalInr,
+    discountInr,
+    totalInr,
+    isBundleApplied,
+    remainingForBundleCount,
+    addItem,
+    addBundle,
+    removeItem,
+  } = useCart();
   const recommended = EBOOKS.filter((book) => !slugs.includes(book.slug));
 
   return (
@@ -55,6 +67,72 @@ export default function CartPage() {
         ) : (
           <div className="mt-9 grid items-start gap-7 lg:grid-cols-[1.6fr_0.9fr]">
             <div className="space-y-6">
+              {isBundleApplied ? (
+                <div className="rounded-2xl border border-amber-300/40 bg-[linear-gradient(125deg,rgba(48,33,10,0.78)_0%,rgba(28,19,44,0.92)_100%)] p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-start gap-3">
+                      <Sparkles
+                        className="mt-0.5 h-5 w-5 shrink-0 text-amber-300"
+                        aria-hidden="true"
+                      />
+                      <div>
+                        <p className="font-display text-[11.5px] font-extrabold tracking-[0.14em] text-amber-300 uppercase">
+                          {NEW_YEAR_BUNDLE_OFFER.label} Applied
+                        </p>
+                        <p className="mt-1 text-[14px] text-[#f5eedc]">
+                          All {NEW_YEAR_BUNDLE_OFFER.bookCount} eBooks included for just{' '}
+                          <strong className="text-amber-300 tabular-nums">
+                            ₹{NEW_YEAR_BUNDLE_OFFER.priceInr}
+                          </strong>{' '}
+                          instead of{' '}
+                          <span className="text-white/50 line-through tabular-nums">
+                            ₹{subtotalInr}
+                          </span>
+                          . You save{' '}
+                          <strong className="text-emerald-300 tabular-nums">
+                            ₹{discountInr} ({NEW_YEAR_BUNDLE_OFFER.savingsPercent}% OFF)
+                          </strong>
+                          .
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="rounded-2xl border border-amber-300/35 bg-[linear-gradient(125deg,rgba(42,29,10,0.68)_0%,rgba(24,18,38,0.92)_100%)] p-5">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                      <p className="flex items-center gap-1.5 font-display text-[11.5px] font-extrabold tracking-[0.14em] text-amber-300 uppercase">
+                        <Sparkles className="h-4 w-4" aria-hidden="true" />
+                        <span>{NEW_YEAR_BUNDLE_OFFER.label}</span>
+                      </p>
+                      <p className="mt-1 text-[14px] text-[#f5eedc]">
+                        Add {remainingForBundleCount} more{' '}
+                        {remainingForBundleCount === 1 ? 'eBook' : 'eBooks'} to unlock the complete
+                        Set of {NEW_YEAR_BUNDLE_OFFER.bookCount} for just{' '}
+                        <strong className="text-amber-300 tabular-nums">
+                          ₹{NEW_YEAR_BUNDLE_OFFER.priceInr}
+                        </strong>{' '}
+                        <span className="text-white/45 line-through tabular-nums">
+                          ₹{NEW_YEAR_BUNDLE_OFFER.regularTotalInr}
+                        </span>
+                        .
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => addBundle(false)}
+                      className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-amber-300 px-4 py-2.5 text-[13px] font-bold text-[#181105] transition-colors hover:bg-amber-200 tabular-nums"
+                    >
+                      <span>
+                        Upgrade to 4 for ₹{NEW_YEAR_BUNDLE_OFFER.priceInr}
+                      </span>
+                      <ArrowUpRight className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              )}
+
               {/* Items card matching Screenshot 6 */}
               <div className="rounded-2xl border border-white/[0.08] bg-[#12101c] p-6 sm:p-7">
                 <h2 className="font-display text-[1.2rem] font-bold text-white">
@@ -154,8 +232,20 @@ export default function CartPage() {
               <div className="mt-5 space-y-3 border-b border-white/[0.08] pb-5 text-[14.5px]">
                 <div className="flex items-center justify-between text-[#a5a0b8]">
                   <span>Subtotal</span>
-                  <span className="font-semibold text-white tabular-nums">₹{totalInr}</span>
+                  <span
+                    className={`font-semibold tabular-nums ${
+                      isBundleApplied ? 'text-[#8b859e] line-through' : 'text-white'
+                    }`}
+                  >
+                    ₹{subtotalInr}
+                  </span>
                 </div>
+                {isBundleApplied && (
+                  <div className="flex items-center justify-between text-emerald-300">
+                    <span>{NEW_YEAR_BUNDLE_OFFER.label}</span>
+                    <span className="font-semibold tabular-nums">−₹{discountInr}</span>
+                  </div>
+                )}
                 <div className="flex items-center justify-between text-[#a5a0b8]">
                   <span>Delivery</span>
                   <span className="font-medium text-white">Digital · free</span>
@@ -164,7 +254,11 @@ export default function CartPage() {
 
               <div className="mt-5 flex items-baseline justify-between">
                 <span className="font-display text-[1rem] font-bold text-white">Total</span>
-                <span className="font-display text-[1.65rem] font-extrabold text-white tabular-nums">
+                <span
+                  className={`font-display text-[1.65rem] font-extrabold tabular-nums ${
+                    isBundleApplied ? 'text-amber-300' : 'text-white'
+                  }`}
+                >
                   ₹{totalInr}
                 </span>
               </div>

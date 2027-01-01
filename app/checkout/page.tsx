@@ -10,11 +10,12 @@ import {
   Info,
   Loader2,
   ShoppingBag,
+  Sparkles,
 } from 'lucide-react';
 import { FinalCtaAndFooter } from '@/components/FinalCtaAndFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { useCart } from '@/components/CartProvider';
-import { RAZORPAY_CHECKOUT_SCRIPT_URL } from '@/lib/ebooks';
+import { NEW_YEAR_BUNDLE_OFFER, RAZORPAY_CHECKOUT_SCRIPT_URL } from '@/lib/ebooks';
 
 type PayMethod = 'upi' | 'card' | 'netbanking';
 
@@ -58,7 +59,17 @@ function isSafeHttpsUrl(url: string): boolean {
 
 export default function CheckoutPage() {
   const router = useRouter();
-  const { items, slugs, totalInr, clearCart } = useCart();
+  const {
+    items,
+    slugs,
+    subtotalInr,
+    discountInr,
+    totalInr,
+    isBundleApplied,
+    remainingForBundleCount,
+    addBundle,
+    clearCart,
+  } = useCart();
 
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -113,7 +124,9 @@ export default function CheckoutPage() {
         amount: data.amountPaise,
         currency: data.currency,
         name: 'ThinkEbooks',
-        description: `${items.length} ThinkEbooks PDF Guides`,
+        description: isBundleApplied
+          ? `${NEW_YEAR_BUNDLE_OFFER.label} — ${NEW_YEAR_BUNDLE_OFFER.title} (₹${NEW_YEAR_BUNDLE_OFFER.priceInr})`
+          : `${items.length} ThinkEbooks PDF Guides`,
         order_id: data.orderId,
         theme: { color: '#b9a5ff' },
         handler: async (paymentResponse: RazorpayHandlerResponse) => {
@@ -302,31 +315,75 @@ export default function CheckoutPage() {
                   >
                     <div className="flex items-start gap-2.5">
                       <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#b9a5ff]" aria-hidden="true" />
-                      <div className="space-y-2.5">
-                        <p>
-                          <strong>Single-payment bundle checkout</strong> needs{' '}
-                          <code className="font-mono text-[11.5px]">RAZORPAY_KEY_ID</code> and{' '}
-                          <code className="font-mono text-[11.5px]">RAZORPAY_KEY_SECRET</code> in server environment variables. Pay for each eBook right now with its live Razorpay link:
-                        </p>
-                        <div className="space-y-2">
-                          {items.map((book) =>
-                            isSafeHttpsUrl(book.paymentLinkUrl) ? (
-                              <a
-                                key={book.slug}
-                                href={book.paymentLinkUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center justify-between gap-2 rounded-lg bg-[#0b0913] px-3.5 py-2.5 text-[13px] font-semibold text-white hover:text-[#b9a5ff]"
-                              >
-                                <span className="truncate">{book.title}</span>
-                                <span className="inline-flex shrink-0 items-center gap-1 text-[#b9a5ff] tabular-nums">
-                                  Pay ₹{book.priceInr}
-                                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                                </span>
-                              </a>
-                            ) : null
-                          )}
-                        </div>
+                      <div className="w-full space-y-2.5">
+                        {isBundleApplied &&
+                        isSafeHttpsUrl(NEW_YEAR_BUNDLE_OFFER.paymentLinkUrl) ? (
+                          <>
+                            <p>
+                              Complete your{' '}
+                              <strong>
+                                {NEW_YEAR_BUNDLE_OFFER.label} (Set of{' '}
+                                {NEW_YEAR_BUNDLE_OFFER.bookCount})
+                              </strong>{' '}
+                              using our direct Razorpay bundle link:
+                            </p>
+                            <a
+                              href={NEW_YEAR_BUNDLE_OFFER.paymentLinkUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="flex items-center justify-between gap-2 rounded-lg bg-amber-300 px-3.5 py-2.5 text-[13px] font-bold text-[#181105] transition-colors hover:bg-amber-200 tabular-nums"
+                            >
+                              <span>{NEW_YEAR_BUNDLE_OFFER.title}</span>
+                              <span className="inline-flex shrink-0 items-center gap-1">
+                                Pay ₹{NEW_YEAR_BUNDLE_OFFER.priceInr}
+                                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                              </span>
+                            </a>
+                          </>
+                        ) : (
+                          <>
+                            <p>
+                              <strong>
+                                {isBundleApplied
+                                  ? `₹${NEW_YEAR_BUNDLE_OFFER.priceInr} Set-of-4 bundle checkout`
+                                  : 'Single-payment bundle checkout'}
+                              </strong>{' '}
+                              needs{' '}
+                              <code className="font-mono text-[11.5px]">RAZORPAY_KEY_ID</code> and{' '}
+                              <code className="font-mono text-[11.5px]">RAZORPAY_KEY_SECRET</code>{' '}
+                              {isBundleApplied ? (
+                                <>
+                                  (or{' '}
+                                  <code className="font-mono text-[11.5px]">
+                                    {NEW_YEAR_BUNDLE_OFFER.paymentEnvVar}
+                                  </code>
+                                  ){' '}
+                                </>
+                              ) : null}
+                              in server environment variables. Individual live Razorpay links are
+                              available below:
+                            </p>
+                            <div className="space-y-2">
+                              {items.map((book) =>
+                                isSafeHttpsUrl(book.paymentLinkUrl) ? (
+                                  <a
+                                    key={book.slug}
+                                    href={book.paymentLinkUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex items-center justify-between gap-2 rounded-lg bg-[#0b0913] px-3.5 py-2.5 text-[13px] font-semibold text-white hover:text-[#b9a5ff]"
+                                  >
+                                    <span className="truncate">{book.title}</span>
+                                    <span className="inline-flex shrink-0 items-center gap-1 text-[#b9a5ff] tabular-nums">
+                                      Pay ₹{book.priceInr}
+                                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                                    </span>
+                                  </a>
+                                ) : null
+                              )}
+                            </div>
+                          </>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -359,11 +416,52 @@ export default function CheckoutPage() {
                   ))}
                 </ul>
 
+                {isBundleApplied ? (
+                  <div className="mt-4 rounded-xl border border-amber-300/35 bg-amber-300/10 px-3.5 py-2.5 text-[12.5px] text-amber-200">
+                    <span className="inline-flex items-center gap-1.5 font-bold">
+                      <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                      {NEW_YEAR_BUNDLE_OFFER.label} Applied (Save ₹{discountInr})
+                    </span>
+                  </div>
+                ) : (
+                  <div className="mt-4 rounded-xl border border-amber-300/30 bg-amber-300/[0.08] px-3.5 py-3 text-[12.5px] text-[#f5eedc]">
+                    <p>
+                      Add {remainingForBundleCount} more{' '}
+                      {remainingForBundleCount === 1 ? 'eBook' : 'eBooks'} for all{' '}
+                      {NEW_YEAR_BUNDLE_OFFER.bookCount} at{' '}
+                      <strong className="text-amber-300 tabular-nums">
+                        ₹{NEW_YEAR_BUNDLE_OFFER.priceInr}
+                      </strong>
+                      .
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => addBundle(false)}
+                      className="mt-2 inline-flex cursor-pointer items-center gap-1 font-bold text-amber-300 hover:text-amber-200"
+                    >
+                      <span>Upgrade to Set of 4 — ₹{NEW_YEAR_BUNDLE_OFFER.priceInr}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+                )}
+
                 <div className="mt-4 space-y-2.5 border-b border-white/[0.08] pb-4 text-[14px]">
                   <div className="flex items-center justify-between text-[#a5a0b8]">
                     <span>Subtotal</span>
-                    <span className="font-medium text-white tabular-nums">₹{totalInr}</span>
+                    <span
+                      className={`font-medium tabular-nums ${
+                        isBundleApplied ? 'text-[#8b859e] line-through' : 'text-white'
+                      }`}
+                    >
+                      ₹{subtotalInr}
+                    </span>
                   </div>
+                  {isBundleApplied && (
+                    <div className="flex items-center justify-between text-emerald-300">
+                      <span>{NEW_YEAR_BUNDLE_OFFER.label}</span>
+                      <span className="font-semibold tabular-nums">−₹{discountInr}</span>
+                    </div>
+                  )}
                   <div className="flex items-center justify-between text-[#a5a0b8]">
                     <span>Delivery</span>
                     <span className="font-medium text-white">Digital · free</span>
@@ -372,7 +470,11 @@ export default function CheckoutPage() {
 
                 <div className="mt-4 flex items-baseline justify-between">
                   <span className="font-display text-[1rem] font-bold text-white">Total</span>
-                  <span className="font-display text-[1.65rem] font-extrabold text-white tabular-nums">
+                  <span
+                    className={`font-display text-[1.65rem] font-extrabold tabular-nums ${
+                      isBundleApplied ? 'text-amber-300' : 'text-white'
+                    }`}
+                  >
                     ₹{totalInr}
                   </span>
                 </div>

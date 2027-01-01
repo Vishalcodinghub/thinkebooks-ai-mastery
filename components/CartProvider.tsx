@@ -8,7 +8,12 @@ import {
   useState,
   useSyncExternalStore,
 } from 'react';
-import { EBOOKS, type EbookProduct } from '@/lib/ebooks';
+import {
+  calculateCartPricing,
+  EBOOKS,
+  NEW_YEAR_BUNDLE_OFFER,
+  type EbookProduct,
+} from '@/lib/ebooks';
 
 const CART_STORAGE_KEY = 'thinkebooks_cart_slugs_v1';
 const CART_EVENT_NAME = 'thinkebooks-cart-change';
@@ -18,11 +23,16 @@ interface CartContextValue {
   slugs: string[];
   items: EbookProduct[];
   itemCount: number;
+  subtotalInr: number;
+  discountInr: number;
   totalInr: number;
+  isBundleApplied: boolean;
+  remainingForBundleCount: number;
   isOpen: boolean;
   openCart: () => void;
   closeCart: () => void;
   addItem: (slug: string, openDrawer?: boolean) => void;
+  addBundle: (openDrawer?: boolean) => void;
   removeItem: (slug: string) => void;
   toggleItem: (slug: string) => void;
   clearCart: () => void;
@@ -117,10 +127,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     [slugs]
   );
 
-  const totalInr = useMemo(
-    () => items.reduce((sum, book) => sum + book.priceInr, 0),
-    [items]
-  );
+  const pricing = useMemo(() => calculateCartPricing(items), [items]);
 
   const addItem = useCallback((slug: string, openDrawer = false) => {
     if (!VALID_SLUGS.has(slug)) return;
@@ -128,6 +135,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     if (!current.includes(slug)) {
       writeCartSlugs([...current, slug]);
     }
+    if (openDrawer) {
+      setIsOpen(true);
+    }
+  }, []);
+
+  const addBundle = useCallback((openDrawer = true) => {
+    writeCartSlugs([...NEW_YEAR_BUNDLE_OFFER.slugs]);
     if (openDrawer) {
       setIsOpen(true);
     }
@@ -163,11 +177,16 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       slugs,
       items,
       itemCount: items.length,
-      totalInr,
+      subtotalInr: pricing.subtotalInr,
+      discountInr: pricing.discountInr,
+      totalInr: pricing.totalInr,
+      isBundleApplied: pricing.isBundleApplied,
+      remainingForBundleCount: pricing.remainingForBundleCount,
       isOpen,
       openCart,
       closeCart,
       addItem,
+      addBundle,
       removeItem,
       toggleItem,
       clearCart,
@@ -176,11 +195,16 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     [
       slugs,
       items,
-      totalInr,
+      pricing.subtotalInr,
+      pricing.discountInr,
+      pricing.totalInr,
+      pricing.isBundleApplied,
+      pricing.remainingForBundleCount,
       isOpen,
       openCart,
       closeCart,
       addItem,
+      addBundle,
       removeItem,
       toggleItem,
       clearCart,

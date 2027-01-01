@@ -3,9 +3,13 @@ import { EbookCatalogSection } from '@/components/EbookCatalogSection';
 import { FaqSection } from '@/components/FaqSection';
 import { FinalCtaAndFooter } from '@/components/FinalCtaAndFooter';
 import { JsonLd } from '@/components/JsonLd';
+import { NewYearBundleBanner } from '@/components/NewYearBundleBanner';
+import { NewYearBundleSection } from '@/components/NewYearBundleSection';
+import { ReaderReviewsSection } from '@/components/ReaderReviewsSection';
 import { SiteHeader } from '@/components/SiteHeader';
 import { StoreBenefitsSection } from '@/components/StoreBenefitsSection';
 import { StoreHero } from '@/components/StoreHero';
+import { WhyChooseSection } from '@/components/WhyChooseSection';
 import { STORE_FAQS } from '@/lib/ebooks';
 import {
   absoluteUrl,
@@ -67,11 +71,15 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-[#09080f] text-[#f5f3ff]">
       <JsonLd data={jsonLd} />
+      <NewYearBundleBanner />
       <SiteHeader />
       <main>
         <StoreHero />
+        <NewYearBundleSection />
         <EbookCatalogSection />
         <StoreBenefitsSection />
+        <WhyChooseSection />
+        <ReaderReviewsSection />
         <FaqSection items={STORE_FAQS} />
       </main>
       <FinalCtaAndFooter />

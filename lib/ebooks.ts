@@ -688,6 +688,11 @@ export const STORE_FAQS: EbookFaqItem[] = [
       'Yes. Once downloaded, the PDF stays permanently on your device and works offline in any standard PDF viewer.',
   },
   {
+    question: 'What is included in the New Year Set of 4 offer for ₹169?',
+    answer:
+      'Add all 4 ThinkEbooks guides to your cart — AI & Automation Mastery 2027 (₹79), Mastering Claude (2027 Edition) (₹99), The Student’s AI Prompt Bible — Part 1 (₹99), and Fifty AI Projects That Get You Noticed (₹129) — and pay just ₹169 total instead of ₹406 (save ₹237, 58% off). You receive 529 pages across 4 instant-download PDFs as a one-time payment.',
+  },
+  {
     question: 'What if my payment is deducted but I don’t reach the download page?',
     answer:
       'Save your Razorpay payment ID and contact the ThinkEbooks store owner so your order can be verified and the matching download link sent right away.',
@@ -701,3 +706,95 @@ export function getEbookBySlug(slug: string): EbookProduct | undefined {
 export function getOtherEbooks(slug: string): EbookProduct[] {
   return EBOOKS.filter((book) => book.slug !== slug);
 }
+
+export interface BundleOfferConfig {
+  id: string;
+  label: string;
+  title: string;
+  priceInr: number;
+  pricePaise: number;
+  regularTotalInr: number;
+  regularTotalPaise: number;
+  savingsInr: number;
+  savingsPercent: number;
+  totalPages: number;
+  bookCount: number;
+  slugs: string[];
+  paymentEnvVar: string;
+  paymentLinkUrl: string;
+}
+
+const REGULAR_TOTAL_INR = EBOOKS.reduce((sum, book) => sum + book.priceInr, 0);
+const REGULAR_TOTAL_PAISE = EBOOKS.reduce((sum, book) => sum + book.pricePaise, 0);
+const BUNDLE_PRICE_INR = 169;
+const BUNDLE_PRICE_PAISE = 16900;
+const BUNDLE_SAVINGS_INR = Math.max(0, REGULAR_TOTAL_INR - BUNDLE_PRICE_INR);
+
+export const NEW_YEAR_BUNDLE_OFFER: BundleOfferConfig = {
+  id: 'new-year-set-of-4',
+  label: 'New Year Offer',
+  title: 'Complete Set of 4 eBooks',
+  priceInr: BUNDLE_PRICE_INR,
+  pricePaise: BUNDLE_PRICE_PAISE,
+  regularTotalInr: REGULAR_TOTAL_INR,
+  regularTotalPaise: REGULAR_TOTAL_PAISE,
+  savingsInr: BUNDLE_SAVINGS_INR,
+  savingsPercent:
+    REGULAR_TOTAL_INR > 0 ? Math.round((BUNDLE_SAVINGS_INR / REGULAR_TOTAL_INR) * 100) : 0,
+  totalPages: EBOOKS.reduce((sum, book) => sum + book.pdfPageCount, 0),
+  bookCount: EBOOKS.length,
+  slugs: EBOOKS.map((book) => book.slug),
+  paymentEnvVar: 'NEXT_PUBLIC_RAZORPAY_BUNDLE_URL',
+  paymentLinkUrl: (process.env.NEXT_PUBLIC_RAZORPAY_BUNDLE_URL || '').trim(),
+};
+
+export interface CartPricing {
+  subtotalInr: number;
+  subtotalPaise: number;
+  discountInr: number;
+  discountPaise: number;
+  totalInr: number;
+  totalPaise: number;
+  isBundleApplied: boolean;
+  remainingForBundleCount: number;
+}
+
+export function calculateCartPricing(books: EbookProduct[]): CartPricing {
+  const uniqueSlugs = new Set<string>();
+  const uniqueBooks: EbookProduct[] = [];
+
+  for (const book of books) {
+    if (!uniqueSlugs.has(book.slug)) {
+      uniqueSlugs.add(book.slug);
+      uniqueBooks.push(book);
+    }
+  }
+
+  const subtotalInr = uniqueBooks.reduce((sum, book) => sum + book.priceInr, 0);
+  const subtotalPaise = uniqueBooks.reduce((sum, book) => sum + book.pricePaise, 0);
+  const isBundleApplied =
+    NEW_YEAR_BUNDLE_OFFER.slugs.length > 0 &&
+    NEW_YEAR_BUNDLE_OFFER.slugs.every((slug) => uniqueSlugs.has(slug));
+
+  const totalInr = isBundleApplied ? NEW_YEAR_BUNDLE_OFFER.priceInr : subtotalInr;
+  const totalPaise = isBundleApplied ? NEW_YEAR_BUNDLE_OFFER.pricePaise : subtotalPaise;
+  const discountInr = isBundleApplied ? Math.max(0, subtotalInr - totalInr) : 0;
+  const discountPaise = isBundleApplied ? Math.max(0, subtotalPaise - totalPaise) : 0;
+  const remainingForBundleCount = Math.max(
+    0,
+    NEW_YEAR_BUNDLE_OFFER.slugs.length -
+      NEW_YEAR_BUNDLE_OFFER.slugs.filter((slug) => uniqueSlugs.has(slug)).length
+  );
+
+  return {
+    subtotalInr,
+    subtotalPaise,
+    discountInr,
+    discountPaise,
+    totalInr,
+    totalPaise,
+    isBundleApplied,
+    remainingForBundleCount,
+  };
+}
+

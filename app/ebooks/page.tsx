@@ -3,6 +3,8 @@ import { EbookCatalogSection } from '@/components/EbookCatalogSection';
 import { FaqSection } from '@/components/FaqSection';
 import { FinalCtaAndFooter } from '@/components/FinalCtaAndFooter';
 import { JsonLd } from '@/components/JsonLd';
+import { NewYearBundleBanner } from '@/components/NewYearBundleBanner';
+import { NewYearBundleSection } from '@/components/NewYearBundleSection';
 import { SiteHeader } from '@/components/SiteHeader';
 import { EBOOKS, STORE_FAQS } from '@/lib/ebooks';
 import {
@@ -68,9 +70,11 @@ export default function EbooksIndexPage() {
   return (
     <div className="min-h-screen bg-[#09080f] text-[#f5f3ff]">
       <JsonLd data={jsonLd} />
+      <NewYearBundleBanner />
       <SiteHeader />
       <main>
         <EbookCatalogSection asCatalogPage />
+        <NewYearBundleSection />
         <FaqSection items={STORE_FAQS} />
       </main>
       <FinalCtaAndFooter />
