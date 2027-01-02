@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -15,7 +15,13 @@ import {
 import { FinalCtaAndFooter } from '@/components/FinalCtaAndFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { useCart } from '@/components/CartProvider';
-import { NEW_YEAR_BUNDLE_OFFER, RAZORPAY_CHECKOUT_SCRIPT_URL } from '@/lib/ebooks';
+import {
+  calculateCartPricing,
+  getEbookBySlug,
+  NEW_YEAR_BUNDLE_OFFER,
+  RAZORPAY_CHECKOUT_SCRIPT_URL,
+  type EbookProduct,
+} from '@/lib/ebooks';
 
 type PayMethod = 'upi' | 'card' | 'netbanking';
 
@@ -57,19 +63,53 @@ function isSafeHttpsUrl(url: string): boolean {
   }
 }
 
-export default function CheckoutPage() {
+function resolveBuyNowSlugs(rawBuyParam: string | null): EbookProduct[] {
+  if (!rawBuyParam) return [];
+  const seen = new Set<string>();
+  const resolved: EbookProduct[] = [];
+  for (const part of rawBuyParam.split(',')) {
+    const slug = part.trim();
+    if (!slug || seen.has(slug)) continue;
+    const book = getEbookBySlug(slug);
+    if (book) {
+      seen.add(slug);
+      resolved.push(book);
+    }
+  }
+  return resolved;
+}
+
+function CheckoutContent() {
   const router = useRouter();
-  const {
-    items,
-    slugs,
-    subtotalInr,
-    discountInr,
-    totalInr,
-    isBundleApplied,
-    remainingForBundleCount,
-    addBundle,
-    clearCart,
-  } = useCart();
+  const searchParams = useSearchParams();
+  const cart = useCart();
+
+  const buyParam = searchParams.get('buy');
+  const directItems = useMemo(() => resolveBuyNowSlugs(buyParam), [buyParam]);
+  const isDirectBuyNow = directItems.length > 0;
+
+  const directPricing = useMemo(() => calculateCartPricing(directItems), [directItems]);
+
+  const items = isDirectBuyNow ? directItems : cart.items;
+  const slugs = useMemo(
+    () => (isDirectBuyNow ? directItems.map((book) => book.slug) : cart.slugs),
+    [isDirectBuyNow, directItems, cart.slugs]
+  );
+  const subtotalInr = isDirectBuyNow ? directPricing.subtotalInr : cart.subtotalInr;
+  const discountInr = isDirectBuyNow ? directPricing.discountInr : cart.discountInr;
+  const totalInr = isDirectBuyNow ? directPricing.totalInr : cart.totalInr;
+  const isBundleApplied = isDirectBuyNow ? directPricing.isBundleApplied : cart.isBundleApplied;
+  const remainingForBundleCount = isDirectBuyNow
+    ? directPricing.remainingForBundleCount
+    : cart.remainingForBundleCount;
+
+  const handleUpgradeToBundle = () => {
+    if (isDirectBuyNow) {
+      router.replace(`/checkout?buy=${NEW_YEAR_BUNDLE_OFFER.slugs.join(',')}`);
+    } else {
+      cart.addBundle(false);
+    }
+  };
 
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -85,7 +125,7 @@ export default function CheckoutPage() {
     setErrorMessage('');
     setMissingKeys(false);
 
-    // For a single book, open its verified live Razorpay payment link directly
+    // For a single book, open its verified live Razorpay payment link directly if configured
     if (items.length === 1 && isSafeHttpsUrl(items[0].paymentLinkUrl)) {
       window.open(items[0].paymentLinkUrl, '_blank', 'noopener,noreferrer');
       return;
@@ -155,7 +195,12 @@ export default function CheckoutPage() {
               return;
             }
 
-            clearCart();
+            if (isDirectBuyNow) {
+              // Only remove the purchased books if the user already had them in their cart
+              slugs.forEach((purchasedSlug) => cart.removeItem(purchasedSlug));
+            } else {
+              cart.clearCart();
+            }
             router.push(verifyData.redirectUrl);
           } catch {
             setErrorMessage(
@@ -367,28 +412,29 @@ export default function CheckoutPage() {
                                   ){' '}
                                 </>
                               ) : null}
-                              in server environment variables. Individual live Razorpay links are
-                              available below:
+                              in server environment variables to start Razorpay Checkout.
                             </p>
-                            <div className="space-y-2">
-                              {items.map((book) =>
-                                isSafeHttpsUrl(book.paymentLinkUrl) ? (
-                                  <a
-                                    key={book.slug}
-                                    href={book.paymentLinkUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="flex items-center justify-between gap-2 rounded-lg bg-[#0b0913] px-3.5 py-2.5 text-[13px] font-semibold text-white hover:text-[#b9a5ff]"
-                                  >
-                                    <span className="truncate">{book.title}</span>
-                                    <span className="inline-flex shrink-0 items-center gap-1 text-[#b9a5ff] tabular-nums">
-                                      Pay ₹{book.priceInr}
-                                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                                    </span>
-                                  </a>
-                                ) : null
-                              )}
-                            </div>
+                            {items.some((book) => isSafeHttpsUrl(book.paymentLinkUrl)) ? (
+                              <div className="space-y-2">
+                                {items.map((book) =>
+                                  isSafeHttpsUrl(book.paymentLinkUrl) ? (
+                                    <a
+                                      key={book.slug}
+                                      href={book.paymentLinkUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="flex items-center justify-between gap-2 rounded-lg bg-[#0b0913] px-3.5 py-2.5 text-[13px] font-semibold text-white hover:text-[#b9a5ff]"
+                                    >
+                                      <span className="truncate">{book.title}</span>
+                                      <span className="inline-flex shrink-0 items-center gap-1 text-[#b9a5ff] tabular-nums">
+                                        Pay ₹{book.priceInr}
+                                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                                      </span>
+                                    </a>
+                                  ) : null
+                                )}
+                              </div>
+                            ) : null}
                           </>
                         )}
                       </div>
@@ -443,7 +489,7 @@ export default function CheckoutPage() {
                     </p>
                     <button
                       type="button"
-                      onClick={() => addBundle(false)}
+                      onClick={handleUpgradeToBundle}
                       className="mt-2 inline-flex cursor-pointer items-center gap-1 font-bold text-amber-300 hover:text-amber-200"
                     >
                       <span>Upgrade to Set of 4 — ₹{NEW_YEAR_BUNDLE_OFFER.priceInr}</span>
@@ -511,11 +557,11 @@ export default function CheckoutPage() {
               </div>
 
               <Link
-                href="/cart"
+                href={isDirectBuyNow ? '/ebooks' : '/cart'}
                 className="inline-flex items-center gap-2 text-[13.5px] font-medium text-[#b9a5ff] hover:text-[#d4c7ff]"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                <span>Return to cart</span>
+                <span>{isDirectBuyNow ? 'Cancel & back to eBooks' : 'Return to cart'}</span>
               </Link>
             </aside>
           </form>
@@ -524,5 +570,23 @@ export default function CheckoutPage() {
 
       <FinalCtaAndFooter />
     </div>
+  );
+}
+
+export default function CheckoutPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen flex-col bg-[#09080f] text-[#f5f3ff]">
+          <SiteHeader />
+          <main className="mx-auto flex w-full max-w-[1200px] flex-1 items-center justify-center px-5 py-16">
+            <Loader2 className="h-6 w-6 animate-spin text-[#b9a5ff]" aria-hidden="true" />
+          </main>
+          <FinalCtaAndFooter />
+        </div>
+      }
+    >
+      <CheckoutContent />
+    </Suspense>
   );
 }

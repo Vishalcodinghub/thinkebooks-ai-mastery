@@ -496,28 +496,29 @@ export function CartDrawer() {
                                     ){' '}
                                   </>
                                 ) : null}
-                                in your server environment. You can also buy individual titles via
-                                their live Razorpay links:
+                                in your server environment to start Razorpay Checkout.
                               </p>
-                              <div className="space-y-2 pt-1">
-                                {items.map((book) =>
-                                  isSafeHttpsUrl(book.paymentLinkUrl) ? (
-                                    <a
-                                      key={book.slug}
-                                      href={book.paymentLinkUrl}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      className="flex items-center justify-between gap-2 rounded-lg bg-[#0b0913] px-3.5 py-2.5 text-[13px] font-semibold text-white transition-colors hover:text-[#b9a5ff]"
-                                    >
-                                      <span className="truncate">{book.shortTitle}</span>
-                                      <span className="inline-flex shrink-0 items-center gap-1 text-[#b9a5ff] tabular-nums">
-                                        Pay ₹{book.priceInr}
-                                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                                      </span>
-                                    </a>
-                                  ) : null
-                                )}
-                              </div>
+                              {items.some((book) => isSafeHttpsUrl(book.paymentLinkUrl)) ? (
+                                <div className="space-y-2 pt-1">
+                                  {items.map((book) =>
+                                    isSafeHttpsUrl(book.paymentLinkUrl) ? (
+                                      <a
+                                        key={book.slug}
+                                        href={book.paymentLinkUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="flex items-center justify-between gap-2 rounded-lg bg-[#0b0913] px-3.5 py-2.5 text-[13px] font-semibold text-white transition-colors hover:text-[#b9a5ff]"
+                                      >
+                                        <span className="truncate">{book.shortTitle}</span>
+                                        <span className="inline-flex shrink-0 items-center gap-1 text-[#b9a5ff] tabular-nums">
+                                          Pay ₹{book.priceInr}
+                                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                                        </span>
+                                      </a>
+                                    ) : null
+                                  )}
+                                </div>
+                              ) : null}
                             </>
                           )}
                         </div>

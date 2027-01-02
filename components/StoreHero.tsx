@@ -131,29 +131,29 @@ export function StoreHero() {
           onMouseLeave={() => setIsHovered(false)}
           onFocusCapture={() => setIsHovered(true)}
           onBlurCapture={() => setIsHovered(false)}
-          className="relative mx-auto flex w-full max-w-[500px] flex-col items-center"
+          className="relative mx-auto flex w-full max-w-[560px] flex-col items-center"
           aria-roledescription="carousel"
           aria-label="Featured ThinkEbooks 3D showcase"
         >
           {/* Orbit rings */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-[44%] h-[330px] w-[330px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#b9a5ff]/[0.14] sm:h-[400px] sm:w-[400px]"
+            className="pointer-events-none absolute left-1/2 top-[44%] h-[370px] w-[370px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#b9a5ff]/[0.14] sm:h-[448px] sm:w-[448px]"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-[44%] h-[230px] w-[230px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#b9a5ff]/[0.1] sm:h-[280px] sm:w-[280px]"
+            className="pointer-events-none absolute left-1/2 top-[44%] h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#b9a5ff]/[0.1] sm:h-[316px] sm:w-[316px]"
           />
           {/* Floor reflection glow */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-[76%] h-[70px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#9b7cff]/25 blur-2xl"
+            className="pointer-events-none absolute left-1/2 top-[79%] h-[76px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#9b7cff]/25 blur-2xl"
           />
 
           {/* 3D Perspective Stage */}
           <div
-            className="relative flex h-[340px] w-full items-center justify-center sm:h-[385px]"
-            style={{ perspective: '1150px', transformStyle: 'preserve-3d' }}
+            className="relative flex h-[396px] w-full items-center justify-center sm:h-[456px]"
+            style={{ perspective: '1400px' }}
           >
             {/* Left / Right carousel controls */}
             <button
@@ -183,7 +183,7 @@ export function StoreHero() {
               const animateState = isCenter
                 ? {
                     x: '0%',
-                    z: 80,
+                    z: 0,
                     rotateY: 0,
                     rotateZ: 0,
                     scale: 1,
@@ -191,28 +191,28 @@ export function StoreHero() {
                   }
                 : isLeft
                   ? {
-                      x: '-62%',
-                      z: -50,
-                      rotateY: 34,
-                      rotateZ: -4,
-                      scale: 0.78,
-                      opacity: 0.68,
+                      x: '-64%',
+                      z: -60,
+                      rotateY: 26,
+                      rotateZ: -3,
+                      scale: 0.82,
+                      opacity: 0.86,
                     }
                   : isRight
                     ? {
-                        x: '62%',
-                        z: -50,
-                        rotateY: -34,
-                        rotateZ: 4,
-                        scale: 0.78,
-                        opacity: 0.68,
+                        x: '64%',
+                        z: -60,
+                        rotateY: -26,
+                        rotateZ: 3,
+                        scale: 0.82,
+                        opacity: 0.86,
                       }
                     : {
                         x: '0%',
                         z: -190,
                         rotateY: offset > 0 ? -18 : 18,
                         rotateZ: 0,
-                        scale: 0.56,
+                        scale: 0.58,
                         opacity: 0,
                       };
 
@@ -228,11 +228,10 @@ export function StoreHero() {
                     mass: 0.9,
                   }}
                   style={{
-                    transformStyle: 'preserve-3d',
                     zIndex: isCenter ? 30 : isLeft || isRight ? 20 : 10,
                     pointerEvents: isCenter || isLeft || isRight ? 'auto' : 'none',
                   }}
-                  className="absolute flex items-center justify-center will-change-transform"
+                  className="absolute flex items-center justify-center"
                   aria-hidden={!isCenter && !isLeft && !isRight}
                 >
                   {isCenter ? (
@@ -246,9 +245,10 @@ export function StoreHero() {
                       />
                       <EbookCover
                         ebook={book}
-                        priority={idx === 0}
-                        size="card"
-                        className="h-[270px] shadow-[0_36px_70px_-18px_rgba(0,0,0,0.85)] sm:h-[312px]"
+                        priority
+                        highRes
+                        size="hero"
+                        className="h-[330px] w-auto shadow-[0_36px_70px_-18px_rgba(0,0,0,0.85)] sm:h-[396px] sm:w-auto lg:w-auto"
                       />
                     </Link>
                   ) : (
@@ -256,12 +256,14 @@ export function StoreHero() {
                       type="button"
                       onClick={() => setFeaturedIndex(idx)}
                       aria-label={`Preview ${book.title}`}
-                      className="block cursor-pointer transition-opacity duration-200 hover:opacity-95"
+                      className="block cursor-pointer transition-opacity duration-200 hover:opacity-100"
                     >
                       <EbookCover
                         ebook={book}
+                        priority={isLeft || isRight}
+                        highRes
                         size="card"
-                        className="h-[250px] sm:h-[288px]"
+                        className="h-[292px] w-auto sm:h-[348px] sm:w-auto"
                       />
                     </button>
                   )}

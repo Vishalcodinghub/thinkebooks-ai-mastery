@@ -7,6 +7,7 @@ interface EbookCoverProps {
   priority?: boolean;
   className?: string;
   size?: 'thumb' | 'card' | 'hero';
+  highRes?: boolean;
 }
 
 export function EbookCover({
@@ -14,7 +15,17 @@ export function EbookCover({
   priority = false,
   className,
   size = 'card',
+  highRes = false,
 }: EbookCoverProps) {
+  const imageQuality = highRes ? 100 : size === 'thumb' ? 85 : 95;
+  const imageSizes = highRes
+    ? '(max-width: 640px) 720px, 1200px'
+    : size === 'thumb'
+      ? '140px'
+      : size === 'hero'
+        ? '(max-width: 640px) 480px, (max-width: 1024px) 640px, 828px'
+        : '(max-width: 640px) 420px, 640px';
+
   if (ebook.coverIsTransparent) {
     return (
       <div
@@ -31,13 +42,8 @@ export function EbookCover({
           alt={ebook.coverAlt}
           width={ebook.coverWidth}
           height={ebook.coverHeight}
-          sizes={
-            size === 'thumb'
-              ? '70px'
-              : size === 'hero'
-                ? '(max-width: 640px) 228px, (max-width: 1024px) 266px, 288px'
-                : '(max-width: 640px) 210px, 250px'
-          }
+          sizes={imageSizes}
+          quality={imageQuality}
           priority={priority}
           referrerPolicy="no-referrer"
           className={cn(
@@ -75,24 +81,19 @@ export function EbookCover({
         alt={ebook.coverAlt}
         width={ebook.coverWidth}
         height={ebook.coverHeight}
-        sizes={
-          size === 'thumb'
-            ? '70px'
-            : size === 'hero'
-              ? '(max-width: 640px) 228px, (max-width: 1024px) 272px, 296px'
-              : '(max-width: 640px) 210px, 250px'
-        }
+        sizes={imageSizes}
+        quality={imageQuality}
         priority={priority}
         referrerPolicy="no-referrer"
         className="h-full w-full select-none object-cover"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 w-[12%] bg-gradient-to-r from-[#040308]/55 via-white/12 to-transparent"
+        className="pointer-events-none absolute inset-y-0 left-0 w-[5%] bg-gradient-to-r from-[#040308]/35 via-white/[0.06] to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 w-[2px] bg-gradient-to-b from-white/30 via-white/12 to-white/25"
+        className="pointer-events-none absolute inset-y-0 right-0 w-[1.5px] bg-gradient-to-b from-white/25 via-white/10 to-white/20"
       />
     </div>
   );

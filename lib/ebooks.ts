@@ -134,8 +134,7 @@ export const EBOOKS: EbookProduct[] = [
     pdfPageCount: 214,
     pdfFileSize: '5.5 MB',
     pdfStructureLabel: '9 parts · 31 chapters · Appendices A–I',
-    // Hardcoded ₹79 Razorpay Payment Link so stale deployment env vars cannot override it
-    paymentLinkUrl: 'https://rzp.io/rzp/UubHxJS',
+    paymentLinkUrl: '',
     paymentEnvVar: 'NEXT_PUBLIC_RAZORPAY_PAYMENT_URL',
     thankYouPath: '/thank-you',
     audience: 'Beginners · Freelancers · Business owners · Professionals',
@@ -277,8 +276,7 @@ export const EBOOKS: EbookProduct[] = [
     pdfPageCount: 131,
     pdfFileSize: '1.4 MB',
     pdfStructureLabel: '9 parts · 23 chapters · 5 practical projects',
-    // Hardcoded ₹99 Razorpay Payment Link so stale deployment env vars cannot override it
-    paymentLinkUrl: 'https://rzp.io/rzp/7XSNTR9f',
+    paymentLinkUrl: '',
     paymentEnvVar: 'NEXT_PUBLIC_RAZORPAY_CLAUDE_URL',
     thankYouPath: '/thank-you/mastering-claude-2027',
     audience: 'Professionals · Developers · Creators · Students',
@@ -418,8 +416,7 @@ export const EBOOKS: EbookProduct[] = [
     pdfPageCount: 26,
     pdfFileSize: '181 KB',
     pdfStructureLabel: 'Foundations + Prompts 01–50 · Quick-Reference Index',
-    // Hardcoded ₹99 Razorpay Payment Link so stale deployment env vars cannot override it
-    paymentLinkUrl: 'https://rzp.io/rzp/kYbXx8p',
+    paymentLinkUrl: '',
     paymentEnvVar: 'NEXT_PUBLIC_RAZORPAY_STUDENT_BIBLE_URL',
     thankYouPath: '/thank-you/students-ai-prompt-bible-part-1',
     audience: 'School & College Students · Exam Prep · Self-Learners',

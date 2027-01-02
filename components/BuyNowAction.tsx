@@ -3,7 +3,6 @@
 import { useRouter } from 'next/navigation';
 import type { EbookProduct } from '@/lib/ebooks';
 import { isSafeHttpsUrl } from '@/lib/utils';
-import { useCart } from './CartProvider';
 
 interface BuyNowActionProps {
   ebook: EbookProduct;
@@ -13,7 +12,6 @@ interface BuyNowActionProps {
 
 export function BuyNowAction({ ebook, className, children }: BuyNowActionProps) {
   const router = useRouter();
-  const { addItem } = useCart();
 
   if (isSafeHttpsUrl(ebook.paymentLinkUrl)) {
     return (
@@ -32,8 +30,7 @@ export function BuyNowAction({ ebook, className, children }: BuyNowActionProps) 
     <button
       type="button"
       onClick={() => {
-        addItem(ebook.slug, false);
-        router.push('/checkout');
+        router.push(`/checkout?buy=${encodeURIComponent(ebook.slug)}`);
       }}
       className={`cursor-pointer ${className ?? ''}`}
     >

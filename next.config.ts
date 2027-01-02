@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
   // Allow access to remote image placeholder.
   images: {
     formats: ['image/avif', 'image/webp'],
+    qualities: [75, 90, 95, 100],
     remotePatterns: [
       {
         protocol: 'https',
