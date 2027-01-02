@@ -5,10 +5,13 @@ import { AuthProvider } from '@/components/AuthContext';
 import { AuthModal } from '@/components/AuthModal';
 import { CartDrawer } from '@/components/CartDrawer';
 import { CartProvider } from '@/components/CartProvider';
+import { ThemeProvider } from '@/components/ThemeProvider';
 import { WishlistProvider } from '@/components/WishlistProvider';
 import { LIVE_STORE_URL } from '@/lib/ebooks';
 import { absoluteUrl, SITE_DEFAULT_OG_IMAGE } from '@/lib/seo';
 import './globals.css';
+
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('thinkebooks_theme_v1');if(t==='light'){document.documentElement.dataset.theme='light';document.documentElement.style.colorScheme='light';}else{document.documentElement.dataset.theme='dark';document.documentElement.style.colorScheme='dark';}}catch(e){}})();`;
 
 const dmSans = DM_Sans({
   subsets: ['latin'],
@@ -80,18 +83,25 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
       className={`${dmSans.variable} ${manrope.variable} ${cormorant.variable}`}
     >
-      <body suppressHydrationWarning className="min-h-screen bg-[#09080f] text-[#f5f3ff] antialiased">
-        <AuthProvider>
-          <WishlistProvider>
-            <CartProvider>
-              {children}
-              <CartDrawer />
-              <AuthModal />
-            </CartProvider>
-          </WishlistProvider>
-        </AuthProvider>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body suppressHydrationWarning className="min-h-screen bg-[#09080f] text-[#f5f3ff] antialiased transition-colors duration-200">
+        <ThemeProvider>
+          <AuthProvider>
+            <WishlistProvider>
+              <CartProvider>
+                {children}
+                <CartDrawer />
+                <AuthModal />
+              </CartProvider>
+            </WishlistProvider>
+          </AuthProvider>
+        </ThemeProvider>
         <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
       </body>
     </html>

@@ -9,6 +9,7 @@ import { EBOOKS } from '@/lib/ebooks';
 import { useAuth } from './AuthContext';
 import { BrandMark } from './BrandMark';
 import { useCart } from './CartProvider';
+import { ThemeToggle } from './ThemeProvider';
 import { useWishlist } from './WishlistProvider';
 
 export function SiteHeader() {
@@ -205,7 +206,7 @@ export function SiteHeader() {
             )}
           </button>
 
-          {/* Signed-in account or Log in button */}
+          {/* Signed-in account or Log in button with Light/Dark toggle right beside it */}
           {user ? (
             <div className="hidden items-center gap-2 sm:flex">
               <Link
@@ -224,16 +225,23 @@ export function SiteHeader() {
               >
                 <LogOut className="h-4 w-4" aria-hidden="true" />
               </button>
+              <ThemeToggle />
             </div>
           ) : (
-            <button
-              type="button"
-              onClick={() => openAuth('login')}
-              className="hidden h-9 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-lg border border-white/[0.14] bg-transparent px-3.5 text-[13.5px] font-semibold text-white transition-colors hover:border-[#b9a5ff]/60 hover:text-[#b9a5ff] sm:inline-flex"
-            >
-              Log in
-            </button>
+            <div className="hidden items-center gap-2 sm:flex">
+              <button
+                type="button"
+                onClick={() => openAuth('login')}
+                className="inline-flex h-9 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-lg border border-white/[0.14] bg-transparent px-3.5 text-[13.5px] font-semibold text-white transition-colors hover:border-[#b9a5ff]/60 hover:text-[#b9a5ff]"
+              >
+                Log in
+              </button>
+              <ThemeToggle />
+            </div>
           )}
+
+          {/* Mobile theme toggle */}
+          <ThemeToggle className="sm:hidden" />
 
           {/* Mobile menu button */}
           <button
@@ -300,6 +308,9 @@ export function SiteHeader() {
               >
                 Library
               </Link>
+              <div className="px-3 pt-1">
+                <ThemeToggle showLabel className="w-full justify-start" />
+              </div>
 
               {user ? (
                 <div className="mt-3 flex items-center justify-between gap-3 border-t border-white/[0.08] pt-3">

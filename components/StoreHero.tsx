@@ -64,11 +64,11 @@ export function StoreHero() {
       {/* Deep radial violet glow matching dark bookstore reference */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_72%_42%,rgba(123,88,232,0.24)_0%,rgba(28,19,56,0.16)_42%,rgba(9,8,15,0)_76%)]"
+        className="hero-glow pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_72%_42%,rgba(123,88,232,0.24)_0%,rgba(28,19,56,0.16)_42%,rgba(9,8,15,0)_76%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-32 top-10 h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(185,165,255,0.09)_0%,rgba(9,8,15,0)_72%)] blur-2xl"
+        className="hero-glow-orb pointer-events-none absolute -left-32 top-10 h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(185,165,255,0.09)_0%,rgba(9,8,15,0)_72%)] blur-2xl"
       />
 
       <div className="relative z-10 mx-auto grid max-w-[1200px] items-center gap-12 px-5 pt-12 pb-12 sm:px-8 sm:pt-16 sm:pb-16 lg:grid-cols-[1.04fr_0.96fr] lg:gap-10 lg:pt-20 lg:pb-20">
@@ -248,7 +248,11 @@ export function StoreHero() {
                         priority
                         highRes
                         size="hero"
-                        className="h-[330px] w-auto shadow-[0_36px_70px_-18px_rgba(0,0,0,0.85)] sm:h-[396px] sm:w-auto lg:w-auto"
+                        className={
+                          book.coverWidth / book.coverHeight >= 0.74
+                            ? 'h-[330px] w-[264px] shadow-[0_36px_70px_-18px_rgba(0,0,0,0.85)] sm:h-[396px] sm:w-[317px] lg:w-[317px]'
+                            : 'h-[330px] w-[220px] shadow-[0_36px_70px_-18px_rgba(0,0,0,0.85)] sm:h-[396px] sm:w-[264px] lg:w-[264px]'
+                        }
                       />
                     </Link>
                   ) : (
@@ -263,7 +267,11 @@ export function StoreHero() {
                         priority={isLeft || isRight}
                         highRes
                         size="card"
-                        className="h-[292px] w-auto sm:h-[348px] sm:w-auto"
+                        className={
+                          book.coverWidth / book.coverHeight >= 0.74
+                            ? 'h-[292px] w-[234px] sm:h-[348px] sm:w-[278px]'
+                            : 'h-[292px] w-[195px] sm:h-[348px] sm:w-[232px]'
+                        }
                       />
                     </button>
                   )}

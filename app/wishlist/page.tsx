@@ -72,7 +72,15 @@ export default function WishlistPage() {
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </button>
                     <Link href={`/ebooks/${book.slug}`}>
-                      <EbookCover ebook={book} size="card" className="h-[195px]" />
+                      <EbookCover
+                        ebook={book}
+                        size="card"
+                        className={
+                          book.coverWidth / book.coverHeight >= 0.74
+                            ? 'h-[195px] w-[156px]'
+                            : 'h-[195px] w-[130px]'
+                        }
+                      />
                     </Link>
                   </div>
 

@@ -19,7 +19,7 @@ export function NewYearBundleSection() {
       {/* Celebratory ambient glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 left-1/2 h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(251,191,36,0.16)_0%,rgba(185,165,255,0.12)_42%,rgba(11,9,18,0)_74%)]"
+        className="ny-glow pointer-events-none absolute -top-32 left-1/2 h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(251,191,36,0.16)_0%,rgba(185,165,255,0.12)_42%,rgba(11,9,18,0)_74%)]"
       />
 
       <div className="relative z-10 mx-auto max-w-[1200px] px-5 py-16 sm:px-8 sm:py-20">
@@ -28,7 +28,7 @@ export function NewYearBundleSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="relative overflow-hidden rounded-3xl border border-amber-300/35 bg-[linear-gradient(135deg,rgba(35,24,10,0.92)_0%,rgba(20,15,34,0.96)_48%,rgba(15,12,26,0.98)_100%)] p-7 shadow-[0_32px_90px_-28px_rgba(251,191,36,0.22)] sm:p-10 lg:p-12"
+          className="ny-card relative overflow-hidden rounded-3xl border border-amber-300/35 bg-[linear-gradient(135deg,rgba(35,24,10,0.92)_0%,rgba(20,15,34,0.96)_48%,rgba(15,12,26,0.98)_100%)] p-7 shadow-[0_32px_90px_-28px_rgba(251,191,36,0.22)] sm:p-10 lg:p-12"
         >
           {/* Subtle top gold highlight rule */}
           <div
@@ -171,7 +171,7 @@ export function NewYearBundleSection() {
                       <EbookCover
                         ebook={book}
                         size="card"
-                        className="w-[140px] ring-1 ring-white/15 sm:w-[168px]"
+                        className="h-auto w-[140px] ring-1 ring-white/15 sm:w-[168px]"
                       />
                     </Link>
                   );

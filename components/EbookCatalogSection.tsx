@@ -207,9 +207,17 @@ export function EbookCatalogSection({ asCatalogPage = false }: EbookCatalogSecti
 
                   <Link
                     href={`/ebooks/${book.slug}`}
-                    className="relative transition-transform duration-300 group-hover:scale-[1.03]"
+                    className="relative block transition-transform duration-300 group-hover:scale-[1.03]"
                   >
-                    <EbookCover ebook={book} size="card" className="h-[260px]" />
+                    <EbookCover
+                      ebook={book}
+                      size="card"
+                      className={
+                        book.coverWidth / book.coverHeight >= 0.74
+                          ? 'h-[260px] w-[208px]'
+                          : 'h-[260px] w-[174px]'
+                      }
+                    />
                   </Link>
                 </div>
 

@@ -17,7 +17,7 @@ export function EbookCover({
   size = 'card',
   highRes = false,
 }: EbookCoverProps) {
-  const imageQuality = highRes ? 100 : size === 'thumb' ? 85 : 95;
+  const imageQuality = highRes ? 100 : size === 'thumb' ? 90 : 95;
   const imageSizes = highRes
     ? '(max-width: 640px) 720px, 1200px'
     : size === 'thumb'
@@ -62,16 +62,16 @@ export function EbookCover({
   return (
     <div
       className={cn(
-        'relative overflow-hidden rounded-l-[3px] rounded-r-[10px] bg-[#161326] ring-1 ring-inset ring-white/15',
+        'relative shrink-0 overflow-hidden rounded-l-[3px] rounded-r-[10px] bg-[#161326] ring-1 ring-inset ring-white/15',
         size === 'thumb' &&
-          'h-[104px] w-[70px] shrink-0 shadow-[0_12px_24px_-8px_rgba(0,0,0,0.65)]',
+          'h-[104px] w-[70px] shadow-[0_12px_24px_-8px_rgba(0,0,0,0.65)]',
         size === 'card' &&
           (isFourByFive
-            ? 'aspect-[4/5] h-[230px] w-auto shadow-[0_24px_40px_-14px_rgba(0,0,0,0.72)]'
-            : 'aspect-[2/3] h-[230px] w-auto shadow-[0_24px_40px_-14px_rgba(0,0,0,0.72)]'),
+            ? 'aspect-[4/5] h-[230px] w-[184px] shadow-[0_24px_40px_-14px_rgba(0,0,0,0.72)]'
+            : 'aspect-[2/3] h-[230px] w-[154px] shadow-[0_24px_40px_-14px_rgba(0,0,0,0.72)]'),
         size === 'hero' &&
           (isFourByFive
-            ? 'aspect-[4/5] w-[228px] shadow-[0_36px_64px_-20px_rgba(0,0,0,0.8)] sm:w-[272px] lg:w-[296px]'
+            ? 'aspect-[4/5] w-[240px] shadow-[0_36px_64px_-20px_rgba(0,0,0,0.8)] sm:w-[290px]'
             : 'aspect-[2/3] w-[228px] shadow-[0_36px_64px_-20px_rgba(0,0,0,0.8)] sm:w-[272px] lg:w-[296px]'),
         className
       )}
@@ -79,13 +79,12 @@ export function EbookCover({
       <Image
         src={ebook.coverSrc}
         alt={ebook.coverAlt}
-        width={ebook.coverWidth}
-        height={ebook.coverHeight}
+        fill
         sizes={imageSizes}
         quality={imageQuality}
         priority={priority}
         referrerPolicy="no-referrer"
-        className="h-full w-full select-none object-cover"
+        className="select-none object-cover"
       />
       <div
         aria-hidden="true"
